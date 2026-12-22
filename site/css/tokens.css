@@ -1,0 +1,63 @@
+/*
+  Design tokens.
+  Source: Figma file "3D Portfolio", frame "Project" (24:30), read 2026-12-22.
+  Change a color, a font or a size here, and it changes everywhere.
+
+  Scaling: the whole page scales with the page width, with no maximum and no side margins that grow.
+  1u is 1px on a 1440px-wide page, so every size below is written as the Figma number x u.
+*/
+:root {
+  --u: calc(100vw / 1440);
+
+  /* Color */
+  --color-bg: #ffffff;                       /* page, header, renders, details */
+  --color-surface: #f4f1eb;                  /* "plans" block */
+  --color-surface-alt: #e8e3d7;              /* "sections" block */
+  --color-text: #000000;
+  --color-text-muted: rgb(0 0 0 / 0.7);      /* inactive tabs. Equals #4d4d4d on white */
+  --color-accent: #b75e49;                   /* current state, active underline, drawing markers */
+  --color-accent-tint: rgb(183 94 73 / 0.25);/* highlight box on the elevation */
+  --color-border-map: rgb(143 135 118 / 0.5);/* border of the site-plan map */
+
+  /* Font families */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;   /* always lowercase */
+  --font-serif: "Lora", Georgia, serif;                       /* as typed */
+
+  /* Font sizes (Figma px at 1440) */
+  --fs-title: calc(36 * var(--u));
+  --fs-heading: calc(24 * var(--u));
+  --fs-label: calc(16 * var(--u));
+  --fs-small: calc(14 * var(--u));
+
+  /* Font weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* Line heights */
+  --lh-tight: 1.12;
+  --lh-normal: normal;
+
+  /* Spacing (every value used in the design, Figma px at 1440) */
+  --space-4: calc(4 * var(--u));
+  --space-16: calc(16 * var(--u));
+  --space-24: calc(24 * var(--u));
+  --space-32: calc(32 * var(--u));
+  --space-36: calc(36 * var(--u));
+  --space-48: calc(48 * var(--u));
+  --space-128: calc(128 * var(--u));
+  --space-136: calc(136 * var(--u));
+
+  /* Layout */
+  --page-padding: var(--space-48);
+  --header-height: calc(80 * var(--u));
+  --underline-accent: max(1px, calc(2 * var(--u)));   /* never thinner than a hairline */
+
+  /* Mobile (not in Figma yet) */
+  --page-padding-mobile: calc(20 * var(--u));
+  --header-height-mobile: calc(64 * var(--u));
+}
+
+/* Below 768px the layout is the mobile one and sizes stop scaling: 1u = 1px. */
+@media (max-width: 767px) {
+  :root { --u: 1px; }
+}

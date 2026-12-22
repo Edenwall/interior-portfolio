@@ -1,0 +1,70 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }   /* hover is not in Figma */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-padding);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-4) var(--space-16);
+  background: var(--color-bg);
+}
+.skip-link:focus { top: var(--space-16); }
+
+/*
+  Text styles. The rule in this design:
+  sans-serif (Plus Jakarta Sans) is always lowercase, serif (Lora) is written as typed.
+  So the lowercase is part of every sans style, and it can't be forgotten.
+*/
+.t-title,
+.t-heading,
+.t-heading-muted,
+.t-ui,
+.t-ui-medium {
+  font-family: var(--font-sans);
+  text-transform: lowercase;
+}
+
+.t-title         { font-size: var(--fs-title);   font-weight: var(--fw-medium);  line-height: var(--lh-tight); }
+.t-heading       { font-size: var(--fs-heading); font-weight: var(--fw-medium);  line-height: var(--lh-tight); }
+.t-heading-muted { font-size: var(--fs-heading); font-weight: var(--fw-regular); line-height: var(--lh-tight); color: var(--color-text-muted); }
+.t-ui-medium     { font-size: var(--fs-small);   font-weight: var(--fw-medium);  line-height: var(--lh-normal); }
+.t-ui            { font-size: var(--fs-small);   font-weight: var(--fw-regular); line-height: var(--lh-normal); }
+
+.t-label       { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-medium);  line-height: var(--lh-normal); }
+.t-label-muted { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-normal); color: var(--color-text-muted); }
+.t-body        { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-normal); }
+
+.is-accent { color: var(--color-accent); }

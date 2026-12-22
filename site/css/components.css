@@ -1,0 +1,118 @@
+/* ---------- Header ----------
+   Figma (at 1440 wide): 80 high, 48 side padding, three items spread apart. Scales with the page width.
+   Desktop: logo | work — project | about. Mobile (my addition): logo + hamburger. */
+
+.site-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--header-height);
+  padding-inline: var(--page-padding);
+}
+
+.site-header__inner {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+/* The nav wrapper doesn't take part in the layout, so its children spread like in Figma. */
+.site-header__nav { display: contents; }
+
+/*
+  In Figma this group has a fixed width of 33px (the width of "work"), so "work" sits in the middle
+  and the rest runs on to the right. Kept as is. For a truly centered group, remove the width line.
+*/
+.site-header__trail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  width: calc(33 * var(--u));
+  flex-shrink: 0;
+}
+.site-header__trail > * { flex-shrink: 0; }
+
+.site-header a[aria-current="page"] { color: var(--color-accent); }
+
+.site-header__toggle,
+.site-header__pd { display: none; }
+
+/* ---------- Mobile header (not in Figma) ---------- */
+@media (max-width: 767px) {
+  .site-header {
+    height: var(--header-height-mobile);
+    padding-inline: var(--page-padding-mobile);
+  }
+
+  .site-header__logo { position: relative; z-index: 30; }
+
+  /* No JavaScript: the links stay visible under the logo. */
+  html:not(.js) .site-header { height: auto; padding-block: var(--space-16); }
+  html:not(.js) .site-header__inner { flex-wrap: wrap; row-gap: var(--space-16); }
+  html:not(.js) .site-header__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); width: 100%; }
+  html:not(.js) .site-header__trail { width: auto; }
+
+  .js .site-header__toggle {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .site-header__toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--color-text);
+    transition: transform 0.2s ease;
+  }
+  .site-header__toggle[aria-expanded="true"] span:first-child { transform: translateY(4.75px) rotate(45deg); }
+  .site-header__toggle[aria-expanded="true"] span:last-child  { transform: translateY(-4.75px) rotate(-45deg); }
+
+  .js .site-header__nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--color-bg);
+    padding: calc(var(--header-height-mobile) + var(--space-48)) var(--page-padding-mobile) var(--space-48);
+    overflow-y: auto;
+  }
+  .js .site-header__nav.is-open { display: flex; }
+
+  .js .site-header__trail { width: auto; flex-direction: column; align-items: flex-start; gap: 0; }
+  .js .site-header__sep,
+  .js .site-header__trail [aria-current="page"] { display: none; }
+
+  .js .site-header__nav a {
+    padding-block: 6px;
+    font-size: var(--fs-title);
+    line-height: var(--lh-tight);
+  }
+
+  .js .site-header__nav .site-header__pd {
+    font-size: var(--fs-heading);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin-top: var(--space-48);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--color-text);
+    width: 100%;
+  }
+  .site-header__pd svg { flex-shrink: 0; width: 16px; height: 16px; }
+}

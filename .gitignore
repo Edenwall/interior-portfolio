@@ -1,0 +1,5 @@
+node_modules/
+shots/
+.DS_Store
+# source images (heavy originals) stay out of git
+_originals/
