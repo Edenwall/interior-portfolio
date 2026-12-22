@@ -116,3 +116,11 @@
   }
   .site-header__pd svg { flex-shrink: 0; width: 16px; height: 16px; }
 }
+
+/* Home (temporary): list of projects */
+.home-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-128) var(--page-padding);
+}
+.home-list li + li { margin-top: var(--space-48); }
