@@ -175,3 +175,90 @@
   .project-intro__photo { flex: none; height: auto; aspect-ratio: 16 / 10; }
   .project-intro__photo img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 }
+
+
+/* Plans: title, Floor/Ceiling tabs with arrows, the plan with its section lines, and the site plan + elevation on the right.
+   Figma (frame 1440): section padding 48, left column 766, gap 142, right column 436.
+   The stage is the 766 x 623 frame of the section-line drawing. The plan sits inside it at (43, 36), 667.6 wide, multiplied onto the
+   surface color, so the white of the plan image takes the color of the section. Positions are percentages, so the stage scales as one piece. */
+.plans {
+  display: grid;
+  grid-template-columns: calc(766 * var(--u)) calc(436 * var(--u));
+  column-gap: calc(142 * var(--u));
+  padding: var(--space-48);
+  background: var(--color-surface);
+}
+.plans__title { grid-column: 1; margin-bottom: var(--space-24); }
+.plans__main { grid-column: 1; }
+
+.plans__bar { position: relative; display: flex; height: calc(28 * var(--u)); margin-bottom: var(--space-24); }
+.plans__tabs { display: flex; align-items: flex-start; gap: var(--space-16); }
+.plans__tab {
+  display: inline-block;
+  padding: 0 0 var(--space-4);
+  border: 0;
+  border-bottom: var(--underline-accent) solid transparent;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.plans__tab::after {                      /* reserves the width of the Medium weight, so the tabs do not move when one is selected */
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--fw-medium);
+}
+.plans__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
+
+.plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; display: flex; gap: calc(14.4 * var(--u)); }
+.plans__arrow {
+  display: grid;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-icon);
+  cursor: pointer;
+}
+.plans__arrow:disabled { color: var(--color-icon-disabled); cursor: default; }
+.plans__arrow svg { width: calc(8 * var(--u)); height: calc(19 * var(--u)); overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.55; }
+
+.plans__stage { position: relative; width: 100%; aspect-ratio: 766 / 623; }
+.plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
+.plans__panel + .plans__panel { --x: 42.5; }   /* in Figma the ceiling plan sits half a unit left of the floor plan */
+.plans__panel[hidden] { display: none; }
+.plans__plan { width: 100%; height: auto; mix-blend-mode: multiply; }
+.plans__markers { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+
+.plans__site { grid-column: 2; grid-row: 1 / span 2; margin-top: calc(var(--fs-heading) * var(--lh-tight) + var(--space-24)); }
+.plans__site p, .plans__site h3 { margin: 0; }
+.plans__site-head { display: grid; grid-template-columns: 1fr auto; align-items: start; row-gap: calc(3 * var(--u)); }   /* measured: 3, not 4, lands the address on Figma line */
+.plans__site-head > :nth-child(even) { justify-self: end; }
+.plans__north {                            /* the one capital sans in the design */
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-normal);
+  color: var(--color-accent);
+}
+.plans__aerial { margin-top: var(--space-24); }
+.plans__elevation-head { margin-top: var(--space-24); display: grid; gap: var(--space-4); }
+.plans__elevation { margin-top: var(--space-24); }
+.plans__aerial img, .plans__elevation img { width: 100%; height: auto; }
+
+@media (max-width: 767px) {
+  /* Mobile (not in Figma): one column; the plan and its section lines scale to the width of the page */
+  .plans { display: block; padding: var(--space-48) var(--page-padding-mobile); }
+  .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
+  .plans__tabs { gap: var(--space-16); }
+  .plans__arrows { position: static; gap: var(--space-4); }
+  .plans__site { margin-top: var(--space-48); }
+}

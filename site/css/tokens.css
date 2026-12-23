@@ -19,6 +19,8 @@
   --color-accent-tint: rgb(183 94 73 / 0.25);/* highlight box on the elevation */
   --color-border-map: rgb(143 135 118 / 0.5);/* border of the site-plan map */
   --color-divider: #c7c3bb;                  /* thin line above "Work:" */
+  --color-icon: #333333;                     /* plan arrows */
+  --color-icon-disabled: rgb(0 0 0 / 0.5);   /* plan arrow with nowhere to go */
 
   /* Font families */
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;   /* always lowercase */

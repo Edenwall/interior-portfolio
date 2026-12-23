@@ -66,6 +66,8 @@
         <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-accent-tint)"></div><div><p class="t-label">--color-accent-tint</p><p class="t-body ds-spec">accent at 25% · highlight on the elevation</p></div></div>
         <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-border-map)"></div><div><p class="t-label">--color-border-map</p><p class="t-body ds-spec">#8f8776 at 50% · border of the site-plan map</p></div></div>
         <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-divider)"></div><div><p class="t-label">--color-divider</p><p class="t-body ds-spec">#c7c3bb · thin line above "Work:" in the project intro</p></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-icon)"></div><div><p class="t-label">--color-icon</p><p class="t-body ds-spec">#333333 · plan arrows</p></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-icon-disabled)"></div><div><p class="t-label">--color-icon-disabled</p><p class="t-body ds-spec">black at 50% · arrow with nowhere to go</p></div></div>
       </div>
     </section>
 
@@ -80,8 +82,10 @@
         <div class="ds-row"><div><p class="t-label">.t-ui</p><p class="t-body ds-spec">sans 14 / 400</p></div><p class="t-ui">HaShalom Road 22, Tel Aviv-Yafo · 1:500</p></div>
         <div class="ds-row"><div><p class="t-label">.t-label</p><p class="t-body ds-spec">serif 16 / 500</p></div><p class="t-label">Floor Plan: · Section: A · Plan A:</p></div>
         <div class="ds-row"><div><p class="t-label">.t-label-muted</p><p class="t-body ds-spec">serif 16 / 400 / muted</p></div><p class="t-label-muted">Ceiling Plan:</p></div>
+        <div class="ds-row"><div><p class="t-label">.plans__north</p><p class="t-body ds-spec">sans 16 / 500 / accent / <strong>capitals</strong></p></div><p class="plans__north">N^</p></div>
         <div class="ds-row"><div><p class="t-label">.t-body</p><p class="t-body ds-spec">serif 16 / 400</p></div><p class="t-body">The gears function as a complete system; functional objects - a sales stand, a wine tasting bar, display walls and shelving units.</p></div>
       </div>
+      <p class="t-body ds-note">Line heights: --lh-tight 1.12 for sans headings, --lh-body 1.25 for serif 16 (a 20 line, as measured in Figma). The north mark "N^" is the only sans text in capitals; it is the one exception to the lowercase rule, as in Figma.</p>
     </section>
 
     <section>
@@ -103,12 +107,15 @@
       <h2 class="t-heading">components</h2>
       <div>
         <div class="ds-row"><div><p class="t-label">header</p><p class="t-body ds-spec">built · live at the top of this page</p></div><p class="t-body">Logo, then "work — current project", then about. The current project is in the accent color. On mobile: logo and a hamburger menu, with the @Product_Design link inside it.</p></div>
+        <div class="ds-row"><div><p class="t-label">project intro</p><p class="t-body ds-spec">built · section 2</p></div><p class="t-body">Text column 392 x 460 on the left, with the bottom block pinned under a divider line. The photo fills the rest of the width and is cropped by the page edge, as in Figma.</p></div>
+        <div class="ds-row"><div><p class="t-label">plans</p><p class="t-body ds-spec">built · section 3</p></div><p class="t-body">Title, two tabs (Floor Plan / Ceiling Plan, the selected one in Medium with the accent underline) and two arrows. The plan is multiplied onto the section color, with the section lines A and B drawn over it. On the right: site plan with address, north mark and scale, then the north elevation with its "original state" label.</p></div>
       </div>
     </section>
 
     <section>
       <h2 class="t-heading">not in Figma, added by me</h2>
       <p class="t-body ds-note">Hover underline on links, a visible keyboard focus ring, a skip link, the whole mobile header and menu, and the 768px breakpoint (below it the layout is the mobile one and sizes stop scaling). Tell me if any of these should change.</p>
+      <p class="t-body ds-note">Plans: the arrows switch the plan and go grey at the ends (Figma draws the same two arrows in both states), keyboard arrows work on the tabs, the plan you are not looking at loads in the background so switching is instant, and the mobile layout is one column.</p>
     </section>
   </main>
 </body>
