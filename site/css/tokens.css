@@ -18,6 +18,7 @@
   --color-accent: #b75e49;                   /* current state, active underline, drawing markers */
   --color-accent-tint: rgb(183 94 73 / 0.25);/* highlight box on the elevation */
   --color-border-map: rgb(143 135 118 / 0.5);/* border of the site-plan map */
+  --color-divider: #c7c3bb;                  /* thin line above "Work:" */
 
   /* Font families */
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;   /* always lowercase */
@@ -36,6 +37,7 @@
   /* Line heights */
   --lh-tight: 1.12;
   --lh-normal: normal;
+  --lh-body: 1.25;                           /* serif 16 sits on a 20 line, as measured in Figma */
 
   /* Spacing (every value used in the design, Figma px at 1440) */
   --space-4: calc(4 * var(--u));

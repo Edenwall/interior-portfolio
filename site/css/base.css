@@ -63,8 +63,8 @@ a:hover { text-decoration: underline; }   /* hover is not in Figma */
 .t-ui-medium     { font-size: var(--fs-small);   font-weight: var(--fw-medium);  line-height: var(--lh-normal); }
 .t-ui            { font-size: var(--fs-small);   font-weight: var(--fw-regular); line-height: var(--lh-normal); }
 
-.t-label       { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-medium);  line-height: var(--lh-normal); }
-.t-label-muted { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-normal); color: var(--color-text-muted); }
-.t-body        { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-normal); }
+.t-label       { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-medium);  line-height: var(--lh-body); }
+.t-label-muted { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-body); color: var(--color-text-muted); }
+.t-body        { font-family: var(--font-serif); font-size: var(--fs-label); font-weight: var(--fw-regular); line-height: var(--lh-body); }
 
 .is-accent { color: var(--color-accent); }
