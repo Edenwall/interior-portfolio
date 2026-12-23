@@ -8,3 +8,9 @@ Interior design portfolio for interior.edenwaldman.com. Static HTML/CSS/JS, no b
 - `tools/` has the Playwright checks used while building.
 
 Source of truth for the design: Figma file "3D Portfolio", frame "Project" (24:30).
+
+## Working rules (agreed with Eden)
+
+- One section at a time, built exactly from Figma, then wait for approval.
+- After finishing a section: ask for the materials that are still missing (originals, exports), and flag any image that has to be replaced soon because its resolution is too low. Never silently crop a screenshot.
+- Design iterations (options to compare) are made as artifacts, not on the site.

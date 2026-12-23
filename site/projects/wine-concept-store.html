@@ -101,7 +101,7 @@
       <aside class="plans__site" aria-label="Site and elevation">
         <div class="plans__site-head">
           <h3 class="t-label">Site Plan:</h3>
-          <p class="plans__north" aria-label="North">N^</p>
+          <svg class="plans__north" viewBox="0 0 21 20" role="img" aria-label="North"><path d="M9.52 16.224 3.568 8.32C3.451 8.181 3.339 8.037 3.232 7.888 3.125 7.739 3.013 7.584 2.896 7.424H2.88L2.928 13.648C2.928 13.915 2.923 14.181 2.912 14.448 2.912 14.715 2.901 14.96 2.88 15.184 3.061 15.163 3.259 15.152 3.472 15.152 3.696 15.141 3.888 15.131 4.048 15.12V16H.88V15.296C1.179 15.296 1.403 15.237 1.552 15.12 1.712 15.003 1.819 14.848 1.872 14.656 1.936 14.464 1.968 14.24 1.968 13.984V6.816C1.968 6.603 1.968 6.389 1.968 6.176 1.968 5.963 1.973 5.776 1.984 5.616 1.813 5.627 1.621 5.637 1.408 5.648 1.205 5.659 1.024 5.669.864 5.68V4.8H2.976L8.608 12.208C8.789 12.443 8.949 12.661 9.088 12.864 9.237 13.067 9.381 13.259 9.52 13.44H9.536L9.552 6.864C9.552 6.629 9.557 6.405 9.568 6.192 9.579 5.968 9.589 5.776 9.6 5.616 9.408 5.627 9.205 5.637 8.992 5.648 8.779 5.659 8.592 5.669 8.432 5.68V4.8H11.6V5.504C11.259 5.515 11.008 5.589 10.848 5.728 10.699 5.856 10.603 6.048 10.56 6.304 10.528 6.549 10.512 6.875 10.512 7.28L10.496 16.224H9.52ZM18.492 8.964 16.492 5.268 14.476 8.9H13.692H13.3L15.836 4.5H17.26L19.74 8.964H19.324H18.492Z"/></svg>
           <p class="t-ui">hashalom road 22, tel aviv-yafo</p>
           <p class="t-ui">1:500</p>
         </div>
@@ -111,6 +111,7 @@
             <source type="image/webp" srcset="/images/plans/site-plan-872.webp 872w, /images/plans/site-plan-1744.webp 1744w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw">
             <img src="/images/plans/site-plan-1744.jpg" srcset="/images/plans/site-plan-872.jpg 872w, /images/plans/site-plan-1744.jpg 1744w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw" width="1744" height="1311" loading="lazy" decoding="async" alt="Aerial view of Hashalom Road 22 in Tel Aviv, with the project site highlighted in red">
           </picture>
+          <img class="plans__mark plans__mark--site" src="/images/plans/site-marking.png" width="348" height="306" alt="" loading="lazy" decoding="async">
         </figure>
         <div class="plans__elevation-head">
           <p class="t-ui is-accent">original state</p>
@@ -118,12 +119,39 @@
         </div>
         <figure class="plans__elevation">
           <picture>
-            <source type="image/avif" srcset="/images/plans/elevation-north-872.avif 872w, /images/plans/elevation-north-1744.avif 1744w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw">
-            <source type="image/webp" srcset="/images/plans/elevation-north-872.webp 872w, /images/plans/elevation-north-1744.webp 1744w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw">
-            <img src="/images/plans/elevation-north-1744.jpg" srcset="/images/plans/elevation-north-872.jpg 872w, /images/plans/elevation-north-1744.jpg 1744w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw" width="1744" height="331" loading="lazy" decoding="async" alt="North elevation of the original building, with the project's section highlighted in red">
+            <source type="image/avif" srcset="/images/plans/elevation-north-1744.avif 1744w, /images/plans/elevation-north-3526.avif 3526w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw">
+            <img src="/images/plans/elevation-north-1744.webp" srcset="/images/plans/elevation-north-1744.webp 1744w, /images/plans/elevation-north-3526.webp 3526w" sizes="(max-width: 767px) calc(100vw - 40px), 30.3vw" width="3526" height="668" loading="lazy" decoding="async" alt="North elevation of the original building, with the project's section highlighted in red">
           </picture>
+          <img class="plans__mark plans__mark--elevation" src="/images/plans/elevation-marking.png" width="444" height="157" alt="" loading="lazy" decoding="async">
         </figure>
       </aside>
+    </section>
+    <section class="sections" aria-labelledby="sections-title">
+      <h2 class="t-heading sections__title" id="sections-title">sections</h2>
+      <div class="sections__col sections__col--a">
+        <div class="sections__head">
+          <h3 class="t-label">Section: A</h3>
+          <img class="sections__key" src="/images/sections/key-a.png" width="103" height="80" alt="Key plan: section A is the upper part of the plan" decoding="async">
+        </div>
+        <figure class="sections__drawing">
+          <picture>
+            <source type="image/avif" srcset="/images/sections/section-a-1280.avif 1280w, /images/sections/section-a-1920.avif 1920w, /images/sections/section-a-2560.avif 2560w, /images/sections/section-a-3840.avif 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 47.2vw">
+            <img src="/images/sections/section-a-1920.webp" srcset="/images/sections/section-a-1280.webp 1280w, /images/sections/section-a-1920.webp 1920w, /images/sections/section-a-2560.webp 2560w, /images/sections/section-a-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 47.2vw" width="8000" height="2828" loading="lazy" decoding="async" alt="Section A through the store: a long wall of wooden slats with rows of bottles, round pendant lights and a standing figure for scale">
+          </picture>
+        </figure>
+      </div>
+      <div class="sections__col sections__col--b">
+        <div class="sections__head">
+          <h3 class="t-label">Section: B</h3>
+          <img class="sections__key" src="/images/sections/key-b.png" width="103" height="80" alt="Key plan: section B is the left part of the plan" decoding="async">
+        </div>
+        <figure class="sections__drawing">
+          <picture>
+            <source type="image/avif" srcset="/images/sections/section-b-1280.avif 1280w, /images/sections/section-b-1920.avif 1920w, /images/sections/section-b-2560.avif 2560w, /images/sections/section-b-3840.avif 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 37vw">
+            <img src="/images/sections/section-b-1920.webp" srcset="/images/sections/section-b-1280.webp 1280w, /images/sections/section-b-1920.webp 1920w, /images/sections/section-b-2560.webp 2560w, /images/sections/section-b-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 37vw" width="7831" height="3523" loading="lazy" decoding="async" alt="Section B through the store: the tasting bar with a person behind it, the glass facade on the left and shelving units with bottles on the right">
+          </picture>
+        </figure>
+      </div>
     </section>
     <!-- Next sections are added one at a time, after approval. -->
   </main>

@@ -240,19 +240,23 @@
 
 .plans__site { grid-column: 2; grid-row: 1 / span 2; margin-top: calc(var(--fs-heading) * var(--lh-tight) + var(--space-24)); }
 .plans__site p, .plans__site h3 { margin: 0; }
-.plans__site-head { display: grid; grid-template-columns: 1fr auto; align-items: start; row-gap: calc(3 * var(--u)); }   /* measured: 3, not 4, lands the address on Figma line */
+.plans__site-head { display: grid; grid-template-columns: 1fr auto; align-items: start; row-gap: var(--space-4); }
 .plans__site-head > :nth-child(even) { justify-self: end; }
-.plans__north {                            /* the one capital sans in the design */
-  font-family: var(--font-sans);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-normal);
-  color: var(--color-accent);
+.plans__north {                            /* N in Lora with a narrower caret, drawn as one shape (from Figma) */
+  display: block;
+  width: calc(21 * var(--u));
+  height: calc(20 * var(--u));
+  fill: var(--color-accent);
 }
 .plans__aerial { margin-top: var(--space-24); }
 .plans__elevation-head { margin-top: var(--space-24); display: grid; gap: var(--space-4); }
 .plans__elevation { margin-top: var(--space-24); }
-.plans__aerial img, .plans__elevation img { width: 100%; height: auto; }
+.plans__aerial, .plans__elevation { position: relative; }
+.plans__aerial picture img, .plans__elevation picture img { width: 100%; height: auto; }
+.plans__aerial picture img { mix-blend-mode: multiply; }       /* the aerial sits on the section color, as in Figma */
+.plans__mark { position: absolute; height: auto; pointer-events: none; }
+.plans__mark--site { left: calc(159 / 436 * 100%); top: calc(147.5 / 327.75 * 100%); width: calc(87 / 436 * 100%); }
+.plans__mark--elevation { left: calc(176 / 436 * 100%); top: calc(43.25 / 82.6 * 100%); width: calc(111 / 436 * 100%); }
 
 @media (max-width: 767px) {
   /* Mobile (not in Figma): one column; the plan and its section lines scale to the width of the page */
@@ -261,4 +265,30 @@
   .plans__tabs { gap: var(--space-16); }
   .plans__arrows { position: static; gap: var(--space-4); }
   .plans__site { margin-top: var(--space-48); }
+}
+
+
+/* Sections: A on the left, B on the right, each with a small key plan.
+   Figma (frame 1440): padding 48, columns 657 + gap 181 + 506. The drawings are 240 high and wider than their columns:
+   A is centered on its column (679 wide, 11 out on each side), B is flush with the right padding and 27 out on the left. */
+.sections {
+  display: grid;
+  grid-template-columns: calc(657 * var(--u)) calc(506 * var(--u));
+  column-gap: calc(181 * var(--u));
+  padding: var(--space-48);
+  background: var(--color-surface-alt);
+}
+.sections__title { grid-column: 1 / -1; margin-bottom: var(--space-24); }
+.sections__head { display: flex; justify-content: space-between; align-items: flex-start; height: calc(20 * var(--u)); margin-bottom: var(--space-24); }
+.sections__head h3 { margin: 0; }
+.sections__key { width: calc(103 / 4 * var(--u)); height: auto; }
+.sections__drawing img { width: 100%; height: auto; max-width: none; }
+.sections__col--a .sections__drawing { width: calc(678.97 * var(--u)); margin-left: calc(-11 * var(--u)); }
+.sections__col--b .sections__drawing { width: calc(533.37 * var(--u)); margin-left: calc(-27 * var(--u)); }
+
+@media (max-width: 767px) {
+  /* Mobile (not in Figma): one column, each drawing across the full width */
+  .sections { display: block; padding: var(--space-48) var(--page-padding-mobile); }
+  .sections__col--b { margin-top: var(--space-48); }
+  .sections__col--a .sections__drawing, .sections__col--b .sections__drawing { width: auto; margin-left: 0; }
 }
