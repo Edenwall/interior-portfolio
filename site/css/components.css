@@ -125,10 +125,10 @@
 }
 .home-list li + li { margin-top: var(--space-48); }
 
-/* Project intro (hero): the photo spans the full page width with the title on it (top-left); below it a row that
+/* Project intro (hero): the photo bleeds off the left edge, 48 padding on the right, 40 under the header, 646 high, with the title on it (top-left); below it a row that
    sits on the same two-column grid as the plans section: paragraphs in the left column (766), meta in the right (436 at x=956).
-   Photo 760 high; row padding 48. The top gradient is only there to keep the white title legible. */
-.project-intro__media { position: relative; height: calc(760 * var(--u)); overflow: hidden; }
+   Row padding 48. The top gradient is only there to keep the white title legible. */
+.project-intro__media { position: relative; height: calc(646 * var(--u)); margin: calc(40 * var(--u)) var(--page-padding) 0 0; overflow: hidden; }   /* flush left, 48 padding on the right, 40 below the header */
 .project-intro__media picture, .project-intro__media img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .project-intro__media img { object-fit: cover; object-position: 50% 45%; }
 .project-intro__media::after {
@@ -155,7 +155,7 @@
 
 @media (max-width: 767px) {
   /* Mobile (not in Figma): title above the photo in black, then the photo across the full width, then the text */
-  .project-intro__media { height: auto; overflow: visible; padding-top: var(--space-48); }
+  .project-intro__media { height: auto; margin: 0; overflow: visible; padding-top: var(--space-48); }
   .project-intro__media::after { display: none; }
   .project-intro__title { position: static; color: var(--color-text); padding-inline: var(--page-padding-mobile); margin-bottom: var(--space-32); }
   .project-intro__media picture { position: static; display: block; aspect-ratio: 16 / 10; }
@@ -222,7 +222,7 @@
 .plans__stage { position: relative; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
 .plans__panel[hidden] { display: none; }
-.plans__plan { width: 100%; height: auto; }   /* original image as is, white stays white; both plans share one box so they overlap exactly */
+.plans__plan { width: 100%; height: auto; }   /* white inside the drawing stays white; only the paper outside it is transparent. Both plans share one box, so they overlap exactly */
 .plans__markers { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 
 .plans__site { grid-column: 2; grid-row: 1 / span 2; margin-top: calc(var(--fs-heading) * var(--lh-tight) + var(--space-24)); }
@@ -236,7 +236,7 @@
   fill: var(--color-accent);
 }
 .plans__aerial { margin-top: var(--space-24); }
-.plans__elevation-head { margin-top: calc(64 * var(--u)); display: grid; gap: var(--space-4); }
+.plans__elevation-head { margin-top: var(--space-48); display: grid; gap: var(--space-4); }
 .plans__elevation { margin-top: var(--space-24); }
 .plans__aerial, .plans__elevation { position: relative; }
 .plans__aerial picture img, .plans__elevation picture img { width: 100%; height: auto; }
