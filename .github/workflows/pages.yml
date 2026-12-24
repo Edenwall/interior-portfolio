@@ -22,6 +22,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Browsers keep css and js for 10 minutes. A version in the address makes every deploy show at once.
+      - name: Version the css and js links
+        run: find site -name '*.html' -exec sed -i -E "s#(href|src)=\"(/(css|js)/[^\"?]+)\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
