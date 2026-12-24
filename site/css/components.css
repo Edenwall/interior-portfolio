@@ -273,3 +273,23 @@
   .sections__col--b { margin-top: var(--space-48); }
   .sections__col--a .sections__drawing, .sections__col--b .sections__drawing { width: auto; margin-left: 0; }
 }
+
+/* Renders: two images side by side on white, no title. Figma: section padding 48, both 455.53 high, gap 36.
+   The shop window bleeds off the left edge (0 to 540) and is cropped as in Figma; the bar (816 wide) is shown whole and ends at the page padding. */
+.renders {
+  display: grid;
+  grid-template-columns: calc(540 * var(--u)) calc(816 * var(--u));
+  column-gap: calc(36 * var(--u));
+  padding-block: var(--space-48);
+  background: var(--color-bg);
+}
+.renders figure { position: relative; height: calc(455.53 * var(--u)); margin: 0; overflow: hidden; }
+.renders img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.renders__vitrine img { position: absolute; top: 0; left: calc(-146.3 / 540 * 100%); width: calc(875.84 / 540 * 100%); height: auto; }   /* crop measured from the Figma section */
+
+@media (max-width: 767px) {
+  .renders { grid-template-columns: 1fr; row-gap: var(--space-24); padding: var(--space-48) var(--page-padding-mobile); }
+  .renders figure { height: auto; }
+  .renders__vitrine { aspect-ratio: 540 / 455.53; }
+  .renders__bar { aspect-ratio: 1376 / 768; }
+}

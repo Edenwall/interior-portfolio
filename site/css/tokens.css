@@ -65,3 +65,12 @@
 @media (max-width: 767px) {
   :root { --u: 1px; }
 }
+
+/* 100vw also counts the vertical scrollbar, which pushed everything measured in u about 15px too far to the right on Windows.
+   Measuring the page itself (cqw of <html>) leaves the scrollbar out, so the right padding is exactly 48u everywhere. */
+@media (min-width: 768px) {
+  @supports (width: 1cqw) {
+    html { container-type: inline-size; }
+    :root { --u: calc(100cqw / 1440); }
+  }
+}
