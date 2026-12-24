@@ -329,7 +329,7 @@
 [data-magnify] { cursor: none; }
 .magnifier {
   position: absolute; z-index: 5; left: 0; top: 0;
-  width: calc(240 * var(--u)); height: calc(240 * var(--u));
+  width: calc(300 * var(--u)); height: calc(300 * var(--u));
   border: max(1px, calc(1 * var(--u))) solid var(--color-accent); border-radius: 50%;
   background: var(--color-bg); overflow: hidden; pointer-events: none;
   opacity: 0; scale: .85; transition: opacity .16s ease, scale .16s ease;

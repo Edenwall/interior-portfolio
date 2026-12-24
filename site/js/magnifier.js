@@ -12,7 +12,7 @@
   let active = null;
   let last = null;
 
-  const zoom = () => (matchMedia('(max-width: 767px)').matches ? 4 : 3);
+  const zoom = () => (matchMedia('(max-width: 767px)').matches ? 3 : 2);
 
   function open(drawing) {
     active = drawing;
