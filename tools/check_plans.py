@@ -11,7 +11,7 @@ try:
   with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1440,'height':900}, device_scale_factor=4); errs=[]
     pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('requestfailed', lambda r: errs.append(r.url))
-    pg.goto('http://localhost:8776/projects/wine-concept-store.html', wait_until='networkidle')
+    pg.goto('http://localhost:8776/work/wine-concept-store.html', wait_until='networkidle')
     pg.add_style_tag(content=':root{--u:1px !important}')
     if state == 'ceiling': pg.click('#tab-ceiling')
     pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")

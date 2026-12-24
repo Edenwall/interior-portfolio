@@ -9,7 +9,7 @@ try:
   with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1440,'height':900}); errs=[]
     pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('requestfailed', lambda r: errs.append(r.url))
-    pg.goto('http://localhost:8774/projects/wine-concept-store.html', wait_until='networkidle')
+    pg.goto('http://localhost:8774/work/wine-concept-store.html', wait_until='networkidle')
     pg.add_style_tag(content=':root{--u:1px !important}')   # 1 css px = 1 Figma px, like the screenshot frame
     pg.wait_for_timeout(400)
     el = pg.locator('.project-intro'); el.screenshot(path='/tmp/intro-1440.png')

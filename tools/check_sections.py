@@ -12,13 +12,13 @@ try:
     b = p.chromium.launch(); errs=[]
     pg = b.new_page(viewport={'width':1440,'height':900}, device_scale_factor=S)
     pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('requestfailed', lambda r: errs.append(r.url))
-    pg.goto('http://localhost:8782/projects/wine-concept-store.html', wait_until='networkidle'); pg.add_style_tag(content=':root{--u:1px !important}')
+    pg.goto('http://localhost:8782/work/wine-concept-store.html', wait_until='networkidle'); pg.add_style_tag(content=':root{--u:1px !important}')
     pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(1200)
     el = pg.locator('.sections'); el.scroll_into_view_if_needed(); el.screenshot(path='/tmp/sections-1440.png'); print(pg.evaluate(JS))
     for w in (1100,1920,2560):
-        q=b.new_page(viewport={'width':w,'height':900}); q.goto('http://localhost:8782/projects/wine-concept-store.html', wait_until='networkidle'); print(w, q.evaluate(JS)); q.close()
+        q=b.new_page(viewport={'width':w,'height':900}); q.goto('http://localhost:8782/work/wine-concept-store.html', wait_until='networkidle'); print(w, q.evaluate(JS)); q.close()
     m=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2); m.on('console', lambda x: errs.append(x.text) if x.type=='error' else None)
-    m.goto('http://localhost:8782/projects/wine-concept-store.html', wait_until='networkidle'); m.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); m.wait_for_timeout(1200)
+    m.goto('http://localhost:8782/work/wine-concept-store.html', wait_until='networkidle'); m.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); m.wait_for_timeout(1200)
     m.locator('.sections').scroll_into_view_if_needed(); m.wait_for_timeout(800); m.locator('.sections').screenshot(path='/tmp/plans/sections-mobile.png'); print('mobile', m.evaluate("({overflowX:document.documentElement.scrollWidth-innerWidth})"))
     print('errors', errs); b.close()
 finally: srv.terminate()

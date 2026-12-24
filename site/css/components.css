@@ -353,3 +353,35 @@
   [data-magnify] { cursor: auto; }
   .magnifier { width: 200px; height: 200px; }
 }
+
+/* Lightbox: a detail drawing in a pop-up, opened by a double click. White sheet, accent hairline, the chevrons of the tabs, and - / + for the zoom.
+   js/lightbox.js fills it. */
+[data-lightbox] { cursor: zoom-in; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+[data-lightbox][data-magnify] { cursor: none; }
+.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--space-48); border: 0; background: none; overflow: hidden; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.5); }
+.lightbox[open] { animation: lightbox-in .18s ease; }
+@keyframes lightbox-in { from { opacity: 0; } }
+.lightbox__panel { display: flex; flex-direction: column; height: 100%; border: max(1px, calc(1 * var(--u))) solid var(--color-accent); background: var(--color-bg); }
+.lightbox__bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: var(--space-16) var(--space-24); }
+.lightbox__title { display: flex; align-items: baseline; gap: var(--space-16); margin: 0; font-weight: inherit; }
+.lightbox__group { display: flex; align-items: center; gap: var(--space-4); }
+.lightbox__btn { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+.lightbox__btn svg.is-square { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.lightbox__level { min-width: calc(48 * var(--u)); text-align: center; }
+.lightbox__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lightbox__stage.can-pan { cursor: grab; }
+.lightbox__stage.is-panning { cursor: grabbing; }
+.lightbox__view { position: absolute; }
+.lightbox__view img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
+
+@media (max-width: 767px) {
+  [data-lightbox][data-magnify] { cursor: auto; }
+  .lightbox { padding: 0; }
+  .lightbox__panel { border: 0; }
+  .lightbox__bar { padding: 8px 8px 8px var(--page-padding-mobile); }
+  .lightbox__bar--bottom { padding: 8px; }
+  .lightbox__title .t-heading { font-size: 17px; }
+  .lightbox__btn { width: 44px; height: 44px; }
+}

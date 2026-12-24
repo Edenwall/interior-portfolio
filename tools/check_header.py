@@ -14,7 +14,7 @@ try:
     errs, failed = [], []
     pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
     pg.on('requestfailed', lambda r: failed.append(r.url))
-    pg.goto(base+'/projects/wine-concept-store.html', wait_until='networkidle')
+    pg.goto(base+'/work/wine-concept-store.html', wait_until='networkidle')
     info = pg.evaluate('''() => {
       const r = s => { const e=document.querySelector(s); const b=e.getBoundingClientRect(); const c=getComputedStyle(e);
         return {x:+b.x.toFixed(1), right:+b.right.toFixed(1), y:+b.y.toFixed(1), w:+b.width.toFixed(1), h:+b.height.toFixed(1),
@@ -29,12 +29,12 @@ try:
     pg.screenshot(path=str(out/'header-1440.png'), clip={'x':0,'y':0,'width':1440,'height':80})
 
     # tablet width, to see the three-way spread still holds
-    pg.set_viewport_size({'width':1024,'height':700}); pg.goto(base+'/projects/wine-concept-store.html', wait_until='networkidle')
+    pg.set_viewport_size({'width':1024,'height':700}); pg.goto(base+'/work/wine-concept-store.html', wait_until='networkidle')
     pg.screenshot(path=str(out/'header-1024.png'), clip={'x':0,'y':0,'width':1024,'height':80})
 
     # mobile
     m = b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2)
-    m.goto(base+'/projects/wine-concept-store.html', wait_until='networkidle')
+    m.goto(base+'/work/wine-concept-store.html', wait_until='networkidle')
     print('mobile overflow:', m.evaluate('document.documentElement.scrollWidth - innerWidth'))
     print('mobile nav hidden before click:', not m.is_visible('#site-nav'))
     m.screenshot(path=str(out/'mobile-closed.png'))
@@ -44,7 +44,7 @@ try:
     m.keyboard.press('Escape'); print('closed by Esc:', not m.is_visible('#site-nav'))
     # no-js fallback
     nj = b.new_context(java_script_enabled=False, viewport={'width':390,'height':844}).new_page()
-    nj.goto(base+'/projects/wine-concept-store.html'); print('no-js links visible:', nj.is_visible('text=About'), nj.is_visible('text=Work'))
+    nj.goto(base+'/work/wine-concept-store.html'); print('no-js links visible:', nj.is_visible('text=About'), nj.is_visible('text=Work'))
     nj.screenshot(path=str(out/'mobile-nojs.png'))
 
     # design system page

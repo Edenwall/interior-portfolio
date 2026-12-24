@@ -2,7 +2,7 @@ import subprocess, time, json, pathlib
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw
 srv = subprocess.Popen(['python3','-m','http.server','8768','-d','site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-base='http://localhost:8768/projects/wine-concept-store.html'
+base='http://localhost:8768/work/wine-concept-store.html'
 widths=[1100,1440,1920,2560]; rows=[]
 try:
   with sync_playwright() as p:

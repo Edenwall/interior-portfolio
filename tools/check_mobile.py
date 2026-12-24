@@ -2,7 +2,7 @@ import subprocess, time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 srv = subprocess.Popen(['python3','-m','http.server','8767','-d','site'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-base='http://localhost:8767/projects/wine-concept-store.html'
+base='http://localhost:8767/work/wine-concept-store.html'
 try:
   with sync_playwright() as p:
     b = p.chromium.launch()

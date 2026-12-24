@@ -2,7 +2,7 @@
 import subprocess, time, numpy as np, cv2
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen(['python3','-m','http.server','8796','-d','site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
-URL='http://localhost:8796/projects/wine-concept-store.html'
+URL='http://localhost:8796/work/wine-concept-store.html'
 READY="""async()=>{document.querySelectorAll('.details img').forEach(i=>i.loading='eager');await Promise.all([...document.querySelectorAll('.details__panel:not([hidden]) img')].map(i=>i.decode().catch(()=>0)));await document.fonts.ready}"""
 try:
   with sync_playwright() as p:

@@ -10,7 +10,7 @@ try:
     b=p.chromium.launch(ignore_default_args=['--hide-scrollbars'])
     for w,h in ((1920,950),(1440,900),(1100,700),(390,844)):
         pg=b.new_page(viewport={'width':w,'height':h}); errs=[]; pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-        pg.goto('http://localhost:8795/projects/wine-concept-store.html',wait_until='networkidle')
+        pg.goto('http://localhost:8795/work/wine-concept-store.html',wait_until='networkidle')
         pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(1500)
         print(w,pg.evaluate(JS),errs)
         if w in (1920,390):
