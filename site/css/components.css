@@ -293,3 +293,63 @@
   .renders__vitrine { aspect-ratio: 540 / 455.53; }
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
+
+/* Details: a project within the project, on clean white. Two details in tabs (the wine bar first), with big sans tabs and the arrows of the plans.
+   Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
+   with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */
+.details { padding: var(--space-48); background: var(--color-bg); overflow-x: clip; }
+.details__bar { position: relative; height: calc(33 * var(--u)); margin-bottom: var(--space-24); }
+.details__tabs { display: flex; align-items: flex-start; gap: var(--space-16); }
+.details__tab { padding: 0 0 var(--space-4); border: 0; border-bottom: var(--underline-accent) solid transparent; background: none; text-align: left; white-space: nowrap; font-weight: var(--fw-regular); color: var(--color-text-muted); cursor: pointer; }
+.details__tab::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
+.details__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
+.details__arrows { left: calc(497.8 * var(--u)); top: calc(1.5 * var(--u)); }
+.details__panel { position: relative; height: calc(623 * var(--u)); }
+.details__panel[hidden] { display: none; }
+.details__item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); margin: 0; }
+.details__head { display: flex; justify-content: space-between; height: calc(20 * var(--u)); }
+.details__item--section { --x: 0; --y: 0; width: calc(559 * var(--u)); }
+.details__key { width: calc(103 / 4 * var(--u)); height: auto; }
+.details__drawing { position: absolute; left: calc(var(--dx) * var(--u)); top: calc(var(--dy) * var(--u)); width: calc(var(--w) * var(--u)); }
+.details__drawing img { display: block; width: 100%; height: auto; max-width: none; }
+.details__drawing .details__marks { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); }
+
+.details__panel--bar .details__item--section { --dx: 0; --dy: 44.28; --w: 604; --mx: calc(5 / 604 * 100%); --my: calc(113.22 / 578.5 * 100%); --mw: calc(616.25 / 604 * 100%); }
+.details__panel--bar .details__item--a { --x: 757; --y: 0; --dx: 16.13; --dy: 44; --w: 222; }
+.details__panel--bar .details__item--b { --x: 1074.75; --y: 0; --dx: 16; --dy: 44; --w: 222; }
+.details__panel--bar .details__item--c { --x: 757; --y: 314.25; --dx: 0; --dy: 43.7; --w: 254.3; }
+.details__panel--bar .details__item--d { --x: 1074.5; --y: 314.25; --dx: 0; --dy: 43.9; --w: 254.3; }
+.details__panel--shelf .details__item--section { --dx: 121.5; --dy: 44; --w: 401; --mx: calc(-23 / 401 * 100%); --my: calc(113 / 579 * 100%); --mw: calc(418 / 401 * 100%); }
+.details__panel--shelf .details__item--a { --x: 757; --y: 0; --dx: 0; --dy: 44; --w: 237; }
+.details__panel--shelf .details__item--b { --x: 1092; --y: 0; --dx: 0; --dy: 44; --w: 237; }
+.details__panel--shelf .details__item--c { --x: 757; --y: 329; --dx: 0; --dy: 44; --w: 237; }
+.details__panel--shelf .details__item--d { --x: 1092; --y: 329; --dx: 0; --dy: 44; --w: 237; }
+
+/* Magnifier: a round lens in the accent line of the drawings, centred on the pointer. js/magnifier.js fills and moves it. */
+[data-magnify] { cursor: none; }
+.magnifier {
+  position: absolute; z-index: 5; left: 0; top: 0;
+  width: calc(240 * var(--u)); height: calc(240 * var(--u));
+  border: max(1px, calc(1 * var(--u))) solid var(--color-accent); border-radius: 50%;
+  background: var(--color-bg); overflow: hidden; pointer-events: none;
+  opacity: 0; scale: .85; transition: opacity .16s ease, scale .16s ease;
+}
+.magnifier.is-on { opacity: 1; scale: 1; }
+.magnifier__view { position: absolute; left: 0; top: 0; will-change: transform; }
+.magnifier__view img { position: absolute; max-width: none; height: auto; }
+@media (prefers-reduced-motion: reduce) { .magnifier { transition: none; } }
+
+@media (max-width: 767px) {
+  .details { padding: var(--space-48) var(--page-padding-mobile); }
+  .details__bar { height: auto; margin-bottom: var(--space-24); }
+  .details__tab { font-size: calc(17 * var(--u)); }
+  .details__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
+  .details__panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
+  .details__item { position: static; width: auto; }
+  .details__item--section { grid-column: 1 / -1; width: auto; }
+  .details__drawing { position: relative; left: auto; top: auto; width: 100%; margin-top: var(--space-16); }
+  .details__panel--bar .details__item--section .details__drawing { width: 97%; }
+  .details__panel--shelf .details__item--section .details__drawing { width: 84%; margin-inline: auto; }
+  [data-magnify] { cursor: auto; }
+  .magnifier { width: 200px; height: 200px; }
+}

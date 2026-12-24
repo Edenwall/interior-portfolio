@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <script src="/js/menu.js" defer></script>
-  <script src="/js/plans.js" defer></script>
+  <script src="/js/tabs.js" defer></script>
+  <script src="/js/magnifier.js" defer></script>
 </head>
 <body>
   <a class="skip-link t-ui" href="#main">Skip to content</a>
@@ -56,7 +57,7 @@
         </div>
       </div>
     </section>
-    <section class="plans" aria-labelledby="plans-title">
+    <section class="plans" data-tabs aria-labelledby="plans-title">
       <h2 class="t-heading plans__title" id="plans-title">plans</h2>
 
       <div class="plans__main">
@@ -66,10 +67,10 @@
             <button class="plans__tab" type="button" role="tab" id="tab-ceiling" aria-controls="panel-ceiling" aria-selected="false" tabindex="-1" data-label="Ceiling Plan:">Ceiling Plan:</button>
           </div>
           <div class="plans__arrows">
-            <button class="plans__arrow" type="button" data-plans-step="-1" aria-label="Previous plan" disabled>
+            <button class="plans__arrow" type="button" data-step="-1" aria-label="Previous plan" disabled>
               <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M7.1 .85 .9 10l6.2 9.15"/></svg>
             </button>
-            <button class="plans__arrow" type="button" data-plans-step="1" aria-label="Next plan">
+            <button class="plans__arrow" type="button" data-step="1" aria-label="Next plan">
               <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M.9 .85 7.1 10 .9 19.15"/></svg>
             </button>
           </div>
@@ -164,6 +165,88 @@
           <img src="/images/renders/bar-1376.jpg" srcset="/images/renders/bar-960.jpg 960w, /images/renders/bar-1376.jpg 1376w" sizes="(max-width: 767px) calc(100vw - 40px), 57vw" width="1376" height="768" loading="lazy" decoding="async" alt="Inside the store: the round wine tasting bar on a terrazzo circle with curved wooden benches, under ribbed pendants with rings of light">
         </picture>
       </figure>
+    </section>
+    <section class="details" aria-label="Details" data-tabs>
+      <div class="details__bar">
+        <div class="details__tabs" role="tablist" aria-label="Details">
+          <button class="t-heading details__tab" type="button" role="tab" id="tab-bar" aria-controls="panel-bar" aria-selected="true" data-label="wine bar detail">wine bar detail</button>
+          <button class="t-heading details__tab" type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-label="shelving unit detail">shelving unit detail</button>
+        </div>
+        <div class="plans__arrows details__arrows">
+          <button class="plans__arrow" type="button" data-step="-1" aria-label="Previous detail" disabled>
+            <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M7.1 .85 .9 10l6.2 9.15"/></svg>
+          </button>
+          <button class="plans__arrow" type="button" data-step="1" aria-label="Next detail">
+            <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M.9 .85 7.1 10 .9 19.15"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="details__panel details__panel--bar" role="tabpanel" id="panel-bar" aria-labelledby="tab-bar">
+        <figure class="details__item details__item--section">
+          <figcaption class="details__head"><span class="t-label">Section:</span><img class="details__key" src="/images/details/bar-key-103.webp" width="103" height="80" alt="Key plan: where the wine bar stands in the store" loading="lazy" decoding="async"></figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/bar-section-1280.webp" srcset="/images/details/bar-section-1280.webp 1280w, /images/details/bar-section-1920.webp 1920w" sizes="(max-width: 767px) calc(100vw - 40px), 42vw" data-zoom-src="/images/details/bar-section-4200.webp" width="5688" height="5448" loading="lazy" decoding="async" alt="Section through the wine bar: the suspended ribbed canopy with a bottle and glass shelf, the bar counter and the bench, with construction notes in Hebrew">
+            <img class="details__marks" src="/images/details/bar-marks-2465.webp" width="2465" height="1604" loading="lazy" decoding="async" alt="Section lines A to D">
+          </div>
+        </figure>
+        <figure class="details__item details__item--a">
+          <figcaption class="t-label details__head">Plan A:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/bar-plan-a-700.webp" srcset="/images/details/bar-plan-a-700.webp 700w, /images/details/bar-plan-a-1457.webp 1457w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/bar-plan-a-1457.webp" width="1457" height="1456" loading="lazy" decoding="async" alt="Plan A of the wine bar: the canopy frame and its steel supports">
+          </div>
+        </figure>
+        <figure class="details__item details__item--b">
+          <figcaption class="t-label details__head">Plan B:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/bar-plan-b-700.webp" srcset="/images/details/bar-plan-b-700.webp 700w, /images/details/bar-plan-b-1457.webp 1457w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/bar-plan-b-1457.webp" width="1457" height="1456" loading="lazy" decoding="async" alt="Plan B of the wine bar: the curved hanging shelf under the canopy">
+          </div>
+        </figure>
+        <figure class="details__item details__item--c">
+          <figcaption class="t-label details__head">Plan C:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/bar-plan-c-700.webp" srcset="/images/details/bar-plan-c-700.webp 700w, /images/details/bar-plan-c-1668.webp 1668w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/bar-plan-c-1668.webp" width="1668" height="1546" loading="lazy" decoding="async" alt="Plan C of the wine bar: the counter top with three benches around it">
+          </div>
+        </figure>
+        <figure class="details__item details__item--d">
+          <figcaption class="t-label details__head">Plan D:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/bar-plan-d-700.webp" srcset="/images/details/bar-plan-d-700.webp 700w, /images/details/bar-plan-d-1668.webp 1668w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/bar-plan-d-1668.webp" width="1668" height="1544" loading="lazy" decoding="async" alt="Plan D of the wine bar: the counter frame, the cabinets and the bench frames">
+          </div>
+        </figure>
+      </div>
+      <div class="details__panel details__panel--shelf" role="tabpanel" id="panel-shelf" aria-labelledby="tab-shelf" hidden>
+        <figure class="details__item details__item--section">
+          <figcaption class="details__head"><span class="t-label">Section:</span><img class="details__key" src="/images/details/shelf-key-103.webp" width="103" height="80" alt="Key plan: where the shelving unit stands in the store" loading="lazy" decoding="async"></figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/shelf-section-1604.webp" srcset="/images/details/shelf-section-1604.webp 1604w" sizes="(max-width: 767px) calc(100vw - 40px), 28vw" data-zoom-src="/images/details/shelf-section-1604.webp" width="1604" height="2316" loading="lazy" decoding="async" alt="Section through the shelving unit: a steel column from ceiling to floor with the ribbed canopy, a bottle shelf and the base, with construction notes in Hebrew">
+            <img class="details__marks" src="/images/details/shelf-marks-1672.webp" width="1672" height="1484" loading="lazy" decoding="async" alt="Section lines A to D">
+          </div>
+        </figure>
+        <figure class="details__item details__item--a">
+          <figcaption class="t-label details__head">Plan A:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/shelf-plan-a-708.webp" srcset="/images/details/shelf-plan-a-708.webp 708w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/shelf-plan-a-708.webp" width="708" height="708" loading="lazy" decoding="async" alt="Plan A of the shelving unit: the column and the support arms above the canopy">
+          </div>
+        </figure>
+        <figure class="details__item details__item--b">
+          <figcaption class="t-label details__head">Plan B:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/shelf-plan-b-708.webp" srcset="/images/details/shelf-plan-b-708.webp 708w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/shelf-plan-b-708.webp" width="708" height="708" loading="lazy" decoding="async" alt="Plan B of the shelving unit: the canopy frame">
+          </div>
+        </figure>
+        <figure class="details__item details__item--c">
+          <figcaption class="t-label details__head">Plan C:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/shelf-plan-c-708.webp" srcset="/images/details/shelf-plan-c-708.webp 708w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/shelf-plan-c-708.webp" width="708" height="708" loading="lazy" decoding="async" alt="Plan C of the shelving unit: the round shelf in six parts, one filled with bottles">
+          </div>
+        </figure>
+        <figure class="details__item details__item--d">
+          <figcaption class="t-label details__head">Plan D:</figcaption>
+          <div class="details__drawing" data-magnify>
+            <img src="/images/details/shelf-plan-d-708.webp" srcset="/images/details/shelf-plan-d-708.webp 708w" sizes="(max-width: 767px) calc(50vw - 32px), 18vw" data-zoom-src="/images/details/shelf-plan-d-708.webp" width="708" height="708" loading="lazy" decoding="async" alt="Plan D of the shelving unit: the base">
+          </div>
+        </figure>
+      </div>
     </section>
     <!-- Next sections are added one at a time, after approval. -->
   </main>

@@ -15,8 +15,8 @@ try:
         pg.close()
     # behaviour
     pg=b.new_page(viewport={'width':1440,'height':900}); pg.goto('http://localhost:8779/projects/wine-concept-store.html', wait_until='networkidle')
-    st=lambda: pg.evaluate("({sel:[...document.querySelectorAll('[role=tab]')].map(t=>t.getAttribute('aria-selected')), hidden:[...document.querySelectorAll('.plans__panel')].map(p=>p.hidden), prev:document.querySelector('[data-plans-step=\"-1\"]').disabled, next:document.querySelector('[data-plans-step=\"1\"]').disabled})")
-    print('start', st()); pg.click('[data-plans-step="1"]'); print('after next', st()); pg.click('[data-plans-step="-1"]'); print('after prev', st())
+    st=lambda: pg.evaluate("({sel:[...document.querySelectorAll('[role=tab]')].map(t=>t.getAttribute('aria-selected')), hidden:[...document.querySelectorAll('.plans__panel')].map(p=>p.hidden), prev:document.querySelector('[data-step=\"-1\"]').disabled, next:document.querySelector('[data-step=\"1\"]').disabled})")
+    print('start', st()); pg.click('[data-step="1"]'); print('after next', st()); pg.click('[data-step="-1"]'); print('after prev', st())
     pg.click('#tab-ceiling'); print('tab ceiling', st()); pg.focus('#tab-ceiling'); pg.keyboard.press('ArrowLeft'); print('ArrowLeft', st(), 'focus', pg.evaluate('document.activeElement.id'))
     print('ceiling img loaded before click? ', pg.evaluate("[...document.querySelectorAll('.plans__panel img')].map(i=>i.complete && i.naturalWidth>0)"))
     # mobile

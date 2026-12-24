@@ -14,3 +14,4 @@ Source of truth for the design: Figma file "3D Portfolio", frame "Project" (24:3
 - One section at a time, built exactly from Figma, then wait for approval.
 - After finishing a section: ask for the materials that are still missing (originals, exports), and flag any image that has to be replaced soon because its resolution is too low. Never silently crop a screenshot.
 - Design iterations (options to compare) are made as artifacts, not on the site.
+- Do not open Figma (its calls are limited). Work from the references and files Eden uploads in the chat.

@@ -1,12 +1,9 @@
-/* Plans: Floor Plan / Ceiling Plan tabs and the previous / next arrows. */
-(() => {
-  const root = document.querySelector('.plans');
-  if (!root) return;
-
+/* Tabs with previous / next arrows, for every [data-tabs] block: plans (Floor / Ceiling) and details (Wine Bar / Shelving Unit). */
+document.querySelectorAll('[data-tabs]').forEach((root) => {
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const prev = root.querySelector('[data-plans-step="-1"]');
-  const next = root.querySelector('[data-plans-step="1"]');
+  const prev = root.querySelector('[data-step="-1"]');
+  const next = root.querySelector('[data-step="1"]');
   let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 
   function select(index, focus = false) {
@@ -32,14 +29,14 @@
   });
 
   [prev, next].forEach((btn) =>
-    btn.addEventListener('click', () => select(current + Number(btn.dataset.plansStep)))
+    btn.addEventListener('click', () => select(current + Number(btn.dataset.step)))
   );
 
-  // The plan that is not showing is fetched once the browser is idle, so switching is instant.
+  // The panel that is not showing is fetched once the browser is idle, so switching is instant.
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
   idle(() => {
-    root.querySelectorAll('.plans__panel[hidden] img[loading="lazy"]').forEach((img) => {
+    root.querySelectorAll('[role="tabpanel"][hidden] img[loading="lazy"]').forEach((img) => {
       img.loading = 'eager';
     });
   });
-})();
+});
