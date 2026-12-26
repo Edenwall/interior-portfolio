@@ -19,8 +19,10 @@
   --color-accent-tint: rgb(183 94 73 / 0.25);/* highlight box on the elevation */
   --color-border-map: rgb(143 135 118 / 0.5);/* border of the site-plan map */
   --color-divider: #c7c3bb;                  /* thin line above "Work:" */
-  --color-icon: #333333;                     /* plan arrows */
-  --color-icon-disabled: rgb(0 0 0 / 0.5);   /* plan arrow with nowhere to go */
+  --color-control: #333333;                  /* every button: arrows, close, zoom, mobile menu */
+  --color-control-disabled: #999999;         /* the same button with nowhere to go. Solid, so it is one grey on any background */
+  --color-veil: rgb(255 255 255 / 0.8);      /* light see-through backing of buttons that float over a drawing */
+  --color-scrim: rgb(0 0 0 / 0.5);           /* the page behind a pop-up */
 
   /* Font families */
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;   /* always lowercase */
@@ -50,6 +52,11 @@
   --space-48: calc(48 * var(--u));
   --space-128: calc(128 * var(--u));
   --space-136: calc(136 * var(--u));
+
+  /* Controls: one size and one line for every icon button */
+  --control-size: calc(28 * var(--u));
+  --control-icon: calc(24 * var(--u));
+  --control-stroke: 1.75;
 
   /* Layout */
   --page-padding: var(--space-48);

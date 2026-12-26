@@ -1,5 +1,5 @@
 /* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter, or a double tap) opens it.
-   Zoom: the - / + buttons, the wheel, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail. */
+   Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail. */
 (() => {
   const box = document.querySelector('.lightbox');
   if (!box || !box.showModal) return;
@@ -34,7 +34,7 @@
 
   function fit() {
     const W = el.stage.clientWidth - 48;
-    const H = el.stage.clientHeight - 16;
+    const H = el.stage.clientHeight - 48;
     const w = Math.min(W, H * ratio);
     size = { w, h: w / ratio };
   }
@@ -130,10 +130,8 @@
     keys[e.key]();
   });
 
-  box.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    if (el.stage.contains(e.target)) zoomTo(zoom * Math.exp(-clamp(e.deltaY, -120, 120) * 0.0022), ...fromCentre(e));
-  }, { passive: false });
+  // The wheel does not zoom, and does not scroll the page behind either.
+  box.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
 
   const pointers = new Map();
   let lastTap = 0;

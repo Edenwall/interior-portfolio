@@ -14,7 +14,7 @@ try:
     pg.hover(D%'section'); pg.wait_for_timeout(300); print('lens on the section:',pg.evaluate("!!document.querySelector('.magnifier.is-on')"))
     pg.dblclick(D%'section'); pg.wait_for_timeout(1500); st('open'); pg.screenshot(path='/tmp/ctx/lb1.png')
     pg.click('[data-lb=in]'); pg.click('[data-lb=in]'); st('+ +'); pg.mouse.move(700,400); pg.mouse.down(); pg.mouse.move(560,300,steps=4); pg.mouse.up(); st('drag'); pg.screenshot(path='/tmp/ctx/lb2.png')
-    pg.mouse.wheel(0,-300); st('wheel in'); pg.click('[data-lb=out]'); st('-'); pg.dblclick('[data-lb=stage]'); st('dblclick resets')
+    pg.mouse.wheel(0,-300); st('wheel does nothing'); pg.click('[data-lb=out]'); st('-'); pg.dblclick('[data-lb=stage]'); st('dblclick resets')
     for i in range(4): pg.click('[data-lb=next]'); st('next')
     pg.screenshot(path='/tmp/ctx/lb3.png'); pg.keyboard.press('ArrowLeft'); pg.keyboard.press('+'); st('keys')
     pg.keyboard.press('Escape'); print('closed',not pg.evaluate("document.querySelector('.lightbox').open"))

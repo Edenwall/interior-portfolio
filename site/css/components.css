@@ -75,7 +75,7 @@
     display: block;
     width: 22px;
     height: 1.5px;
-    background: var(--color-text);
+    background: var(--color-control);
     transition: transform 0.2s ease;
   }
   .site-header__toggle[aria-expanded="true"] span:first-child { transform: translateY(4.75px) rotate(45deg); }
@@ -159,6 +159,16 @@
 }
 
 
+/* Icon button: the one button of the site (arrows, close, zoom). Every icon is drawn in a 24 box with the same line and takes its color from here. */
+.controls { display: flex; align-items: center; gap: calc(14.4 * var(--u)); }
+.icon-btn { flex: none; display: grid; place-items: center; width: var(--control-size); height: var(--control-size); padding: 0; border: 0; background: none; color: var(--color-control); cursor: pointer; }
+.icon-btn:disabled { color: var(--color-control-disabled); cursor: default; }
+.icon-btn svg { display: block; width: var(--control-icon); height: var(--control-icon); fill: none; stroke: currentColor; stroke-width: var(--control-stroke); }
+@media (max-width: 767px) {
+  .controls { gap: 0; }
+  .icon-btn { width: 44px; height: 44px; }
+}
+
 /* Plans: title, Floor/Ceiling tabs with arrows, the plan with its section lines, and the site plan + elevation on the right.
    Figma (frame 1440): section padding 48, left column 766, gap 142, right column 436.
    The stage is the 766 x 623 frame of the section-line drawing. The plan sits inside it at (43, 36), 667.6 wide. It is a transparent image,
@@ -198,20 +208,7 @@
 }
 .plans__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
 
-.plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; display: flex; gap: calc(14.4 * var(--u)); }
-.plans__arrow {
-  display: grid;
-  place-items: center;
-  width: calc(28 * var(--u));
-  height: calc(28 * var(--u));
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-icon);
-  cursor: pointer;
-}
-.plans__arrow:disabled { color: var(--color-icon-disabled); cursor: default; }
-.plans__arrow svg { width: calc(8 * var(--u)); height: calc(19 * var(--u)); overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.55; }
+.plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; }
 
 .plans__stage { position: relative; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
@@ -244,7 +241,7 @@
   .plans { display: block; padding: var(--space-48) var(--page-padding-mobile); }
   .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
   .plans__tabs { gap: var(--space-16); }
-  .plans__arrows { position: static; gap: var(--space-4); }
+  .plans__arrows { position: static; }
   .plans__site { margin-top: var(--space-48); }
 }
 
@@ -303,7 +300,7 @@
 .details__tab { padding: 0 0 var(--space-4); border: 0; border-bottom: var(--underline-accent) solid transparent; background: none; text-align: left; white-space: nowrap; font-weight: var(--fw-regular); color: var(--color-text-muted); cursor: pointer; }
 .details__tab::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
 .details__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
-.details__arrows { left: calc(497.8 * var(--u)); top: calc(1.5 * var(--u)); }
+.details__arrows { position: absolute; left: calc(497.8 * var(--u)); top: calc(1.5 * var(--u)); }
 .details__panel { position: relative; height: calc(623 * var(--u)); }
 .details__panel[hidden] { display: none; }
 .details__item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); margin: 0; }
@@ -354,34 +351,31 @@
   .magnifier { width: 200px; height: 200px; }
 }
 
-/* Lightbox: a detail drawing in a pop-up, opened by a double click. White sheet, accent hairline, the chevrons of the tabs, and - / + for the zoom.
-   js/lightbox.js fills it. */
+/* Lightbox: a detail drawing in a pop-up, opened by a double click. A clean white sheet, 24 from every side of the window. The drawing has the whole
+   sheet; the menus float over it, each on a light see-through backing. js/lightbox.js fills it. */
 [data-lightbox] { cursor: zoom-in; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 [data-lightbox][data-magnify] { cursor: none; }
-.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--space-48); border: 0; background: none; overflow: hidden; }
-.lightbox::backdrop { background: rgb(0 0 0 / 0.5); }
+.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--space-24); border: 0; background: none; overflow: hidden; }
+.lightbox::backdrop { background: var(--color-scrim); }
 .lightbox[open] { animation: lightbox-in .18s ease; }
 @keyframes lightbox-in { from { opacity: 0; } }
-.lightbox__panel { display: flex; flex-direction: column; height: 100%; border: max(1px, calc(1 * var(--u))) solid var(--color-accent); background: var(--color-bg); }
-.lightbox__bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: var(--space-16) var(--space-24); }
-.lightbox__title { display: flex; align-items: baseline; gap: var(--space-16); margin: 0; font-weight: inherit; }
-.lightbox__group { display: flex; align-items: center; gap: var(--space-4); }
-.lightbox__btn { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
-.lightbox__btn svg.is-square { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
-.lightbox__level { min-width: calc(48 * var(--u)); text-align: center; }
-.lightbox__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lightbox__panel { position: relative; height: 100%; background: var(--color-bg); overflow: hidden; }
+.lightbox__stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lightbox__stage.can-pan { cursor: grab; }
 .lightbox__stage.is-panning { cursor: grabbing; }
 .lightbox__view { position: absolute; }
 .lightbox__view img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.lightbox__menu { position: absolute; margin: 0; padding: calc(8 * var(--u)); background: var(--color-veil); }
+.lightbox__menu--title { left: var(--space-16); top: var(--space-16); display: flex; align-items: baseline; gap: var(--space-16); font-weight: inherit; pointer-events: none; }
+.lightbox__menu--close { right: var(--space-16); top: var(--space-16); }
+.lightbox__menu--nav { left: var(--space-16); bottom: var(--space-16); }
+.lightbox__menu--zoom { right: var(--space-16); bottom: var(--space-16); gap: var(--space-4); }
+.lightbox__level { min-width: calc(48 * var(--u)); text-align: center; color: var(--color-control); }
 @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
 
 @media (max-width: 767px) {
   [data-lightbox][data-magnify] { cursor: auto; }
-  .lightbox { padding: 0; }
-  .lightbox__panel { border: 0; }
-  .lightbox__bar { padding: 8px 8px 8px var(--page-padding-mobile); }
-  .lightbox__bar--bottom { padding: 8px; }
-  .lightbox__title .t-heading { font-size: 17px; }
-  .lightbox__btn { width: 44px; height: 44px; }
+  .lightbox__menu { padding: 0; }
+  .lightbox__menu--title { padding: 11px 8px; }
+  .lightbox__menu--title .t-heading { font-size: 17px; }
 }

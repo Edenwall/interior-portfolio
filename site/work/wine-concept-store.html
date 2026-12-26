@@ -71,13 +71,9 @@
             <button class="plans__tab" type="button" role="tab" id="tab-floor" aria-controls="panel-floor" aria-selected="true" data-label="Floor Plan:">Floor Plan:</button>
             <button class="plans__tab" type="button" role="tab" id="tab-ceiling" aria-controls="panel-ceiling" aria-selected="false" tabindex="-1" data-label="Ceiling Plan:">Ceiling Plan:</button>
           </div>
-          <div class="plans__arrows">
-            <button class="plans__arrow" type="button" data-step="-1" aria-label="Previous plan" disabled>
-              <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M7.1 .85 .9 10l6.2 9.15"/></svg>
-            </button>
-            <button class="plans__arrow" type="button" data-step="1" aria-label="Next plan">
-              <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M.9 .85 7.1 10 .9 19.15"/></svg>
-            </button>
+          <div class="controls plans__arrows">
+            <button class="icon-btn" type="button" data-step="-1" aria-label="Previous plan" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 3.35 8.9 12.5l6.2 9.15"/></svg></button>
+            <button class="icon-btn" type="button" data-step="1" aria-label="Next plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.35l6.2 9.15-6.2 9.15"/></svg></button>
           </div>
         </div>
 
@@ -177,13 +173,9 @@
           <button class="t-heading details__tab" type="button" role="tab" id="tab-bar" aria-controls="panel-bar" aria-selected="true" data-label="wine bar detail">wine bar detail</button>
           <button class="t-heading details__tab" type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-label="shelving unit detail">shelving unit detail</button>
         </div>
-        <div class="plans__arrows details__arrows">
-          <button class="plans__arrow" type="button" data-step="-1" aria-label="Previous detail" disabled>
-            <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M7.1 .85 .9 10l6.2 9.15"/></svg>
-          </button>
-          <button class="plans__arrow" type="button" data-step="1" aria-label="Next detail">
-            <svg viewBox="0 0 8 19" aria-hidden="true"><path d="M.9 .85 7.1 10 .9 19.15"/></svg>
-          </button>
+        <div class="controls details__arrows">
+          <button class="icon-btn" type="button" data-step="-1" aria-label="Previous detail" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 3.35 8.9 12.5l6.2 9.15"/></svg></button>
+          <button class="icon-btn" type="button" data-step="1" aria-label="Next detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.35l6.2 9.15-6.2 9.15"/></svg></button>
         </div>
       </div>
       <div class="details__panel details__panel--bar" role="tabpanel" id="panel-bar" aria-labelledby="tab-bar">
@@ -255,21 +247,19 @@
     </section>
     <dialog class="lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox__panel">
-        <div class="lightbox__bar">
-          <h2 class="lightbox__title" id="lightbox-title"><span class="t-heading" data-lb="detail"></span> <span class="t-label" data-lb="name" aria-live="polite"></span></h2>
-          <button class="plans__arrow lightbox__btn" type="button" data-lb="close" aria-label="Close"><svg class="is-square" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5l13 13M14.5 1.5l-13 13"/></svg></button>
-        </div>
         <div class="lightbox__stage" data-lb="stage"><div class="lightbox__view" data-lb="view"></div></div>
-        <div class="lightbox__bar lightbox__bar--bottom">
-          <div class="lightbox__group">
-            <button class="plans__arrow lightbox__btn" type="button" data-lb="prev" aria-label="Previous drawing"><svg viewBox="0 0 8 19" aria-hidden="true"><path d="M7.1 .85 .9 10l6.2 9.15"/></svg></button>
-            <button class="plans__arrow lightbox__btn" type="button" data-lb="next" aria-label="Next drawing"><svg viewBox="0 0 8 19" aria-hidden="true"><path d="M.9 .85 7.1 10 .9 19.15"/></svg></button>
-          </div>
-          <div class="lightbox__group">
-            <button class="plans__arrow lightbox__btn" type="button" data-lb="out" aria-label="Zoom out"><svg class="is-square" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14"/></svg></button>
-            <output class="t-ui lightbox__level" data-lb="level">100%</output>
-            <button class="plans__arrow lightbox__btn" type="button" data-lb="in" aria-label="Zoom in"><svg class="is-square" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14M8 1v14"/></svg></button>
-          </div>
+        <h2 class="lightbox__menu lightbox__menu--title" id="lightbox-title"><span class="t-heading" data-lb="detail"></span> <span class="t-label" data-lb="name" aria-live="polite"></span></h2>
+        <div class="lightbox__menu lightbox__menu--close controls">
+          <button class="icon-btn" type="button" data-lb="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5l14 14M19 5.5l-14 14"/></svg></button>
+        </div>
+        <div class="lightbox__menu lightbox__menu--nav controls">
+          <button class="icon-btn" type="button" data-lb="prev" aria-label="Previous drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 3.35 8.9 12.5l6.2 9.15"/></svg></button>
+          <button class="icon-btn" type="button" data-lb="next" aria-label="Next drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.35l6.2 9.15-6.2 9.15"/></svg></button>
+        </div>
+        <div class="lightbox__menu lightbox__menu--zoom controls">
+          <button class="icon-btn" type="button" data-lb="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5h14"/></svg></button>
+          <output class="t-ui lightbox__level" data-lb="level">100%</output>
+          <button class="icon-btn" type="button" data-lb="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5h14M12 5.5v14"/></svg></button>
         </div>
       </div>
     </dialog>
