@@ -164,6 +164,12 @@
 .icon-btn { flex: none; display: grid; place-items: center; width: var(--control-size); height: var(--control-size); padding: 0; border: 0; background: none; color: var(--color-control); cursor: pointer; }
 .icon-btn:disabled { color: var(--color-control-disabled); cursor: default; }
 .icon-btn svg { display: block; width: var(--control-icon); height: var(--control-icon); fill: none; stroke: currentColor; stroke-width: var(--control-stroke); }
+.icon-btn svg path { vector-effect: non-scaling-stroke; }
+/* Minus and plus are borders, not strokes: a browser always paints a border on whole pixels, so both arms are equally thick and exactly the token color. */
+.icon-btn--minus, .icon-btn--plus { position: relative; }
+.icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { content: ""; position: absolute; inset: 0; margin: auto; }
+.icon-btn--minus::before, .icon-btn--plus::before { width: calc(14 * var(--u)); height: 0; border-top: calc(var(--control-stroke) + 0.3px) solid currentColor; }
+.icon-btn--plus::after { width: 0; height: calc(14 * var(--u)); border-left: calc(var(--control-stroke) + 0.3px) solid currentColor; }
 @media (max-width: 767px) {
   .controls { gap: 0; }
   .icon-btn { width: 44px; height: 44px; }
@@ -353,7 +359,7 @@
 
 /* Lightbox: a detail drawing in a pop-up, opened by a double click. A clean white sheet, 24 from every side of the window. The drawing has the whole
    sheet; the menus float over it, each on a light see-through backing. js/lightbox.js fills it. */
-[data-lightbox] { cursor: zoom-in; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+[data-lightbox] { cursor: default; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 [data-lightbox][data-magnify] { cursor: none; }
 .lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--space-24); border: 0; background: none; overflow: hidden; }
 .lightbox::backdrop { background: var(--color-scrim); }

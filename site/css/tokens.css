@@ -56,7 +56,7 @@
   /* Controls: one size and one line for every icon button */
   --control-size: calc(28 * var(--u));
   --control-icon: calc(24 * var(--u));
-  --control-stroke: 1.75;
+  --control-stroke: max(calc(1.75 * var(--u)), 2.25px);   /* never so thin that the line blurs and looks lighter than its color */
 
   /* Layout */
   --page-padding: var(--space-48);
@@ -80,4 +80,9 @@
     html { container-type: inline-size; }
     :root { --u: calc(100cqw / 1440); }
   }
+}
+
+/* Sharper screens (Windows at 125% and up, retina) need less than that */
+@media (min-resolution: 1.2dppx) {
+  :root { --control-stroke: max(calc(1.75 * var(--u)), 1.85px); }
 }
