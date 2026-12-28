@@ -1,5 +1,5 @@
 /* Works page: a vertical carousel of projects.
-   One scroll (wheel, swipe or arrow keys) moves one project, in a loop. A click opens the project (js/site.js does the page change): its frame grows
+   One scroll (wheel, swipe or arrow keys) moves one project, in a loop. A click on the project at the top opens it (js/site.js does the page change), a click on the one below brings it up: its frame grows
    to the full hero, the 50% goes away and the title turns white. On the way back the same thing runs backwards. */
 site.module((page, signal) => {
   const root = page.querySelector('.work');
@@ -39,7 +39,8 @@ site.module((page, signal) => {
     items.forEach((item, i) => {
       const slot = mod(i - pos + 1.5, N) - 1.5;
       const push = opening ? opening.shift + (slot > 0.01 && item !== opening.item ? opening.extra : 0) : 0;
-      item.style.transform = `translate3d(0, ${slot * step + push}px, 0)`;
+      const y = Math.round((slot * step + push) * devicePixelRatio) / devicePixelRatio;      // whole screen pixels keep the title sharp and still
+      item.style.transform = y ? `translate3d(0, ${y}px, 0)` : 'none';
       item.style.visibility = slot > N - 2.4 || slot < -0.99 ? 'hidden' : '';   // above the top or far below
     });
   }
@@ -121,13 +122,12 @@ site.module((page, signal) => {
   });
 
   /* Opening and closing, driven by js/site.js: pick a project, then open(k) from 0 (as on this page) to 1 (as on the project page). */
-  function pick(path, atTop = false) {
+  function pick(path) {
     cancelAnimationFrame(frame);
     busy = false;
     touch = null;
     let item = picked && site.clean(picked.querySelector('a').pathname) === path ? picked : null;
     if (!item) item = items.find((i) => site.clean(i.querySelector('a').pathname) === path) || items[0];
-    if (atTop) pos = items.indexOf(item);
     const hero = item.querySelector('.hero');
     const small = hero.getBoundingClientRect().height;
     const probe = document.createElement('div');
@@ -161,7 +161,14 @@ site.module((page, signal) => {
     draw();
   }
   let picked = null;                      // the very copy that was clicked, which is not always the first one with this address
-  root.addEventListener('click', (e) => { picked = e.target.closest('.work__item'); }, true);
+  root.addEventListener('click', (e) => {
+    const item = e.target.closest('.work__item');
+    if (!item || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const slot = Math.round(mod(items.indexOf(item) - pos + 1, N) - 1);
+    if (busy || opening || slot) e.preventDefault();      // js/site.js leaves a prevented click alone
+    if (!busy && !opening && slot) moveTo(Math.round(pos) + slot);   // a project that is half out of view only comes up, like a scroll
+    else picked = item;
+  }, true);
   root.reel = { pick, open, done };
 
   addEventListener('resize', () => { measure(); draw(); }, { signal });

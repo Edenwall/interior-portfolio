@@ -133,7 +133,7 @@ const site = (() => {
     life.abort();
     start(main);
     const reel = main.querySelector('.work').reel;
-    reel.pick(from, true);
+    reel.pick(from);     // the page starts with the first project, so a later one goes back to its place below it
     if (glide) {
       const set = (k) => {
         const shift = -y * (1 - k);
@@ -198,6 +198,8 @@ const site = (() => {
     const path = clean(location.pathname);
     if (isOurs(path)) go(path, false); else location.reload();
   });
+
+  addEventListener('resize', () => html.style.setProperty('--dp', `${1 / (devicePixelRatio || 1)}px`));
 
   document.addEventListener('DOMContentLoaded', () => {
     start(document.querySelector('main'));

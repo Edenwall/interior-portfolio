@@ -56,7 +56,7 @@
   /* Controls: one size and one line for every icon button */
   --control-size: calc(28 * var(--u));
   --control-icon: calc(24 * var(--u));
-  --control-stroke: max(calc(1.75 * var(--u)), 2.25px);   /* never so thin that the line blurs and looks lighter than its color */
+  --control-stroke: calc(1.55 * var(--u));   /* the line of the arrows in Eden's design */
 
   /* Layout */
   --page-padding: var(--space-48);
@@ -82,7 +82,10 @@
   }
 }
 
-/* Sharper screens (Windows at 125% and up, retina) need less than that */
-@media (min-resolution: 1.2dppx) {
-  :root { --control-stroke: max(calc(1.75 * var(--u)), 1.85px); }
+
+/* Whole screen pixels for the hero and its title. The title is drawn once while the project opens and again on the project page; between pixels the two
+   drawings round differently and the lines jump. --dp is one pixel of this screen, set in the head of every page. */
+:root { --hero-gap: calc(40 * var(--u)); --head-h: var(--header-height); --title-inset: var(--page-padding); --title-line: calc(var(--fs-title) * var(--lh-tight)); }
+@supports (width: round(1px, 1px)) {
+  .site-header, main { --head-h: round(var(--header-height), var(--dp, 1px)); --hero-gap: round(calc(40 * var(--u)), var(--dp, 1px)); --title-inset: round(var(--page-padding), var(--dp, 1px)); --title-line: round(calc(var(--fs-title) * var(--lh-tight)), var(--dp, 1px)); }
 }

@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: var(--header-height);
+  height: var(--head-h);
   padding-inline: var(--page-padding);
 }
 
@@ -132,7 +132,7 @@ html { scrollbar-gutter: stable; }                            /* the same width 
 .js.page-work { height: 100%; overflow: hidden; }
 .page-work .site-header { position: relative; z-index: 10; background: var(--color-bg); }
 .js .work { position: fixed; inset: 0; overflow: hidden; }
-.js .work__item { position: absolute; left: 0; right: 0; top: calc(var(--header-height) + 40 * var(--u)); margin: 0; will-change: transform; }
+.js .work__item { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + var(--hero-gap)); margin: 0; will-change: transform; }
 /* Between the pages (js/site.js) */
 main:focus { outline: none; }
 main.is-returning .work { z-index: 5; }
@@ -153,11 +153,11 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .hero--wine { --hero-x: -170.8; --hero-y: -110.7; --hero-w: 1563; }          /* crop measured from Eden's reference */
 .hero--embassy { --hero-h: 636; }                                            /* the whole photo, not cropped */
 .hero img { position: absolute; left: calc(var(--hero-x) * var(--u)); top: calc(var(--hero-y) * var(--u)); width: calc(var(--hero-w) * var(--u)); max-width: none; height: auto; display: block; }
-.hero__title { position: absolute; z-index: 1; left: var(--page-padding); top: var(--page-padding); margin: 0; color: #fff; }
+.hero__title { position: absolute; z-index: 1; left: var(--title-inset); top: var(--title-inset); margin: 0; color: #fff; line-height: var(--title-line); will-change: transform; }   /* its own layer on both pages, so it is drawn the same way */
 
 /* Project intro: the hero, then a row on the same two-column grid as the plans section: paragraphs in the left column (766), meta in the right
    (436 at x=956). Row padding 48. */
-.project-intro .hero { margin-top: calc(40 * var(--u)); }
+.project-intro .hero { margin-top: var(--hero-gap); will-change: transform; }   /* a layer, like a project on the works page, so both round the same way */
 .project-intro__info {
   display: grid;
   grid-template-columns: calc(766 * var(--u)) calc(436 * var(--u));
@@ -181,7 +181,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .hero img { left: 0; top: 0; width: 100%; height: 460px; object-fit: cover; object-position: var(--hero-focus, 50%) 50%; }
   .hero--wine { --hero-focus: 38%; }
   .hero--embassy { --hero-focus: 42%; }
-  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: var(--page-padding-mobile); font-size: min(24px, 6.15vw); }   /* so every title keeps its two lines */
+  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: var(--page-padding-mobile); font-size: min(24px, 6.15vw); line-height: 27px; }   /* so every title keeps its two lines */
   .project-intro .hero { margin-top: 0; }
   .project-intro__info { grid-template-columns: 1fr; row-gap: var(--space-32); padding: var(--space-32) var(--page-padding-mobile) var(--space-48); }
   .project-intro__body { grid-template-columns: 1fr; row-gap: calc(var(--fs-label) * var(--lh-body)); }
@@ -197,10 +197,21 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 /* Minus and plus are borders, not strokes: a browser always paints a border on whole pixels, so both arms are equally thick and exactly the token color. */
 .icon-btn--minus, .icon-btn--plus { position: relative; }
 .icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { content: ""; position: absolute; inset: 0; margin: auto; }
-.icon-btn--minus::before, .icon-btn--plus::before { width: calc(14 * var(--u)); height: 0; border-top: calc(var(--control-stroke) + 0.3px) solid currentColor; }
-.icon-btn--plus::after { width: 0; height: calc(14 * var(--u)); border-left: calc(var(--control-stroke) + 0.3px) solid currentColor; }
+.icon-btn--minus::before, .icon-btn--plus::before { width: calc(14 * var(--u)); height: 0; border-top: var(--control-stroke) solid currentColor; }
+.icon-btn--plus::after { width: 0; height: calc(14 * var(--u)); border-left: var(--control-stroke) solid currentColor; }
+@supports (width: round(1px, 1px)) {   /* on whole screen pixels, so the thin lines stay solid */
+  .icon-btn { width: round(var(--control-size), var(--dp, 1px)); height: round(var(--control-size), var(--dp, 1px)); }
+  .controls { gap: round(calc(14.4 * var(--u)), var(--dp, 1px)); }
+  .icon-btn { --line: calc(round(var(--control-stroke), var(--dp, 1px)) + 0.05px); }
+  .icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { inset: auto; margin: 0; }
+  .icon-btn--minus::before, .icon-btn--plus::before { border-top-width: var(--line); }
+  .icon-btn--plus::after { border-left-width: var(--line); }
+  .icon-btn--minus::before, .icon-btn--plus::before { width: round(calc(14 * var(--u)), var(--dp, 1px)); left: round(calc(var(--control-size) / 2 - 7 * var(--u)), var(--dp, 1px)); top: round(calc((var(--control-size) - var(--control-stroke)) / 2), var(--dp, 1px)); }
+  .icon-btn--plus::after { height: round(calc(14 * var(--u)), var(--dp, 1px)); top: round(calc(var(--control-size) / 2 - 7 * var(--u)), var(--dp, 1px)); left: round(calc((var(--control-size) - var(--control-stroke)) / 2), var(--dp, 1px)); }
+}
 @media (max-width: 767px) {
   .controls { gap: 0; }
+  .controls { --control-size: 44px; }
   .icon-btn { width: 44px; height: 44px; }
 }
 
@@ -407,6 +418,12 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .lightbox__menu--nav { left: var(--space-16); bottom: var(--space-16); }
 .lightbox__menu--zoom { right: var(--space-16); bottom: var(--space-16); gap: var(--space-4); }
 .lightbox__level { min-width: calc(48 * var(--u)); text-align: center; color: var(--color-control); }
+@supports (width: round(1px, 1px)) {
+  .lightbox { padding: round(var(--space-24), var(--dp, 1px)); }
+  .lightbox__menu { --edge: round(var(--space-16), var(--dp, 1px)); padding: round(calc(8 * var(--u)), var(--dp, 1px)); }
+  .lightbox__menu--zoom { bottom: var(--edge); right: var(--edge); gap: round(var(--space-4), var(--dp, 1px)); }
+  .lightbox__level { width: round(calc(48 * var(--u)), var(--dp, 1px)); }
+}
 @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
 
 @media (max-width: 767px) {
