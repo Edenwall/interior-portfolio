@@ -1,7 +1,7 @@
 /* Round magnifier for every [data-magnify] drawing. With a mouse it follows the pointer; on touch a tap opens it and a tap outside closes it.
    It shows the image that is already on the page at once, then swaps in the full-size file (data-zoom-src) when that has loaded. */
-(() => {
-  const drawings = [...document.querySelectorAll('[data-magnify]')];
+site.module((page, signal) => {
+  const drawings = [...page.querySelectorAll('[data-magnify]')];
   if (!drawings.length) return;
 
   const lens = document.createElement('div');
@@ -72,13 +72,13 @@
     if (!drawing) { if (active) close(); return; }
     if (active !== drawing) open(drawing);
     move(e.clientX, e.clientY);
-  });
+  }, { signal });
   // The page can scroll under a still mouse: keep the lens on the pointer, and close it when the drawing has moved away.
   addEventListener('scroll', () => {
     if (!active || !last || !matchMedia('(hover: hover)').matches) return;
     const r = active.getBoundingClientRect();
     if (last[0] < r.left || last[0] > r.right || last[1] < r.top || last[1] > r.bottom) close();
     else move(...last);
-  }, { passive: true });
-  addEventListener('resize', () => active && close());
-})();
+  }, { passive: true, signal });
+  addEventListener('resize', () => active && close(), { signal });
+});

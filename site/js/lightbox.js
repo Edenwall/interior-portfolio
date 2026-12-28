@@ -1,7 +1,7 @@
 /* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter, or a double tap) opens it.
    Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail. */
-(() => {
-  const box = document.querySelector('.lightbox');
+site.module((page, signal) => {
+  const box = page.querySelector('.lightbox');
   if (!box || !box.showModal) return;
   const el = Object.fromEntries([...box.querySelectorAll('[data-lb]')].map((n) => [n.dataset.lb, n]));
   const MAX = 6;
@@ -95,7 +95,7 @@
   };
 
   let tap = { t: 0, on: null };
-  document.querySelectorAll('[data-lightbox]').forEach((drawing) => {
+  page.querySelectorAll('[data-lightbox]').forEach((drawing) => {
     drawing.addEventListener('dblclick', () => open(drawing));
     drawing.addEventListener('click', (e) => {   // a double tap: not every phone sends dblclick
       if (e.pointerType === 'mouse') return;
@@ -128,7 +128,7 @@
     if (!keys[e.key] || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     keys[e.key]();
-  });
+  }, { signal });
 
   // The wheel does not zoom, and does not scroll the page behind either.
   box.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
@@ -173,5 +173,5 @@
   el.stage.addEventListener('pointerup', up);
   el.stage.addEventListener('pointercancel', up);
   box.addEventListener('close', () => pointers.clear());
-  addEventListener('resize', () => { if (box.open) { fit(); draw(); } });
-})();
+  addEventListener('resize', () => { if (box.open) { fit(); draw(); } }, { signal });
+});

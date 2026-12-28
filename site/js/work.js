@@ -1,8 +1,8 @@
 /* Works page: a vertical carousel of projects.
-   One scroll (wheel, swipe or arrow keys) moves one project, in a loop. A click opens the project: its frame grows to the full hero, the 50% goes away
-   and the title turns white. That last frame is exactly the top of the project page, so the page change itself is not seen. */
-(() => {
-  const root = document.querySelector('.work');
+   One scroll (wheel, swipe or arrow keys) moves one project, in a loop. A click opens the project (js/site.js does the page change): its frame grows
+   to the full hero, the 50% goes away and the title turns white. On the way back the same thing runs backwards. */
+site.module((page, signal) => {
+  const root = page.querySelector('.work');
   if (!root) return;
   const originals = [...root.children];
   const n = originals.length;
@@ -19,12 +19,11 @@
   }
   const items = [...root.children];
   const N = items.length;
-  const remember = { get() { try { return sessionStorage.getItem('project'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('project', v); } catch { /* private mode */ } } };
 
-  let pos = Math.max(0, originals.findIndex((i) => i.querySelector('a').pathname === remember.get()));   // back from a project: start at that project
+  let pos = 0;
   let frame = 0;
   let busy = false;
-  let opening = null;   // { item, extra } while a project grows
+  let opening = null;   // { item, from, slot, small, full, extra, shift } while a project opens or closes
 
   const mod = (a, b) => ((a % b) + b) % b;
   let step = 1;
@@ -39,9 +38,9 @@
   function draw() {
     items.forEach((item, i) => {
       const slot = mod(i - pos + 1.5, N) - 1.5;
-      const push = opening && slot > 0.01 && item !== opening.item ? opening.extra : 0;
+      const push = opening ? opening.shift + (slot > 0.01 && item !== opening.item ? opening.extra : 0) : 0;
       item.style.transform = `translate3d(0, ${slot * step + push}px, 0)`;
-      item.style.visibility = slot > N - 2.4 ? 'hidden' : '';
+      item.style.visibility = slot > N - 2.4 || slot < -0.99 ? 'hidden' : '';   // above the top or far below
     });
   }
 
@@ -80,7 +79,7 @@
     lastSize = size;
     if (busy || opening || !fresh || size < 4) return;
     next(Math.sign(e.deltaY));
-  }, { passive: false });
+  }, { passive: false, signal });
 
   /* Touch: the projects follow the finger, then settle on the nearest one. */
   let touch = null;
@@ -112,7 +111,7 @@
     if (!d || e.target.closest('button')) return;
     e.preventDefault();
     next(d);
-  });
+  }, { signal });
   root.addEventListener('focusin', (e) => {   // Tab to a project brings it to the top
     const i = items.indexOf(e.target.closest('.work__item'));
     if (!e.target.matches(':focus-visible') || opening) return;
@@ -121,53 +120,37 @@
     if (slot) moveTo(Math.round(pos) + slot, 600);
   });
 
-  /* Open a project */
-  root.addEventListener('click', (e) => {
-    const link = e.target.closest('a');
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (busy || opening) return;
-    const item = link.closest('.work__item');
+  /* Opening and closing, driven by js/site.js: pick a project, then open(k) from 0 (as on this page) to 1 (as on the project page). */
+  function pick(path, atTop = false) {
+    cancelAnimationFrame(frame);
+    busy = false;
+    touch = null;
+    let item = picked && site.clean(picked.querySelector('a').pathname) === path ? picked : null;
+    if (!item) item = items.find((i) => site.clean(i.querySelector('a').pathname) === path) || items[0];
+    if (atTop) pos = items.indexOf(item);
     const hero = item.querySelector('.hero');
-    const photo = item.querySelector('img');
-    const title = item.querySelector('.hero__title');
-    const small = hero.offsetHeight;
-    hero.style.height = 'auto';
+    const small = hero.getBoundingClientRect().height;
     const probe = document.createElement('div');
     probe.className = hero.className;
+    probe.style.cssText = 'position:absolute;visibility:hidden';
     document.body.append(probe);          // outside .work the frame has its full height
     const full = probe.getBoundingClientRect().height;
     probe.remove();
-    hero.style.height = `${small}px`;
-
-    const from = pos;
-    const slot = Math.round(mod(items.indexOf(item) - pos + 1, N) - 1);
-    opening = { item, extra: 0 };
-    remember.set(link.pathname);
-    crumb(item.dataset.name);
-    run(900, (k) => {
-      pos = from + slot * k;
-      opening.extra = (full - small) * k;
-      hero.style.height = `${small + (full - small) * k}px`;
-      photo.style.opacity = 0.5 + 0.5 * k;
-      const c = Math.round(255 * k);
-      title.style.color = `rgb(${c} ${c} ${c})`;
-      items.forEach((i) => { if (i !== item) i.style.opacity = 1 - k; });
-      draw();
-    }).then(() => { location.href = link.href; });
-  });
-
-  /* The header of the project page has "work — project". It comes in while the project opens. */
-  const trail = document.querySelector('.site-header__trail');
-  function crumb(name) {
-    trail.classList.add('is-entering');
-    trail.insertAdjacentHTML('beforeend', '<span class="site-header__sep" aria-hidden="true">—</span><a aria-current="page"></a>');
-    trail.lastElementChild.textContent = name;
-    trail.offsetWidth;
-    trail.classList.remove('is-entering');
+    opening = { item, from: pos, slot: mod(items.indexOf(item) - pos + 1, N) - 1, small, full, extra: 0, shift: 0 };
   }
-
-  function reset() {
+  function open(k, shift = 0) {
+    const o = opening;
+    pos = o.from + o.slot * k;
+    o.extra = (o.full - o.small) * k;
+    o.shift = shift;
+    o.item.querySelector('.hero').style.height = `${o.small + o.extra}px`;
+    o.item.querySelector('img').style.opacity = 0.5 + 0.5 * k;
+    const c = Math.round(255 * k);
+    o.item.querySelector('.hero__title').style.color = `rgb(${c} ${c} ${c})`;
+    items.forEach((i) => { if (i !== o.item) i.style.opacity = Math.max(0, 1 - k * 1.6); });   // gone before the page text comes, back after it left
+    draw();
+  }
+  function done() {
     opening = null;
     items.forEach((i) => {
       i.style.opacity = '';
@@ -175,13 +158,13 @@
       i.querySelector('img').style.opacity = '';
       i.querySelector('.hero__title').style.color = '';
     });
-    while (trail.children.length > 1) trail.lastElementChild.remove();
-    pos = mod(Math.round(pos), N);
-    measure();
     draw();
   }
-  addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
-  addEventListener('resize', () => { measure(); draw(); });
+  let picked = null;                      // the very copy that was clicked, which is not always the first one with this address
+  root.addEventListener('click', (e) => { picked = e.target.closest('.work__item'); }, true);
+  root.reel = { pick, open, done };
+
+  addEventListener('resize', () => { measure(); draw(); }, { signal });
   measure();
   draw();
-})();
+});

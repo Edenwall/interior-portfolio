@@ -128,16 +128,22 @@
 .work .hero img { opacity: .5; }
 .work .hero__title { color: var(--color-text); }
 
-.js.page-work { height: 100%; overflow: hidden; scrollbar-gutter: stable; }   /* the same width as the project pages, which have a scrollbar */
+html { scrollbar-gutter: stable; }                            /* the same width with and without a scrollbar, so nothing shifts between pages */
+.js.page-work { height: 100%; overflow: hidden; }
 .page-work .site-header { position: relative; z-index: 10; background: var(--color-bg); }
-.js.page-work .work { position: fixed; inset: 0; overflow: hidden; }
-.js.page-work .work__item { position: absolute; left: 0; right: 0; top: calc(var(--header-height) + 40 * var(--u)); margin: 0; will-change: transform; }
-.site-header__trail.is-entering > :not(:first-child) { opacity: 0; }
-.site-header__trail > * { transition: opacity .5s ease .2s; }
+.js .work { position: fixed; inset: 0; overflow: hidden; }
+.js .work__item { position: absolute; left: 0; right: 0; top: calc(var(--header-height) + 40 * var(--u)); margin: 0; will-change: transform; }
+/* Between the pages (js/site.js) */
+main:focus { outline: none; }
+main.is-returning .work { z-index: 5; }
+main.is-leaving .work { z-index: 5; pointer-events: none; }
+main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info { animation: arrive .6s ease both; }
+@keyframes arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { main.is-arriving * { animation: none !important; } }
 
 @media (max-width: 767px) {
   .work { --card: 302px; --card-gap: 20px; }
-  .js.page-work .work__item { top: var(--header-height-mobile); }
+  .js .work__item { top: var(--header-height-mobile); }
 }
 
 /* Hero photo. The same frame is used twice: whole on the project page, and as the top 437 of it on the works page, so opening a project only

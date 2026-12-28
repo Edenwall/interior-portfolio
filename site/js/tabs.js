@@ -1,5 +1,5 @@
 /* Tabs with previous / next arrows, for every [data-tabs] block: plans (Floor / Ceiling) and details (Wine Bar / Shelving Unit). */
-document.querySelectorAll('[data-tabs]').forEach((root) => {
+site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   const prev = root.querySelector('[data-step="-1"]');
@@ -39,4 +39,4 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
       img.loading = 'eager';
     });
   });
-});
+}));

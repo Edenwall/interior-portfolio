@@ -20,20 +20,12 @@ with sync_playwright() as p:
             g.wait_for_timeout(1300); print('   flick = one project:',g.evaluate(TOP)[0]); g.keyboard.press('ArrowDown'); g.wait_for_timeout(450); 
             if w==1536: g.screenshot(path='/tmp/ctx/w-mid.png')
             g.wait_for_timeout(900)
-        for want in ('wine','embassy'):
-            g.goto(U+'/',wait_until='networkidle'); g.evaluate("sessionStorage.clear()"); g.reload(wait_until='networkidle'); g.wait_for_timeout(400)
-            g.route('**/work/*',lambda r:r.fulfill(status=204) if r.request.is_navigation_request() else r.continue_())     # 204: the browser stays on the last frame
-            sel=f'.work__item:nth-child({1 if want=="wine" else 2}) .work__link'
-            r=g.locator(sel).bounding_box(); (g.touchscreen.tap if mob else g.mouse.click)(r['x']+200,r['y']+30)
-            if not mob: g.mouse.move(5,300)
-            if w==1536 and want=='embassy': g.wait_for_timeout(350); g.screenshot(path='/tmp/ctx/w-open.png')
-            g.wait_for_timeout(1600)
-            last=g.evaluate("(()=>{const e=[...document.querySelectorAll('.work__item')].find(i=>i.querySelector('img').style.opacity==1);const r=e.querySelector('.hero').getBoundingClientRect(),t=e.querySelector('h2'),q=t.getBoundingClientRect();return [r.x,r.y,r.width,r.height,q.x,q.y,getComputedStyle(t).color].map(v=>typeof v=='number'?+v.toFixed(2):v)})()")
-            A=np.array(Image.open(io.BytesIO(g.screenshot())).convert('RGB')).astype(int); g.unroute('**/work/*')
-            g.goto(U+('/work/wine-concept-store' if want=='wine' else '/work/embassy-of-germany'),wait_until='networkidle'); g.wait_for_timeout(500)
-            B=np.array(Image.open(io.BytesIO(g.screenshot())).convert('RGB')).astype(int)
-            page=g.evaluate("(()=>{const r=document.querySelector('.hero').getBoundingClientRect(),t=document.querySelector('.hero__title'),q=t.getBoundingClientRect();return [r.x,r.y,r.width,r.height,q.x,q.y,getComputedStyle(t).color].map(v=>typeof v=='number'?+v.toFixed(2):v)})()")
-            cw=g.evaluate('document.documentElement.clientWidth')*(2 if mob else 1); d=np.abs(A[:,:cw]-B[:,:cw]).max(2); print('  ',want,'last frame',last,'\n      page      ',page,'| pixels that differ %.3f%%, mean %.3f'%((d>12).mean()*100,d.mean()),g.url.split('8790')[1],'overflow',g.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth'))
-            Image.fromarray(B.astype(np.uint8)).save(f'/tmp/ctx/p-{want}-{w}.png'); Image.fromarray(A.astype(np.uint8)).save(f'/tmp/ctx/l-{want}-{w}.png')
-        g.goto(U+'/',wait_until='networkidle'); g.wait_for_timeout(400); r=g.locator('.work__item:nth-child(2) .work__link').bounding_box(); (g.touchscreen.tap if mob else g.mouse.click)(r['x']+200,r['y']+30); g.wait_for_url('**/work/embassy-of-germany'); g.goto(U+'/',wait_until='networkidle'); g.wait_for_timeout(500); print('   back:',g.evaluate(TOP)[0]); print('   errors',errs); cx.close()
+        for k in (1,2):       # open each project and come back (tools/check_moves.py films the moves)
+            r=g.evaluate(TOP)[0]; (g.touchscreen.tap if mob else g.mouse.click)(200,r[1]+60); g.wait_for_timeout(1900)
+            h=g.evaluate("(()=>{const r=document.querySelector('.hero').getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})()"); print('   opened',g.url.split('8790')[1],h)
+            g.evaluate("document.querySelector('.site-header__logo').click()"); g.wait_for_timeout(1700); print('   back',g.evaluate(TOP)[:2])
+            if mob: g.evaluate("(()=>{const w=document.querySelector('.work'),t=(n,y)=>w.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:n=='touchend'?[]:[new Touch({identifier:1,target:w,clientX:200,clientY:y})]}));t('touchstart',500);t('touchmove',380);t('touchmove',300);t('touchend',300)})()")
+            else: g.mouse.wheel(0,100)
+            g.wait_for_timeout(1200)
+        print('   errors',errs); cx.close()
     b.close()
