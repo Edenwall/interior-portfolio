@@ -19,7 +19,7 @@
     drawing.append(lens);
     const box = drawing.getBoundingClientRect();
     const z = zoom();
-    view.replaceChildren(...[...drawing.querySelectorAll(':scope > img')].map((img) => {
+    view.replaceChildren(...[...drawing.querySelectorAll(':scope > img, :scope > picture > img')].map((img) => {
       const r = img.getBoundingClientRect();
       const copy = new Image();
       copy.alt = '';

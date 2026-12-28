@@ -54,7 +54,7 @@
     const panel = drawing.closest('[role="tabpanel"]');
     el.detail.textContent = document.getElementById(panel.getAttribute('aria-labelledby')).dataset.label;
     el.name.textContent = drawing.closest('figure').querySelector('figcaption').textContent.trim();
-    const layers = [...drawing.querySelectorAll(':scope > img')].map((img) => ({ img, r: img.getBoundingClientRect() }));
+    const layers = [...drawing.querySelectorAll(':scope > img, :scope > picture > img')].map((img) => ({ img, r: img.getBoundingClientRect() }));
     const left = Math.min(...layers.map((l) => l.r.left));
     const top = Math.min(...layers.map((l) => l.r.top));
     const w = Math.max(...layers.map((l) => l.r.right)) - left;
