@@ -352,7 +352,7 @@
   .details__item--section { grid-column: 1 / -1; width: auto; }
   .details__drawing { position: relative; left: auto; top: auto; width: 100%; margin-top: var(--space-16); }
   .details__panel--bar .details__item--section .details__drawing { width: 97%; }
-  .details__panel--shelf .details__item--section .details__drawing { width: 84%; margin-inline: auto; }
+  .details__panel--shelf .details__item--section .details__drawing { width: calc(97% * 401 / 604); margin-inline: auto; }   /* the same scale as the wine bar, so the A to D marks are the same size */
   [data-magnify] { cursor: auto; }
   .magnifier { width: 200px; height: 200px; }
 }
