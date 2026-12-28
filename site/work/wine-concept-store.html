@@ -21,8 +21,6 @@
   <script src="/js/lightbox.js" defer></script>
 </head>
 <body>
-  <a class="skip-link t-ui" href="#main">Skip to content</a>
-
   <header class="site-header">
     <div class="site-header__inner t-ui-medium">
       <a class="site-header__logo" href="/">Eden.Waldman</a>
@@ -246,7 +244,7 @@
       </div>
     </section>
     <dialog class="lightbox" aria-labelledby="lightbox-title">
-      <div class="lightbox__panel">
+      <div class="lightbox__panel" tabindex="-1" autofocus>
         <div class="lightbox__stage" data-lb="stage"><div class="lightbox__view" data-lb="view"></div></div>
         <h2 class="lightbox__menu lightbox__menu--title" id="lightbox-title"><span class="t-heading" data-lb="detail"></span> <span class="t-label" data-lb="name" aria-live="polite"></span></h2>
         <div class="lightbox__menu lightbox__menu--close controls">

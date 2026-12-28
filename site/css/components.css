@@ -366,6 +366,7 @@
 .lightbox[open] { animation: lightbox-in .18s ease; }
 @keyframes lightbox-in { from { opacity: 0; } }
 .lightbox__panel { position: relative; height: 100%; background: var(--color-bg); overflow: hidden; }
+.lightbox__panel:focus { outline: none; }   /* the pop-up itself takes the focus when it opens, so no button is framed */
 .lightbox__stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lightbox__stage.can-pan { cursor: grab; }
 .lightbox__stage.is-panning { cursor: grabbing; }
