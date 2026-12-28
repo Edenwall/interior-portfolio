@@ -3,7 +3,7 @@ import subprocess, time
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen(['python3','-m','http.server','8795','-d','site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 JS="""()=>{const W=document.documentElement.clientWidth,k=1440/W,o={W,inner:innerWidth,overflow:document.documentElement.scrollWidth-W};
-for(const s of ['.site-header','.project-intro__media','.project-intro__meta','.plans__aerial','.sections__col--b .sections__head','.renders','.renders__vitrine','.renders__bar']){const r=document.querySelector(s).getBoundingClientRect();o[s]=[r.left*k,r.right*k,r.height*k].map(v=>+v.toFixed(1))}
+for(const s of ['.site-header','.project-intro .hero','.project-intro__meta','.plans__aerial','.sections__col--b .sections__head','.renders','.renders__vitrine','.renders__bar']){const r=document.querySelector(s).getBoundingClientRect();o[s]=[r.left*k,r.right*k,r.height*k].map(v=>+v.toFixed(1))}
 o.broken=[...document.images].filter(i=>!i.naturalWidth).length;return o}"""
 try:
   with sync_playwright() as p:

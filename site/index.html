@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="page-work">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <script src="/js/menu.js" defer></script>
+  <script src="/js/work.js" defer></script>
+  <link rel="prefetch" href="/work/wine-concept-store">
+  <link rel="prefetch" href="/work/embassy-of-germany">
 </head>
 <body>
   <header class="site-header">
@@ -34,9 +37,31 @@
   </header>
 
   <main id="main">
-    <!-- Home: temporary project list. The real home design is added later. -->
-    <ul class="home-list">
-      <li><a class="t-title" href="/work/wine-concept-store">Wine Concept Store<br>x Dalton Winery</a></li>
+    <ul class="work" aria-label="Projects">
+      <li class="work__item" data-name="Wine Concept Store">
+        <a class="work__link" href="/work/wine-concept-store">
+          <div class="hero hero--wine">
+            <h2 class="t-title hero__title">Wine Concept Store<br>x Dalton Winery</h2>
+            <picture>
+          <source type="image/avif" srcset="/images/wine-concept-store/hero-1280.avif 1280w, /images/wine-concept-store/hero-1920.avif 1920w, /images/wine-concept-store/hero-2576.avif 2576w" sizes="(max-width: 767px) 220vw, 109vw">
+          <source type="image/webp" srcset="/images/wine-concept-store/hero-1280.webp 1280w, /images/wine-concept-store/hero-1920.webp 1920w, /images/wine-concept-store/hero-2576.webp 2576w" sizes="(max-width: 767px) 220vw, 109vw">
+          <img src="/images/wine-concept-store/hero-1920.jpg" srcset="/images/wine-concept-store/hero-1280.jpg 1280w, /images/wine-concept-store/hero-1920.jpg 1920w" sizes="(max-width: 767px) 220vw, 109vw" width="2576" height="1438" fetchpriority="high" decoding="async" alt="Wine concept store interior: a round tasting bar under steel cylinders with wooden discs, and a wall of bottles on the right">
+        </picture>
+          </div>
+        </a>
+      </li>
+      <li class="work__item" data-name="Embassy of Germany">
+        <a class="work__link" href="/work/embassy-of-germany">
+          <div class="hero hero--embassy">
+            <h2 class="t-title hero__title">Embassy of Germany<br>Conference and Events Floor</h2>
+            <picture>
+          <source type="image/avif" srcset="/images/embassy-of-germany/hero-1280.avif 1280w, /images/embassy-of-germany/hero-1920.avif 1920w, /images/embassy-of-germany/hero-2940.avif 2940w" sizes="(max-width: 767px) 260vw, 97vw">
+          <source type="image/webp" srcset="/images/embassy-of-germany/hero-1280.webp 1280w, /images/embassy-of-germany/hero-1920.webp 1920w, /images/embassy-of-germany/hero-2940.webp 2940w" sizes="(max-width: 767px) 260vw, 97vw">
+          <img src="/images/embassy-of-germany/hero-1920.jpg" srcset="/images/embassy-of-germany/hero-1280.jpg 1280w, /images/embassy-of-germany/hero-1920.jpg 1920w" sizes="(max-width: 767px) 260vw, 97vw" width="2940" height="1344" decoding="async" alt="Embassy of Germany, conference and events floor: a bar with a blue tiled front framed by an arched wooden opening, red tiles on the left, two guests and a bartender">
+        </picture>
+          </div>
+        </a>
+      </li>
     </ul>
   </main>
 </body>
