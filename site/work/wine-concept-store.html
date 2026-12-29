@@ -74,21 +74,17 @@
             <button class="plans__tab" type="button" role="tab" id="tab-ceiling" aria-controls="panel-ceiling" aria-selected="false" tabindex="-1" data-label="Ceiling Plan:">Ceiling Plan:</button>
           </div>
           <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the plan" aria-haspopup="dialog"><svg viewBox="0 0 103 80" aria-hidden="true"><path d="M62 3.1h37.9v30M41 76.9H3.1v-30"/></svg></button></div>
-          <div class="controls plans__arrows">
-            <button class="icon-btn" type="button" data-step="-1" aria-label="Previous plan" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 3.35 8.9 12.5l6.2 9.15"/></svg></button>
-            <button class="icon-btn" type="button" data-step="1" aria-label="Next plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.35l6.2 9.15-6.2 9.15"/></svg></button>
-          </div>
         </div>
 
         <div class="plans__stage">
-          <div class="plans__panel" role="tabpanel" id="panel-floor" data-lightbox="phone" data-lightbox-over=".plans__markers" aria-labelledby="tab-floor">
+          <div class="plans__panel" role="tabpanel" id="panel-floor" data-lightbox data-group="plans" data-name="Floor Plan:" data-tone="plans" data-lightbox-over=".plans__markers" aria-labelledby="tab-floor">
             <picture>
               <source type="image/avif" srcset="/images/plans/floor-plan-1280.avif 1280w, /images/plans/floor-plan-1920.avif 1920w, /images/plans/floor-plan-2560.avif 2560w" sizes="(max-width: 767px) 88vw, 46.4vw">
               <source type="image/webp" srcset="/images/plans/floor-plan-1280.webp 1280w, /images/plans/floor-plan-1920.webp 1920w, /images/plans/floor-plan-2560.webp 2560w" sizes="(max-width: 767px) 88vw, 46.4vw">
               <img class="plans__plan" src="/images/plans/floor-plan-1920.webp" data-zoom-src="/images/plans/floor-plan-4200.webp" srcset="/images/plans/floor-plan-1280.webp 1280w, /images/plans/floor-plan-1920.webp 1920w, /images/plans/floor-plan-2560.webp 2560w" sizes="(max-width: 767px) 88vw, 46.4vw" width="8000" height="6666" loading="lazy" decoding="async" alt="Floor plan of the wine concept store: a curved tasting bar and a round sales stand among circular platforms, with the service rooms on the right">
             </picture>
           </div>
-          <div class="plans__panel" role="tabpanel" id="panel-ceiling" data-lightbox="phone" data-lightbox-over=".plans__markers" aria-labelledby="tab-ceiling" hidden>
+          <div class="plans__panel" role="tabpanel" id="panel-ceiling" data-lightbox data-group="plans" data-name="Ceiling Plan:" data-tone="plans" data-lightbox-over=".plans__markers" aria-labelledby="tab-ceiling" hidden>
             <picture>
               <source type="image/avif" srcset="/images/plans/ceiling-plan-1280.avif 1280w, /images/plans/ceiling-plan-1920.avif 1920w, /images/plans/ceiling-plan-2560.avif 2560w" sizes="(max-width: 767px) 88vw, 46.4vw">
               <source type="image/webp" srcset="/images/plans/ceiling-plan-1280.webp 1280w, /images/plans/ceiling-plan-1920.webp 1920w, /images/plans/ceiling-plan-2560.webp 2560w" sizes="(max-width: 767px) 88vw, 46.4vw">
@@ -128,16 +124,19 @@
       </aside>
     </section>
     <section class="sections" aria-labelledby="sections-title">
-      <h2 class="t-heading sections__title" id="sections-title">sections</h2>
+      <div class="sections__bar">
+        <h2 class="t-heading sections__title" id="sections-title">sections</h2>
+        <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the sections" aria-haspopup="dialog"><svg viewBox="0 0 103 80" aria-hidden="true"><path d="M62 3.1h37.9v30M41 76.9H3.1v-30"/></svg></button></div>
+      </div>
       <div class="sections__col sections__col--a">
         <div class="sections__head">
           <h3 class="t-label">Section: A</h3>
           <img class="sections__key" src="/images/sections/key-a.png" width="103" height="80" alt="Key plan: section A is the upper part of the plan" decoding="async">
         </div>
-        <figure class="sections__drawing">
+        <figure class="sections__drawing" data-lightbox data-group="sections" data-name="Section: A" data-tone="sections">
           <picture>
             <source type="image/avif" srcset="/images/sections/section-a-1280.avif 1280w, /images/sections/section-a-1920.avif 1920w, /images/sections/section-a-2560.avif 2560w, /images/sections/section-a-3840.avif 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 47.2vw">
-            <img src="/images/sections/section-a-1920.webp" srcset="/images/sections/section-a-1280.webp 1280w, /images/sections/section-a-1920.webp 1920w, /images/sections/section-a-2560.webp 2560w, /images/sections/section-a-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 47.2vw" width="8000" height="2828" loading="lazy" decoding="async" alt="Section A through the store: a long wall of wooden slats with rows of bottles, round pendant lights and a standing figure for scale">
+            <img src="/images/sections/section-a-1920.webp" data-zoom-src="/images/sections/section-a-5000.webp" srcset="/images/sections/section-a-1280.webp 1280w, /images/sections/section-a-1920.webp 1920w, /images/sections/section-a-2560.webp 2560w, /images/sections/section-a-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 47.2vw" width="8000" height="2828" loading="lazy" decoding="async" alt="Section A through the store: a long wall of wooden slats with rows of bottles, round pendant lights and a standing figure for scale">
           </picture>
         </figure>
       </div>
@@ -146,10 +145,10 @@
           <h3 class="t-label">Section: B</h3>
           <img class="sections__key" src="/images/sections/key-b.png" width="103" height="80" alt="Key plan: section B is the left part of the plan" decoding="async">
         </div>
-        <figure class="sections__drawing">
+        <figure class="sections__drawing" data-lightbox data-group="sections" data-name="Section: B" data-tone="sections">
           <picture>
             <source type="image/avif" srcset="/images/sections/section-b-1280.avif 1280w, /images/sections/section-b-1920.avif 1920w, /images/sections/section-b-2560.avif 2560w, /images/sections/section-b-3840.avif 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 37vw">
-            <img src="/images/sections/section-b-1920.webp" srcset="/images/sections/section-b-1280.webp 1280w, /images/sections/section-b-1920.webp 1920w, /images/sections/section-b-2560.webp 2560w, /images/sections/section-b-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 37vw" width="7831" height="3523" loading="lazy" decoding="async" alt="Section B through the store: the tasting bar with a person behind it, the glass facade on the left and shelving units with bottles on the right">
+            <img src="/images/sections/section-b-1920.webp" data-zoom-src="/images/sections/section-b-5000.webp" srcset="/images/sections/section-b-1280.webp 1280w, /images/sections/section-b-1920.webp 1920w, /images/sections/section-b-2560.webp 2560w, /images/sections/section-b-3840.webp 3840w" sizes="(max-width: 767px) calc(100vw - 40px), 37vw" width="7831" height="3523" loading="lazy" decoding="async" alt="Section B through the store: the tasting bar with a person behind it, the glass facade on the left and shelving units with bottles on the right">
           </picture>
         </figure>
       </div>
@@ -157,9 +156,9 @@
     <section class="renders" aria-label="Renders">
       <figure class="renders__vitrine">
         <picture>
-          <source type="image/avif" srcset="/images/renders/vitrine-1280.avif 1280w, /images/renders/vitrine-1920.avif 1920w, /images/renders/vitrine-2576.avif 2576w" sizes="(max-width: 767px) calc(170vw - 68px), 61vw">
-          <source type="image/webp" srcset="/images/renders/vitrine-1280.webp 1280w, /images/renders/vitrine-1920.webp 1920w, /images/renders/vitrine-2576.webp 2576w" sizes="(max-width: 767px) calc(170vw - 68px), 61vw">
-          <img src="/images/renders/vitrine-1920.jpg" srcset="/images/renders/vitrine-1280.jpg 1280w, /images/renders/vitrine-1920.jpg 1920w, /images/renders/vitrine-2576.jpg 2576w" sizes="(max-width: 767px) calc(170vw - 68px), 61vw" width="2576" height="1449" loading="lazy" decoding="async" alt="View through the shop window: a large ribbed pendant with a ring of light, round bottle displays on steel columns and a slatted wood wall with rows of bottles">
+          <source type="image/avif" srcset="/images/renders/vitrine-1280.avif 1280w, /images/renders/vitrine-1920.avif 1920w, /images/renders/vitrine-2576.avif 2576w" sizes="(max-width: 767px) calc(129vw - 52px), 61vw">
+          <source type="image/webp" srcset="/images/renders/vitrine-1280.webp 1280w, /images/renders/vitrine-1920.webp 1920w, /images/renders/vitrine-2576.webp 2576w" sizes="(max-width: 767px) calc(129vw - 52px), 61vw">
+          <img src="/images/renders/vitrine-1920.jpg" srcset="/images/renders/vitrine-1280.jpg 1280w, /images/renders/vitrine-1920.jpg 1920w, /images/renders/vitrine-2576.jpg 2576w" sizes="(max-width: 767px) calc(129vw - 52px), 61vw" width="2576" height="1449" loading="lazy" decoding="async" alt="View through the shop window: a large ribbed pendant with a ring of light, round bottle displays on steel columns and a slatted wood wall with rows of bottles">
         </picture>
       </figure>
       <figure class="renders__bar">
@@ -178,10 +177,6 @@
           <button class="t-heading details__tab" type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-label="shelving unit detail" data-short="Shelving Unit:"><span class="details__long">shelving unit detail</span><span class="details__short">Shelving Unit:</span></button>
         </div>
         <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the drawings" aria-haspopup="dialog"><svg viewBox="0 0 103 80" aria-hidden="true"><path d="M62 3.1h37.9v30M41 76.9H3.1v-30"/></svg></button></div>
-        <div class="controls details__arrows">
-          <button class="icon-btn" type="button" data-step="-1" aria-label="Previous detail" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 3.35 8.9 12.5l6.2 9.15"/></svg></button>
-          <button class="icon-btn" type="button" data-step="1" aria-label="Next detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.35l6.2 9.15-6.2 9.15"/></svg></button>
-        </div>
       </div>
       <div class="details__stage">
       <div class="details__panel details__panel--bar" role="tabpanel" id="panel-bar" aria-labelledby="tab-bar">

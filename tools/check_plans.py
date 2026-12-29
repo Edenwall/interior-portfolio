@@ -19,7 +19,7 @@ try:
     el = pg.locator('.plans'); el.scroll_into_view_if_needed(); el.screenshot(path=f'/tmp/plans-{state}.png')
     geo = pg.evaluate('''()=>{const y0=document.querySelector('.plans').getBoundingClientRect().y, x0=0;
       const g=s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x-x0,r.y-y0,r.width,r.height].map(v=>Math.round(v*100)/100)};
-      return {section:g('.plans'),title:g('.plans__title'),bar:g('.plans__bar'),tabF:g('#tab-floor'),tabC:g('#tab-ceiling'),arrows:g('.plans__arrows'),stage:g('.plans__stage'),panel:g('.plans__panel:not([hidden]) img'),
+      return {section:g('.plans'),title:g('.plans__title'),bar:g('.plans__bar'),tabF:g('#tab-floor'),tabC:g('#tab-ceiling'),arrows:g('.plans .expand'),stage:g('.plans__stage'),panel:g('.plans__panel:not([hidden]) img'),
         head:g('.plans__site-head'),aerial:g('.plans__aerial img'),eh:g('.plans__elevation-head'),elev:g('.plans__elevation img'),
         overflowX: document.documentElement.scrollWidth-innerWidth, plan:document.querySelector('.plans__panel:not([hidden]) img').currentSrc.split('/').pop()}}''')
     for k,v in geo.items(): print(k, v)

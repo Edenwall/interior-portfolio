@@ -34,8 +34,8 @@ with sync_playwright() as p:
     g.wait_for_timeout(500); st('double tap in')
     for _ in range(2): g.touchscreen.tap(200,400)
     g.wait_for_timeout(500); st('double tap out')
-    for _ in range(6):
-        if not g.evaluate("document.querySelector('[data-lb=next]').disabled"): g.tap('[data-lb=next]'); g.wait_for_timeout(60)
+    for _ in range(4):
+        g.tap('[data-lb=next]'); g.wait_for_timeout(60)
     g.wait_for_timeout(500); st('next, fast'); g.tap('[data-lb=in]'); g.wait_for_timeout(400); st('+'); g.tap('[data-lb=close]'); g.wait_for_timeout(300); print('closed',g.evaluate(ST)[0])
     g.tap('#tab-shelf'); g.wait_for_timeout(600); g.locator('#panel-shelf .details__item--c').evaluate("e=>e.scrollIntoView({block:'center'})"); g.wait_for_timeout(200)
     r=g.locator('#panel-shelf .details__item--c .details__drawing').bounding_box()

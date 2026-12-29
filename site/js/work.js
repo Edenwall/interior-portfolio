@@ -48,7 +48,9 @@ site.module((page, signal) => {
 
   const out = (t) => 1 - (1 - t) ** 3;     // at full speed from the first moment, then settles
 
-  function run(ms, tick) {
+  const outSoft = (t) => 1 - (1 - t) ** 2; // on a big screen: the same start with less rush, and no slow end
+
+  function run(ms, tick, curve = out) {
     cancelAnimationFrame(frame);
     busy = true;
     return new Promise((done) => {
@@ -56,7 +58,7 @@ site.module((page, signal) => {
       const go = (now) => {
         t0 = t0 || now - 16;               // moves in the very first frame
         const t = still.matches ? 1 : Math.min(1, Math.max(0, now - t0) / ms);
-        tick(out(t));
+        tick(curve(t));
         if (t < 1) frame = requestAnimationFrame(go);
         else { busy = false; done(); }
       };
@@ -64,9 +66,9 @@ site.module((page, signal) => {
     });
   }
 
-  function moveTo(to, ms = phone.matches ? 520 : 1200) {
+  function moveTo(to, ms = phone.matches ? 520 : 800) {
     const from = pos;
-    return run(ms, (e) => { pos = from + (to - from) * e; draw(); }).then(() => { pos = mod(Math.round(to), N); draw(); });
+    return run(ms, (e) => { pos = from + (to - from) * e; draw(); }, phone.matches ? out : outSoft).then(() => { pos = mod(Math.round(to), N); draw(); });
   }
   const next = (d) => { if (!busy && !opening) moveTo(Math.round(pos) + d); };
 

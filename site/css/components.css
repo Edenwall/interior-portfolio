@@ -256,8 +256,10 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 }
 .plans__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
 
-.expand { display: none; }               /* phones only: opens the drawing on show, full screen */
-.plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; }
+/* The enlarge icon: one in each block of drawings, at the end of its first line. The size of the key plans, in the black of the text. */
+.expand { --icon-w: calc(103 / 4 * var(--u)); --icon-h: calc(20 * var(--u)); position: absolute; right: calc((var(--icon-w) - var(--control-size)) / 2); top: calc((var(--line, var(--icon-h)) - var(--control-size)) / 2); }
+.expand .icon-btn { color: var(--color-text); }
+.expand svg { width: var(--icon-w); height: var(--icon-h); }
 
 .plans__stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
@@ -293,10 +295,6 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .plans { display: block; padding: var(--space-48) var(--page-padding-mobile); }
   .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
   .plans__tabs { gap: var(--space-16); }
-  .plans__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
-  .expand { display: flex; margin: calc((20px - var(--control-size)) / 2) calc((103px / 4 - var(--control-size)) / 2) calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names, ends at the page padding */
-  .expand .icon-btn { color: var(--color-text); }
-  .expand svg { width: calc(103px / 4); height: 20px; }   /* the size of the key plan of the details */
   .plans__site { margin-top: var(--space-48); }
 }
 
@@ -311,7 +309,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   padding: var(--space-48);
   background: var(--color-surface-alt);
 }
-.sections__title { grid-column: 1 / -1; margin-bottom: var(--space-24); }
+.sections__bar { --line: calc(var(--fs-heading) * var(--lh-tight)); position: relative; grid-column: 1 / -1; margin-bottom: var(--space-24); }
+.sections__title { margin: 0; }
 .sections__head { display: flex; justify-content: space-between; align-items: flex-start; height: calc(20 * var(--u)); margin-bottom: var(--space-24); }
 .sections__head h3 { margin: 0; }
 .sections__key { width: calc(103 / 4 * var(--u)); height: auto; }
@@ -343,7 +342,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .renders { grid-template-columns: 1fr; row-gap: var(--space-24); padding: var(--space-48) var(--page-padding-mobile); }
   .renders figure { height: auto; }
   .renders__vitrine { aspect-ratio: 1376 / 768; }
-  .renders__vitrine img { left: -30.53%; top: -35.4%; width: 169.47%; }   /* close up on the shop window: the same thin line of its frame on both sides, and down to the floor */
+  .renders__vitrine img { left: -9.2%; width: 128.8%; }   /* a little closer: only the floor is cut, with the same strip of wall on both sides of the window */
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
 
@@ -351,12 +350,11 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
    Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
    with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */
 .details { padding: var(--space-48); background: var(--color-bg); overflow-x: clip; }
-.details__bar { position: relative; height: calc(33 * var(--u)); margin-bottom: var(--space-24); }
+.details__bar { --line: calc(var(--fs-heading) * var(--lh-tight)); position: relative; width: calc(559 * var(--u)); height: calc(33 * var(--u)); margin-bottom: var(--space-24); }
 .details__tabs { display: flex; align-items: flex-start; gap: var(--space-16); }
 .details__tab { padding: 0 0 var(--space-4); border: 0; border-bottom: var(--underline-accent) solid transparent; background: none; text-align: left; white-space: nowrap; font-weight: var(--fw-regular); color: var(--color-text-muted); cursor: pointer; }
 .details__tab::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
 .details__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
-.details__arrows { position: absolute; left: calc(497.8 * var(--u)); top: calc(1.5 * var(--u)); }
 .details__stage { display: grid; align-items: start; isolation: isolate; }
 .details__stage > * { grid-area: 1 / 1; min-width: 0; }
 .details__panel { position: relative; height: calc(623 * var(--u)); }
@@ -400,12 +398,11 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   .details { padding: var(--space-48) var(--page-padding-mobile); }
   .details__title { display: block; margin-bottom: var(--space-24); }
-  .details__bar { display: flex; justify-content: space-between; align-items: flex-start; height: auto; margin-bottom: var(--space-24); }
+  .details__bar { --line: calc(20 * var(--u)); width: auto; height: auto; margin-bottom: var(--space-24); }
   .details__long { display: none; }
   .details__short { display: inline; }
   .details__tab { font-family: var(--font-serif); font-size: var(--fs-label); line-height: var(--lh-body); text-transform: none; }   /* the tabs of the plans */
   .details__tab::after { content: attr(data-short); }
-  .details__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
   .details__panel, .details__panel[hidden] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
   /* Both details use the same boxes, so the labels and the height of the page stay put when the tab changes */
   .details__item { position: static; width: auto; }
@@ -426,14 +423,16 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .lightbox::backdrop { background: var(--color-scrim); }
 .lightbox[open] { animation: lightbox-in .18s ease; }
 @keyframes lightbox-in { from { opacity: 0; } }
-.lightbox__panel { position: relative; height: 100%; background: var(--color-bg); overflow: hidden; }
+.lightbox__panel { position: relative; height: 100%; background-color: var(--tone); overflow: hidden; }
 .lightbox__panel:focus { outline: none; }   /* the pop-up itself takes the focus when it opens, so no button is framed */
 .lightbox__stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lightbox__stage.can-pan { cursor: grab; }
 .lightbox__stage.is-panning { cursor: grabbing; }
 .lightbox__view { position: absolute; }
-.lightbox--plans { --color-veil: rgb(244 241 235 / 0.8); }          /* the plans keep their section color, so the white walls show */
-.lightbox--plans .lightbox__panel { background: var(--color-surface); }
+/* Each block keeps its own background, so the white walls show */
+.lightbox__panel { --tone: var(--color-bg); --color-veil: color-mix(in srgb, var(--tone) 80%, transparent); transition: background-color .26s ease; }
+.lightbox__panel[data-tone="plans"] { --tone: var(--color-surface); }
+.lightbox__panel[data-tone="sections"] { --tone: var(--color-surface-alt); }
 .lightbox__view img { position: absolute; max-width: none; height: auto; pointer-events: none; }
 .lightbox__menu { position: absolute; margin: 0; padding: calc(8 * var(--u)); background: var(--color-veil); }
 .lightbox__menu--title { left: var(--space-16); top: var(--space-16); display: flex; align-items: baseline; gap: var(--space-16); font-weight: inherit; pointer-events: none; }

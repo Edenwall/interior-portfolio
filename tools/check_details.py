@@ -10,10 +10,10 @@ try:
     pg=b.new_page(viewport={'width':1455,'height':1000},device_scale_factor=2); errs=[]; pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None); pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL,wait_until='networkidle')
     S=pg.locator('.details')
-    for u,go in (('bar',None),('shelf','.details [data-step="1"]')):
+    for u,go in (('bar',None),('shelf','#tab-shelf')):
         if go: pg.click(go)
         pg.evaluate(READY); pg.mouse.move(5,5); pg.wait_for_timeout(700)
-        print(u,'height',S.bounding_box()['height'],'prev/next disabled',pg.evaluate("[...document.querySelectorAll('.details [data-step]')].map(b=>b.disabled)"),'visible',pg.evaluate("[...document.querySelectorAll('.details__panel')].filter(p=>!p.hidden).map(p=>p.id)"))
+        print(u,'height',S.bounding_box()['height'],'visible',pg.evaluate("[...document.querySelectorAll('.details__panel')].filter(p=>!p.hidden).map(p=>p.id)"))
         S.screenshot(path=f'/tmp/ctx/d-{u}.png')
         a=cv2.imread(f'/tmp/ctx/d-{u}.png'); r=cv2.imread(f'_originals/details/{u}-ref.png'); r=cv2.resize(r,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)
         off=0 if u=='bar' else 10

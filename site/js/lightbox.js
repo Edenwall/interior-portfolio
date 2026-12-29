@@ -1,7 +1,6 @@
-/* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter) opens it; on a phone the enlarge icon or a double tap, and it takes the whole screen.
-   The plans have it on a phone only ([data-lightbox="phone"]).
-   Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail,
-   and so does a swipe on touch. */
+/* Pop-up for all the drawings of a project ([data-lightbox]), in the order of the page: plans, sections, details. The enlarge icon of a block, a double click,
+   a double tap or Enter opens it; on a phone it takes the whole screen.
+   Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. The arrows, the arrow keys and a swipe go through all the drawings. */
 site.module((page, signal) => {
   const box = page.querySelector('.lightbox');
   if (!box || !box.showModal) return;
@@ -77,15 +76,13 @@ site.module((page, signal) => {
     return w / h;
   }
 
-  let root = null;             // the block of tabs the drawings are from
-  const tabOf = (drawing) => document.getElementById(drawing.closest('[role="tabpanel"]').getAttribute('aria-labelledby'));
+  const tabOf = (drawing) => { const p = drawing.closest('[role="tabpanel"]'); return p && document.getElementById(p.getAttribute('aria-labelledby')); };
   function name(i) {
     index = i;
     const drawing = set[i];
-    const tab = tabOf(drawing);
-    const figure = drawing.closest('figure');
-    el.detail.textContent = figure ? tab.dataset.label : root.querySelector('.t-heading').textContent;
-    el.name.textContent = figure ? figure.querySelector('.t-label').textContent.trim() : tab.dataset.label;
+    el.detail.textContent = drawing.dataset.group || tabOf(drawing).dataset.label;
+    el.name.textContent = drawing.dataset.name || drawing.closest('figure').querySelector('.t-label').textContent.trim();
+    el.stage.parentElement.dataset.tone = drawing.dataset.tone || '';
     el.prev.disabled = i === 0;
     el.next.disabled = i === set.length - 1;
   }
@@ -148,9 +145,7 @@ site.module((page, signal) => {
 
   function open(drawing) {
     if (box.open) return;
-    root = drawing.closest('[data-tabs]');
-    set = [...(drawing.closest('figure') ? drawing.closest('[role="tabpanel"]') : root).querySelectorAll('[data-lightbox]')];
-    box.classList.toggle('lightbox--plans', !drawing.closest('figure'));
+    set = [...page.querySelectorAll('[data-lightbox]')];
     box.showModal();
     show(set.indexOf(drawing));
   }
@@ -158,7 +153,11 @@ site.module((page, signal) => {
   const step = (d) => {
     if (landing) landing();
     if (!set[index + d]) return;
-    if (!phone.matches) { show(index + d); return; }
+    if (!phone.matches) {
+      show(index + d);
+      if (!still.matches) el.view.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+      return;
+    }
     zoom = 1;
     x = y = 0;
     draw();
@@ -178,14 +177,12 @@ site.module((page, signal) => {
     return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
   };
 
-  page.querySelectorAll('[data-expand]').forEach((button) => button.addEventListener('click', () => {   // the first drawing of the tab on show
-    const panel = button.closest('[data-tabs]').querySelector('[role="tabpanel"]:not([hidden])');
-    open(panel.matches('[data-lightbox]') ? panel : panel.querySelector('[data-lightbox]'));
+  page.querySelectorAll('[data-expand]').forEach((button) => button.addEventListener('click', () => {   // the first drawing of the block, or of the tab on show
+    open([...button.closest('section').querySelectorAll('[data-lightbox]')].find((d) => !d.closest('[hidden]')));
   }));
   /* A double tap, read from the touches themselves: phones do not send dblclick or the second click reliably. It counts anywhere on the drawing, its label included. */
   let tap = null;
   page.querySelectorAll('[data-lightbox]').forEach((drawing) => {
-    const allowed = () => phone.matches || drawing.dataset.lightbox !== 'phone';
     const area = drawing.closest('figure') || drawing;
     let from = null;
     area.addEventListener('touchstart', (e) => {
@@ -194,14 +191,14 @@ site.module((page, signal) => {
     }, { passive: true });
     area.addEventListener('touchend', (e) => {
       const p = e.changedTouches[0];
-      if (!from || !allowed() || Math.hypot(p.clientX - from.x, p.clientY - from.y) > 12 || e.timeStamp - from.t > 400) { tap = null; return; }
+      if (!from || Math.hypot(p.clientX - from.x, p.clientY - from.y) > 12 || e.timeStamp - from.t > 400) { tap = null; return; }
       if (tap && tap.area === area && e.timeStamp - tap.t < 500) {
         if (e.cancelable) e.preventDefault();      // no click after it, on what has just opened
         tap = null;
         open(drawing);
       } else tap = { t: e.timeStamp, area };
     });
-    drawing.addEventListener('dblclick', () => { if (allowed()) open(drawing); });
+    drawing.addEventListener('dblclick', () => open(drawing));
     drawing.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
@@ -298,7 +295,7 @@ site.module((page, signal) => {
   box.addEventListener('close', () => {
     if (landing) landing();
     const tab = tabOf(set[index]);
-    if (tab.getAttribute('aria-selected') !== 'true') tab.click();   // the plan that was swiped to is the one on the page pointers.clear();
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();   // the plan that was swiped to is the one on the page pointers.clear();
     swipe = null;
   });
   addEventListener('resize', () => { if (box.open) { fit(); draw(); } }, { signal });
