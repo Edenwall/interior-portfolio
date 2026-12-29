@@ -23,7 +23,7 @@ site.module((page, signal) => {
   let pos = 0;
   let frame = 0;
   let busy = false;
-  let opening = null;   // { item, from, slot, small, full, extra, shift } while a project opens or closes
+  let opening = null;   // the project and its two states, while a project opens or closes
 
   const mod = (a, b) => ((a % b) + b) % b;
   let step = 1;
@@ -122,41 +122,45 @@ site.module((page, signal) => {
   });
 
   /* Opening and closing, driven by js/site.js: pick a project, then open(k) from 0 (as on this page) to 1 (as on the project page). */
-  function pick(path) {
+  const place = (hero) => {                // the frame, and where the photo sits in it
+    const h = hero.getBoundingClientRect();
+    const p = hero.querySelector('img').getBoundingClientRect();
+    return { ink: parseInt(getComputedStyle(hero.querySelector('.hero__title')).color.match(/\d+/)[0], 10), height: h.height, left: p.left - h.left, top: p.top - h.top, width: p.width };
+  };
+  function pick(path, atTop = false) {
     cancelAnimationFrame(frame);
     busy = false;
     touch = null;
     let item = picked && site.clean(picked.querySelector('a').pathname) === path ? picked : null;
     if (!item) item = items.find((i) => site.clean(i.querySelector('a').pathname) === path) || items[0];
+    if (atTop) pos = items.indexOf(item);
     const hero = item.querySelector('.hero');
-    const small = hero.getBoundingClientRect().height;
-    const probe = document.createElement('div');
-    probe.className = hero.className;
-    probe.style.cssText = 'position:absolute;visibility:hidden';
-    document.body.append(probe);          // outside .work the frame has its full height
-    const full = probe.getBoundingClientRect().height;
+    const probe = hero.cloneNode(true);    // outside .work it looks as it does on the project page
+    probe.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden';
+    document.body.append(probe);
+    opening = { item, hero, photo: hero.querySelector('img'), title: hero.querySelector('.hero__title'), from: pos, slot: mod(items.indexOf(item) - pos + 1, N) - 1, a: place(hero), b: place(probe), extra: 0, shift: 0 };
     probe.remove();
-    opening = { item, from: pos, slot: mod(items.indexOf(item) - pos + 1, N) - 1, small, full, extra: 0, shift: 0 };
   }
   function open(k, shift = 0) {
     const o = opening;
+    const at = (key) => o.a[key] + (o.b[key] - o.a[key]) * k;
     pos = o.from + o.slot * k;
-    o.extra = (o.full - o.small) * k;
+    o.extra = at('height') - o.a.height;
     o.shift = shift;
-    o.item.querySelector('.hero').style.height = `${o.small + o.extra}px`;
-    o.item.querySelector('img').style.opacity = 0.5 + 0.5 * k;
-    const c = Math.round(255 * k);
-    o.item.querySelector('.hero__title').style.color = `rgb(${c} ${c} ${c})`;
+    o.hero.style.height = `${at('height')}px`;
+    if (Math.abs(o.a.width - o.b.width) > 1) ['left', 'top', 'width'].forEach((key) => { o.photo.style[key] = `${at(key)}px`; });   // phone: from close up to the whole photo
+    o.photo.style.opacity = 0.5 + 0.5 * k;
+    const c = Math.round(at('ink'));          // the title turns white on a computer and stays black on a phone
+    o.title.style.color = `rgb(${c} ${c} ${c})`;
     items.forEach((i) => { if (i !== o.item) i.style.opacity = Math.max(0, 1 - k * 1.6); });   // gone before the page text comes, back after it left
     draw();
   }
   function done() {
     opening = null;
     items.forEach((i) => {
-      i.style.opacity = '';
-      i.querySelector('.hero').style.height = '';
-      i.querySelector('img').style.opacity = '';
-      i.querySelector('.hero__title').style.color = '';
+      const p = i.querySelector('img').style;
+      i.style.opacity = i.querySelector('.hero').style.height = i.querySelector('.hero__title').style.color = '';
+      p.opacity = p.left = p.top = p.width = '';
     });
     draw();
   }

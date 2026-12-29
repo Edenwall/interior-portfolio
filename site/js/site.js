@@ -133,7 +133,7 @@ const site = (() => {
     life.abort();
     start(main);
     const reel = main.querySelector('.work').reel;
-    reel.pick(from);     // the page starts with the first project, so a later one goes back to its place below it
+    reel.pick(from, true);     // back to the project we came from
     if (glide) {
       const set = (k) => {
         const shift = -y * (1 - k);

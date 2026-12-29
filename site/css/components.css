@@ -176,12 +176,14 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .project-intro__meta p { margin: 0; }
 
 @media (max-width: 767px) {
-  /* Mobile (not in Figma): the same frame as on a computer, taller for its width; the photo fills it */
-  .hero { height: 460px; margin-right: var(--page-padding-mobile); }
-  .hero img { left: 0; top: 0; width: 100%; height: 460px; object-fit: cover; object-position: var(--hero-focus, 50%) 50%; }
-  .hero--wine { --hero-focus: 38%; }
-  .hero--embassy { --hero-focus: 42%; }
-  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: var(--page-padding-mobile); font-size: min(24px, 6.15vw); line-height: 27px; }   /* so every title keeps its two lines */
+  /* Mobile (not in Figma) */
+  .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: 94px; }   /* a project shows its whole photo, with the title in black above it */
+  .hero--wine { --photo: 2576 / 1438; --focus: .38; }
+  .hero--embassy { --photo: 2940 / 1344; --focus: .42; }
+  .hero img { position: static; width: 100%; }
+  .work .hero { padding-top: 0; }
+  .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */
+  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: var(--page-padding-mobile); font-size: min(24px, 6.15vw); line-height: 27px; color: var(--color-text); }   /* so every title keeps its two lines */
   .project-intro .hero { margin-top: 0; }
   .project-intro__info { grid-template-columns: 1fr; row-gap: var(--space-32); padding: var(--space-32) var(--page-padding-mobile) var(--space-48); }
   .project-intro__body { grid-template-columns: 1fr; row-gap: calc(var(--fs-label) * var(--lh-body)); }
