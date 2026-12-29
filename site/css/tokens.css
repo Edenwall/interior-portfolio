@@ -9,6 +9,8 @@
 :root {
   --u: calc(100vw / 1440);
 
+  --fade-tabs: 260ms;                        /* dissolve between tabs */
+
   /* Color */
   --color-bg: #ffffff;                       /* page, header, renders, details */
   --color-surface: #f4f1eb;                  /* "plans" block */

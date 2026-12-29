@@ -258,9 +258,12 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 .plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; }
 
-.plans__stage { position: relative; width: 100%; aspect-ratio: 766 / 623; }
+.plans__stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
 .plans__panel[hidden] { display: none; }
+/* Changing tabs is a short dissolve (js/tabs.js). The two drawings are added up while they cross, so whatever they share (walls, labels) does not blink */
+[role="tabpanel"].is-crossing { mix-blend-mode: plus-lighter; pointer-events: none; }
+[role="tab"] { transition: color var(--fade-tabs) ease, border-color var(--fade-tabs) ease; }
 .plans__plan { width: 100%; height: auto; }   /* only the walls and columns are painted white, the rest is see-through, as in the section reference. Both plans share one box, so they overlap exactly */
 .plans__markers { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 
@@ -335,7 +338,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   .renders { grid-template-columns: 1fr; row-gap: var(--space-24); padding: var(--space-48) var(--page-padding-mobile); }
   .renders figure { height: auto; }
-  .renders__vitrine { aspect-ratio: 540 / 455.53; }
+  .renders__vitrine { aspect-ratio: 2576 / 1449; }   /* whole on a phone, so neither render is bigger than the hero */
+  .renders__vitrine img { position: static; width: 100%; }
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
 
@@ -349,6 +353,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .details__tab::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
 .details__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
 .details__arrows { position: absolute; left: calc(497.8 * var(--u)); top: calc(1.5 * var(--u)); }
+.details__stage { display: grid; align-items: start; isolation: isolate; }
+.details__stage > * { grid-area: 1 / 1; min-width: 0; }
 .details__panel { position: relative; height: calc(623 * var(--u)); }
 .details__panel[hidden] { display: none; }
 .details__item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); margin: 0; }
@@ -390,6 +396,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .details__tab { font-size: calc(17 * var(--u)); }
   .details__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
   .details__panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
+  .details__panel.is-leaving { height: 0; }   /* the page takes the height of the new detail at once */
   .details__item { position: static; width: auto; }
   .details__item--section { grid-column: 1 / -1; width: auto; }
   .details__drawing { position: relative; left: auto; top: auto; width: 100%; margin-top: var(--space-16); }
