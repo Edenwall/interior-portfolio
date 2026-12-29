@@ -37,8 +37,8 @@
 
 .site-header a[aria-current="page"] { color: var(--color-accent); }
 
-.site-header__toggle,
-.site-header__pd { display: none; }
+.site-header__toggle { display: none; }
+
 
 /* ---------- Mobile header (not in Figma) ---------- */
 @media (max-width: 767px) {
@@ -115,18 +115,6 @@
     font-weight: var(--fw-medium);
     line-height: var(--lh-tight);
   }
-
-  .js .site-header__nav .site-header__pd {
-    font-size: var(--fs-heading);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-16);
-    margin-top: var(--space-48);
-    padding-top: var(--space-24);
-    border-top: 1px solid var(--color-divider);
-    width: 100%;
-  }
-  .site-header__pd svg { flex-shrink: 0; width: 24px; height: 24px; margin-left: -5px; fill: none; stroke: var(--color-control); stroke-width: var(--line); }
 }
 
 /* Works page: a vertical carousel. The window never scrolls; every scroll brings the next project to the top, in a loop.
@@ -474,14 +462,14 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 }
 
 /* About: the photo on the right, in the place of the heroes (40 under the header, 48 from the right, up to 666 high). The text on the left, on the two columns of the
-   project intro; the way to talk closes it on the bottom line of the photo. */
-.about { display: grid; grid-template-columns: calc(766 * var(--u)) auto; grid-template-rows: auto 1fr auto; justify-content: space-between; padding: var(--hero-gap) var(--page-padding) var(--space-48); }
+   project intro; the way to talk comes right after it. */
+.about { display: grid; grid-template-columns: calc(766 * var(--u)) auto; grid-template-rows: auto auto 1fr; justify-content: space-between; padding: var(--hero-gap) var(--page-padding) var(--space-48); }
 .about__title { grid-area: 1 / 1; }
 .about__photo { grid-area: 1 / 2 / 4 / 3; width: calc(666 * 6037 / 8000 * var(--u)); height: clamp(calc(460 * var(--u)), calc(100dvh - 168 * var(--u)), calc(666 * var(--u))); }   /* the page fits the window: what does not fit is cut from the top of the photo */
 .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
 .about__text { grid-area: 2 / 1; margin-top: var(--space-48); }
 .about__body { display: grid; grid-template-columns: calc(372 * var(--u)) calc(372 * var(--u)); gap: calc(var(--fs-label) * var(--lh-body)) calc(22 * var(--u)); margin-top: var(--space-48); }
-.about__talk { grid-area: 3 / 1; display: grid; gap: var(--space-4); width: calc(372 * var(--u)); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+.about__talk { grid-area: 3 / 1; align-self: start; margin-top: var(--space-48); display: grid; gap: var(--space-4); width: calc(372 * var(--u)); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
 
 @media (max-width: 767px) {
   /* The order of a project page: title, photo from the left edge, text */
@@ -490,6 +478,6 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .about__photo img { height: auto; aspect-ratio: 502 / 540; }
   .about__text { margin-top: var(--space-32); }
   .about__body { grid-template-columns: 1fr; margin-top: var(--space-24); }
-  .about__talk { width: auto; margin-top: var(--space-32); }
+  .about__talk { align-self: stretch; width: auto; margin-top: var(--space-32); }
   .about__talk a { display: inline-block; padding-block: 6px; }
 }

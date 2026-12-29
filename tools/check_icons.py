@@ -19,7 +19,7 @@ with sync_playwright() as p:
         u=1 if phone else g.evaluate('document.documentElement.clientWidth')/1440; o=[g.evaluate("getComputedStyle(document.body).getPropertyValue('--line')").strip()]
         k=f'{w}-{d}'
         if phone: o.append(look(g,'.site-header__toggle',d,k+'-burger',40))
-        if phone: g.click('.site-header__toggle'); g.wait_for_timeout(500); o.append(look(g,'.site-header__toggle',d,k+'-x',2*S2)); o.append(look(g,'.site-header__pd svg',d,k+'-pd',S2+22,24)); g.click('.site-header__toggle'); g.wait_for_timeout(300)
+        if phone: g.click('.site-header__toggle'); g.wait_for_timeout(500); o.append(look(g,'.site-header__toggle',d,k+'-x',2*S2)); g.click('.site-header__toggle'); g.wait_for_timeout(300)
         g.evaluate("document.querySelector('.sections').scrollIntoView()"); g.wait_for_timeout(600); o.append(look(g,'.sections .expand .icon-btn',d,k+'-expand',2*(.4*25.75+.4*20)*u,34*u)); g.click('.sections [data-expand]'); g.wait_for_timeout(800)
         for q,l in(('[data-lb=close]',2*S2),('[data-lb=next]',2*(4.8**2+7**2)**.5),('[data-lb=in]',28)): o.append(look(g,q,d,k+'-'+q[9:-1],l*u,28*u))
         print(w,d,o,flush=True)
