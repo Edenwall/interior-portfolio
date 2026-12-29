@@ -72,7 +72,10 @@
 
 /* Below 768px the layout is the mobile one and sizes stop scaling: 1u = 1px. */
 @media (max-width: 767px) {
-  :root { --u: 1px; }
+  :root {
+    --u: 1px;
+    --fs-title: min(calc(1.2 * var(--fs-heading)), 7.8vw);   /* the largest text: 1.2 of a section title. The vw keeps two lines on the narrowest phones */
+  }
 }
 
 /* 100vw also counts the vertical scrollbar, which pushed everything measured in u about 15px too far to the right on Windows.

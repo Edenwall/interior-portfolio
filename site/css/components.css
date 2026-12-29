@@ -58,28 +58,39 @@
   .js .site-header__toggle {
     position: relative;
     z-index: 30;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
+    display: block;
+    flex: none;
     width: 44px;
     height: 44px;
-    margin-right: -11px;
+    margin-right: -10.7px;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
   }
+  /* Two borders on whole screen pixels, so both lines are equally thick (like the plus and minus). They turn into the X of the pop-ups, the very same drawing. */
+  .site-header__toggle { --line: var(--control-stroke); --half: 4.75px; color: var(--color-control); }
   .site-header__toggle span {
-    display: block;
-    width: 22px;
-    height: 1.5px;
-    background: var(--color-control);
-    transition: transform 0.2s ease;
+    position: absolute;
+    left: 10.7px;
+    top: calc(22px - var(--half) - var(--line) / 2);
+    width: 22.6px;
+    height: 0;
+    border-top: var(--line) solid currentColor;
+    transition: transform .2s ease, opacity 0s .2s;
   }
-  .site-header__toggle[aria-expanded="true"] span:first-child { transform: translateY(4.75px) rotate(45deg); }
-  .site-header__toggle[aria-expanded="true"] span:last-child  { transform: translateY(-4.75px) rotate(-45deg); }
+  .site-header__toggle span:nth-child(2) { top: calc(22px + var(--half) - var(--line) / 2); }
+  .site-header__toggle svg { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: var(--control-stroke); opacity: 0; }
+  .site-header__toggle[aria-expanded="true"] span { opacity: 0; }
+  .site-header__toggle[aria-expanded="true"] span:first-child { transform: translateY(var(--half)) rotate(45deg); }
+  .site-header__toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(calc(-1 * var(--half))) rotate(-45deg); }
+  .site-header__toggle[aria-expanded="true"] svg { opacity: 1; transition: opacity 0s .2s; }
+  .site-header__toggle[aria-expanded="false"] span { transition: transform .2s ease; }
+  @supports (width: round(1px, 1px)) {
+    .site-header__toggle { --line: calc(round(var(--control-stroke), var(--dp, 1px)) + 0.05px); }
+    .site-header__toggle span { top: round(calc(22px - var(--half) - var(--control-stroke) / 2), var(--dp, 1px)); }
+    .site-header__toggle span:nth-child(2) { top: round(calc(22px + var(--half) - var(--control-stroke) / 2), var(--dp, 1px)); }
+  }
 
   .js .site-header__nav {
     display: none;
@@ -100,7 +111,8 @@
 
   .js .site-header__nav a {
     padding-block: 6px;
-    font-size: var(--fs-title);
+    font-size: var(--fs-heading);         /* the size of the section titles */
+    font-weight: var(--fw-medium);
     line-height: var(--lh-tight);
   }
 
@@ -177,13 +189,13 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 @media (max-width: 767px) {
   /* Mobile (not in Figma) */
-  .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: 94px; }   /* a project shows its whole photo, with the title in black above it */
+  .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: calc(2 * var(--title-line) + 2 * var(--page-padding-mobile)); }   /* a project shows its whole photo, with the title in black above it */
   .hero--wine { --photo: 2576 / 1438; --focus: .38; }
   .hero--embassy { --photo: 2940 / 1344; --focus: .42; }
   .hero img { position: static; width: 100%; }
   .work .hero { padding-top: 0; }
   .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */
-  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: var(--page-padding-mobile); font-size: min(24px, 6.15vw); line-height: 27px; color: var(--color-text); }   /* so every title keeps its two lines */
+  .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: 0; font-size: var(--fs-title); line-height: var(--title-line); color: var(--color-text); }   /* so every title keeps its two lines */
   .project-intro .hero { margin-top: 0; }
   .project-intro__info { grid-template-columns: 1fr; row-gap: var(--space-32); padding: var(--space-32) var(--page-padding-mobile) var(--space-48); }
   .project-intro__body { grid-template-columns: 1fr; row-gap: calc(var(--fs-label) * var(--lh-body)); }
@@ -453,8 +465,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .lightbox { height: 100dvh; padding: 0; touch-action: none; }   /* the whole screen */
   .lightbox__view.is-easing { transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
   .lightbox__menu { --edge: 8px; padding: 0; touch-action: manipulation; }
-  .lightbox__menu--title { left: 12px; top: 8px; }
-  .lightbox__menu--close { right: 8px; top: 8px; }
+  .lightbox__menu--title { left: 12px; top: 10px; }
+  .lightbox__menu--close { right: 9.3px; top: 10px; }   /* exactly where the X of the menu is */
   .lightbox__menu--nav { left: 8px; bottom: 8px; }
   .lightbox__menu--zoom { right: 8px; bottom: 8px; }
   .lightbox__menu--title { padding: 11px 8px; }
