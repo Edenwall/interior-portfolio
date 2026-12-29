@@ -24,7 +24,7 @@ try:
         print('  mean diff below tabs %.2f'%np.abs(ga-gr)[y0:].mean(),'best shift',cv2.phaseCorrelate(ga[y0:].astype(np.float32),gr[y0:].astype(np.float32)))
         cv2.imwrite(f'/tmp/ctx/dcmp-{u}.png',np.vstack([a,np.zeros((16,a.shape[1],3),np.uint8),r]))
     pg.locator('#tab-shelf').press('ArrowLeft'); print('ArrowLeft ->',pg.evaluate("document.activeElement.id")); pg.evaluate(READY)
-    print('plans tabs still work:',pg.evaluate("(()=>{document.querySelector('#tab-ceiling').click();return !document.querySelector('#panel-ceiling').hidden&&!document.querySelector('#panel-bar').hidden})()"))
+    print('plans tabs still work:',pg.evaluate("(async()=>{document.querySelector('#tab-ceiling').click();await new Promise(r=>setTimeout(r,700));return !document.querySelector('#panel-ceiling').hidden&&!document.querySelector('#panel-bar').hidden})()"))
     def hover(sel,fx,fy,name):
         l=pg.locator(sel); l.evaluate("e=>e.scrollIntoView({block:'center'})"); x=l.bounding_box(); X,Y=x['x']+x['width']*fx,x['y']+x['height']*fy
         pg.mouse.move(X-3,Y); pg.mouse.move(X,Y); pg.wait_for_timeout(1500)
