@@ -62,32 +62,31 @@
     flex: none;
     width: 44px;
     height: 44px;
-    margin-right: -10.7px;
+    margin-right: -12px;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
   }
-  /* Two borders on whole screen pixels, so both lines are equally thick (like the plus and minus). They turn into the X of the pop-ups, the very same drawing. */
-  .site-header__toggle { --line: var(--control-stroke); --half: 4.75px; color: var(--color-control); }
+  /* Two boxes on whole screen pixels, so both lines are equally thick (like the plus and minus). They turn into the X of the pop-ups, the very same drawing. */
+  .site-header__toggle { --half: 4.75px; color: var(--color-control); }
   .site-header__toggle span {
     position: absolute;
-    left: 10.7px;
+    left: 12px;
     top: calc(22px - var(--half) - var(--line) / 2);
-    width: 22.6px;
-    height: 0;
-    border-top: var(--line) solid currentColor;
+    width: 20px;
+    height: var(--line);
+    background: currentColor;
     transition: transform .2s ease, opacity 0s .2s;
   }
   .site-header__toggle span:nth-child(2) { top: calc(22px + var(--half) - var(--line) / 2); }
-  .site-header__toggle svg { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: var(--control-stroke); opacity: 0; }
+  .site-header__toggle svg { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: var(--line); opacity: 0; }
   .site-header__toggle[aria-expanded="true"] span { opacity: 0; }
   .site-header__toggle[aria-expanded="true"] span:first-child { transform: translateY(var(--half)) rotate(45deg); }
   .site-header__toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(calc(-1 * var(--half))) rotate(-45deg); }
   .site-header__toggle[aria-expanded="true"] svg { opacity: 1; transition: opacity 0s .2s; }
   .site-header__toggle[aria-expanded="false"] span { transition: transform .2s ease; }
   @supports (width: round(1px, 1px)) {
-    .site-header__toggle { --line: calc(round(var(--control-stroke), var(--dp, 1px)) + 0.05px); }
     .site-header__toggle span { top: round(calc(22px - var(--half) - var(--control-stroke) / 2), var(--dp, 1px)); }
     .site-header__toggle span:nth-child(2) { top: round(calc(22px + var(--half) - var(--control-stroke) / 2), var(--dp, 1px)); }
   }
@@ -123,10 +122,10 @@
     gap: var(--space-16);
     margin-top: var(--space-48);
     padding-top: var(--space-24);
-    border-top: 1px solid var(--color-text);
+    border-top: 1px solid var(--color-divider);
     width: 100%;
   }
-  .site-header__pd svg { flex-shrink: 0; width: 16px; height: 16px; }
+  .site-header__pd svg { flex-shrink: 0; width: 24px; height: 24px; margin-left: -5px; fill: none; stroke: var(--color-control); stroke-width: var(--line); }
 }
 
 /* Works page: a vertical carousel. The window never scrolls; every scroll brings the next project to the top, in a loop.
@@ -206,22 +205,19 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .controls { display: flex; align-items: center; gap: calc(14.4 * var(--u)); }
 .icon-btn { flex: none; display: grid; place-items: center; width: var(--control-size); height: var(--control-size); padding: 0; border: 0; background: none; color: var(--color-control); cursor: pointer; }
 .icon-btn:disabled { color: var(--color-control-disabled); cursor: default; }
-.icon-btn svg { display: block; width: var(--control-icon); height: var(--control-icon); fill: none; stroke: currentColor; stroke-width: var(--control-stroke); }
+.icon-btn svg { display: block; width: var(--control-icon); height: var(--control-icon); fill: none; stroke: currentColor; stroke-width: var(--line); }
 .icon-btn svg path { vector-effect: non-scaling-stroke; }
-/* Minus and plus are borders, not strokes: a browser always paints a border on whole pixels, so both arms are equally thick and exactly the token color. */
+/* Straight lines are filled boxes as thick as --line, a whole number of screen pixels: the same thickness as the strokes of the arrows and the X on every screen. */
 .icon-btn--minus, .icon-btn--plus { position: relative; }
-.icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { content: ""; position: absolute; inset: 0; margin: auto; }
-.icon-btn--minus::before, .icon-btn--plus::before { width: calc(14 * var(--u)); height: 0; border-top: var(--control-stroke) solid currentColor; }
-.icon-btn--plus::after { width: 0; height: calc(14 * var(--u)); border-left: var(--control-stroke) solid currentColor; }
-@supports (width: round(1px, 1px)) {   /* on whole screen pixels, so the thin lines stay solid */
+.icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { content: ""; position: absolute; background: currentColor; --mid: calc(var(--control-size) / 2); --len: calc(14 * var(--u)); }
+.icon-btn--minus::before, .icon-btn--plus::before { width: var(--len); height: var(--line); left: calc(var(--mid) - var(--len) / 2); top: calc(var(--mid) - var(--line) / 2); }
+.icon-btn--plus::after { width: var(--line); height: var(--len); left: calc(var(--mid) - var(--line) / 2); top: calc(var(--mid) - var(--len) / 2); }
+@supports (width: round(1px, 1px)) {   /* on whole screen pixels, so the thin lines stay solid; the length is line + 2 equal arms, so the cross is even */
   .icon-btn { width: round(var(--control-size), var(--dp, 1px)); height: round(var(--control-size), var(--dp, 1px)); }
   .controls { gap: round(calc(14.4 * var(--u)), var(--dp, 1px)); }
-  .icon-btn { --line: calc(round(var(--control-stroke), var(--dp, 1px)) + 0.05px); }
-  .icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { inset: auto; margin: 0; }
-  .icon-btn--minus::before, .icon-btn--plus::before { border-top-width: var(--line); }
-  .icon-btn--plus::after { border-left-width: var(--line); }
-  .icon-btn--minus::before, .icon-btn--plus::before { width: round(calc(14 * var(--u)), var(--dp, 1px)); left: round(calc(var(--control-size) / 2 - 7 * var(--u)), var(--dp, 1px)); top: round(calc((var(--control-size) - var(--control-stroke)) / 2), var(--dp, 1px)); }
-  .icon-btn--plus::after { height: round(calc(14 * var(--u)), var(--dp, 1px)); top: round(calc(var(--control-size) / 2 - 7 * var(--u)), var(--dp, 1px)); left: round(calc((var(--control-size) - var(--control-stroke)) / 2), var(--dp, 1px)); }
+  .icon-btn--minus::before, .icon-btn--plus::before, .icon-btn--plus::after { --arm: round(calc((14 * var(--u) - var(--line)) / 2), var(--dp, 1px)); --len: calc(var(--line) + 2 * var(--arm)); --at: round(calc(var(--control-size) / 2 - var(--line) / 2), var(--dp, 1px)); }
+  .icon-btn--minus::before, .icon-btn--plus::before { left: calc(var(--at) - var(--arm)); top: var(--at); }
+  .icon-btn--plus::after { left: var(--at); top: calc(var(--at) - var(--arm)); }
 }
 @media (max-width: 767px) {
   .controls { gap: 0; }
@@ -268,10 +264,12 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 }
 .plans__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
 
-/* The enlarge icon: one in each block of drawings, at the end of its first line. The size of the key plans, in the black of the text. */
-.expand { --icon-w: calc(103 / 4 * var(--u)); --icon-h: calc(20 * var(--u)); position: absolute; right: calc((var(--icon-w) - var(--control-size)) / 2); top: calc((var(--line, var(--icon-h)) - var(--control-size)) / 2); }
-.expand .icon-btn { color: var(--color-text); }
-.expand svg { width: var(--icon-w); height: var(--icon-h); }
+/* The enlarge icon: one in each block of drawings, at the end of its first line. The size of the key plans; two corners, with the line and the color of every icon. */
+.expand { --icon-w: calc(103 / 4 * var(--u)); --icon-h: calc(20 * var(--u)); position: absolute; right: calc((var(--icon-w) - var(--control-size)) / 2); top: calc((var(--row, var(--icon-h)) - var(--control-size)) / 2); }
+.expand .icon-btn { position: relative; }
+.expand .icon-btn::before, .expand .icon-btn::after { content: ""; position: absolute; width: calc(.4 * var(--icon-w)); height: calc(.4 * var(--icon-h)); background: linear-gradient(currentColor 0 0) var(--h) / 100% var(--line) no-repeat, linear-gradient(currentColor 0 0) var(--v) / var(--line) 100% no-repeat; }
+.expand .icon-btn::before { --h: top; --v: right; right: calc((var(--control-size) - var(--icon-w)) / 2); top: calc((var(--control-size) - var(--icon-h)) / 2); }
+.expand .icon-btn::after { --h: bottom; --v: left; left: calc((var(--control-size) - var(--icon-w)) / 2); bottom: calc((var(--control-size) - var(--icon-h)) / 2); }
 
 .plans__stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
@@ -321,7 +319,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   padding: var(--space-48);
   background: var(--color-surface-alt);
 }
-.sections__bar { --line: calc(var(--fs-heading) * var(--lh-tight)); position: relative; grid-column: 1 / -1; margin-bottom: var(--space-24); }
+.sections__bar { --row: calc(var(--fs-heading) * var(--lh-tight)); position: relative; grid-column: 1 / -1; margin-bottom: var(--space-24); }
 .sections__title { margin: 0; }
 .sections__head { display: flex; justify-content: space-between; align-items: flex-start; height: calc(20 * var(--u)); margin-bottom: var(--space-24); }
 .sections__head h3 { margin: 0; }
@@ -334,7 +332,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   /* Mobile (not in Figma): one column, each drawing across the full width */
   .sections { display: block; padding: var(--space-48) var(--page-padding-mobile); }
   .sections__col--b { margin-top: var(--space-48); }
-  .sections__col--a .sections__drawing, .sections__col--b .sections__drawing { width: auto; margin-left: 0; }
+  .sections__col--a .sections__drawing { width: auto; margin-left: 0; }
+  .sections__col--b .sections__drawing { width: calc(533.37 / 678.97 * 100%); margin-left: 0; }   /* the same scale as section A, so the same height */
 }
 
 /* Renders: two images side by side on white, no title. Figma: section padding 48, both 455.53 high, gap 36.
@@ -362,7 +361,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
    Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
    with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */
 .details { padding: var(--space-48); background: var(--color-bg); overflow-x: clip; }
-.details__bar { --line: calc(var(--fs-heading) * var(--lh-tight)); position: relative; width: calc(559 * var(--u)); height: calc(33 * var(--u)); margin-bottom: var(--space-24); }
+.details__bar { --row: calc(var(--fs-heading) * var(--lh-tight)); position: relative; width: calc(559 * var(--u)); height: calc(33 * var(--u)); margin-bottom: var(--space-24); }
 .details__tabs { display: flex; align-items: flex-start; gap: var(--space-16); }
 .details__tab { padding: 0 0 var(--space-4); border: 0; border-bottom: var(--underline-accent) solid transparent; background: none; text-align: left; white-space: nowrap; font-weight: var(--fw-regular); color: var(--color-text-muted); cursor: pointer; }
 .details__tab::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
@@ -410,7 +409,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   .details { padding: var(--space-48) var(--page-padding-mobile); }
   .details__title { display: block; margin-bottom: var(--space-24); }
-  .details__bar { --line: calc(20 * var(--u)); width: auto; height: auto; margin-bottom: var(--space-24); }
+  .details__bar { --row: calc(20 * var(--u)); width: auto; height: auto; margin-bottom: var(--space-24); }
   .details__long { display: none; }
   .details__short { display: inline; }
   .details__tab { font-family: var(--font-serif); font-size: var(--fs-label); line-height: var(--lh-body); text-transform: none; }   /* the tabs of the plans */
@@ -466,7 +465,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .lightbox__view.is-easing { transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
   .lightbox__menu { --edge: 8px; padding: 0; touch-action: manipulation; }
   .lightbox__menu--title { left: 12px; top: 10px; }
-  .lightbox__menu--close { right: 9.3px; top: 10px; }   /* exactly where the X of the menu is */
+  .lightbox__menu--close { right: 8px; top: 10px; }   /* exactly where the X of the menu is */
   .lightbox__menu--nav { left: 8px; bottom: 8px; }
   .lightbox__menu--zoom { right: 8px; bottom: 8px; }
   .lightbox__menu--title { padding: 11px 8px; }

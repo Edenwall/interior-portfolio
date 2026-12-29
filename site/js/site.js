@@ -14,6 +14,7 @@ const site = (() => {
   let life = null;
   let here = clean(location.pathname);
   let moving = false;
+  let queued = null;            // a link that was pressed in the middle of a move
 
   function start(main) {
     life = new AbortController();
@@ -138,7 +139,7 @@ const site = (() => {
       const set = (k) => {
         const shift = -y * (1 - k);
         reel.open(1 - k, shift);
-        header.style.transform = shift ? `translateY(${shift}px)` : '';
+        header.style.top = shift ? `${shift}px` : '';        // not a transform: that would trap the mobile menu inside the header
         old.style.opacity = Math.max(0, 1 - k * 2.5);
         crumbOpacity(1 - k);
       };
@@ -166,7 +167,7 @@ const site = (() => {
   }
 
   async function go(path, push) {
-    if (moving) return;
+    if (moving) { queued = path; return; }
     if (path === here) return;
     moving = true;
     try {
@@ -181,6 +182,9 @@ const site = (() => {
     } finally {
       moving = false;
     }
+    const wish = queued;
+    queued = null;
+    if (wish && wish !== here) { go(wish, true); return; }
     const now = clean(location.pathname);      // Back was pressed in the middle of a move
     if (now !== here && isOurs(now)) go(now, false);
   }

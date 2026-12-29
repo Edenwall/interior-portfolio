@@ -1,4 +1,4 @@
-"""Phone menu: both lines equally thick on every screen, the X of the menu and of the pop-up are the same picture in the same place, titles fit two lines."""
+"""Phone menu (the thickness of the lines is in check_icons.py, emulation does not show it): the X of the menu and of the pop-up are the same picture in the same place, titles fit two lines."""
 import os,threading,http.server,io
 import numpy as np
 from PIL import Image
@@ -16,5 +16,5 @@ with sync_playwright() as p:
         g.goto(U+'/work/embassy-of-germany',wait_until='networkidle'); t=g.evaluate("(()=>{const e=document.querySelector('.hero__title'),r=document.createRange();r.selectNodeContents(e);const q=[...r.getClientRects()];return [getComputedStyle(e).fontSize,new Set(q.map(c=>Math.round(c.top))).size,Math.round(Math.max(...q.map(c=>c.right))),document.documentElement.scrollWidth]})()")
         A=dark(); col=A[:,A.shape[1]//2]; rows=[i for i,v in enumerate(col) if v<200]; runs=np.split(rows,np.where(np.diff(rows)>1)[0]+1)
         g.click('header button'); g.wait_for_timeout(500); X1=dark(); g.goto(U+'/work/wine-concept-store',wait_until='networkidle'); g.tap('.details [data-expand]'); g.wait_for_timeout(700); X2=dark()
-        print(w,d,'lines',[len(r) for r in runs],'tones',[int(col[r].min()) for r in runs],'| X differs by',int(abs(X1-X2).max()),'| title',t,e)
+        print(w,d,'X differs by',int(abs(X1-X2).max()),'| title',t,e)
     b.close()

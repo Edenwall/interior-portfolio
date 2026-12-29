@@ -58,6 +58,7 @@
   /* Controls: one size and one line for every icon button */
   --control-size: calc(28 * var(--u));
   --control-icon: calc(24 * var(--u));
+  --line: var(--control-stroke);             /* the same, on whole screen pixels (below) */
   --control-stroke: calc(1.55 * var(--u));   /* the line of the arrows in Eden's design */
 
   /* Layout */
@@ -74,7 +75,7 @@
 @media (max-width: 767px) {
   :root {
     --u: 1px;
-    --fs-title: min(calc(1.2 * var(--fs-heading)), 7.8vw);   /* the largest text: 1.2 of a section title. The vw keeps two lines on the narrowest phones */
+    --fs-title: min(28px, 7.7vw);   /* the largest text of a page; section titles are 24. The vw keeps two lines on the narrowest phones */
   }
 }
 
@@ -93,4 +94,9 @@
 :root { --hero-gap: calc(40 * var(--u)); --head-h: var(--header-height); --title-inset: var(--page-padding); --title-line: calc(var(--fs-title) * var(--lh-tight)); }
 @supports (width: round(1px, 1px)) {
   .site-header, main { --head-h: round(var(--header-height), var(--dp, 1px)); --hero-gap: round(calc(40 * var(--u)), var(--dp, 1px)); --title-inset: round(var(--page-padding), var(--dp, 1px)); --title-line: round(calc(var(--fs-title) * var(--lh-tight)), var(--dp, 1px)); }
+}
+
+/* One line for every black icon: strokes and borders alike, a whole number of screen pixels. */
+@supports (width: round(1px, 1px)) {
+  body { --line: round(var(--control-stroke), var(--dp, 1px)); }
 }
