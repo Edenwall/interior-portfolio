@@ -10,6 +10,7 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.classList.toggle('menu-open', open);
   }
   const isOpen = () => Boolean(document.querySelector('.site-header__nav.is-open'));
 

@@ -36,11 +36,22 @@ site.module((page, signal) => {
   const phone = matchMedia('(max-width: 767px)');
   const inset = () => (phone.matches ? 16 : 48);   // air at the sides at 100%
 
+  /* The size at 100%. The two sections share one scale, so both get the height of the one that fills the width. */
+  function fitted(drawing, r, W, H) {
+    let h = Math.min(H, W / r);
+    if (drawing.dataset.group === 'sections') {
+      set.filter((d) => d.dataset.group === 'sections').forEach((d) => {
+        const img = d.querySelector('img');
+        h = Math.min(h, (W * Number(img.getAttribute('height'))) / Number(img.getAttribute('width')));
+      });
+    }
+    return { w: h * r, h };
+  }
+
   function fit() {
     const W = el.stage.clientWidth - inset();
     const H = el.stage.clientHeight - 48;
-    const w = Math.min(W, H * ratio);
-    size = { w, h: w / ratio };
+    size = fitted(set[index], ratio, W, H);
   }
 
   /* Zoom and keep the point (px, py), measured from the centre of the stage, where it is. */
@@ -110,7 +121,7 @@ site.module((page, signal) => {
     const r = fill(view, set[index + d]);
     const W = el.stage.clientWidth;
     const H = el.stage.clientHeight;
-    const w = Math.min(W - inset(), (H - 48) * r);
+    const { w } = fitted(set[index + d], r, W - inset(), H - 48);
     view.style.cssText = `width:${w}px;height:${w / r}px;left:${(W - w) / 2 + d * W}px;top:${(H - w / r) / 2}px`;
     slide = { d, view, ratio: r };
   }
