@@ -256,6 +256,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 }
 .plans__tab[aria-selected="true"] { font-weight: var(--fw-medium); color: var(--color-text); border-bottom-color: var(--color-accent); }
 
+.expand { display: none; }               /* phones only: opens the drawing on show, full screen */
 .plans__arrows { position: absolute; left: calc(649.6 * var(--u)); top: 0; }
 
 .plans__stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 766 / 623; }
@@ -292,7 +293,9 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .plans { display: block; padding: var(--space-48) var(--page-padding-mobile); }
   .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
   .plans__tabs { gap: var(--space-16); }
-  .plans__arrows { position: static; margin: calc((20px - var(--control-size)) / 2) -19px calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names; the last arrow ends at the page padding */
+  .plans__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
+  .expand { display: flex; margin: calc((20px - var(--control-size)) / 2) -15px calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names, ends at the page padding */
+  .expand svg { width: 20px; height: 20px; }
   .plans__site { margin-top: var(--space-48); }
 }
 
@@ -338,8 +341,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   .renders { grid-template-columns: 1fr; row-gap: var(--space-24); padding: var(--space-48) var(--page-padding-mobile); }
   .renders figure { height: auto; }
-  .renders__vitrine { aspect-ratio: 2576 / 1449; }   /* whole on a phone, so neither render is bigger than the hero */
-  .renders__vitrine img { position: static; width: 100%; }
+  .renders__vitrine { aspect-ratio: 1376 / 768; }
+  .renders__vitrine img { left: -24.2%; width: 161.6%; }   /* close up on the shop window, from frame to frame: the white walls and the floor are cut */
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
 
@@ -363,7 +366,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .details__key { position: relative; margin-left: auto; width: calc(103 / 4 * var(--u)); }   /* the outline of the store is one still image; only the dots change with the tab */
 .details__key img { display: block; width: 100%; height: auto; }
 .details__dot { position: absolute; left: 0; top: 0; }
-.details__expand { display: none; }   /* phones only: opens the drawing full screen */
+.details__title, .details__short { display: none; }   /* phones only: a big title, and short tab names as in the plans */
 .details__drawing { position: absolute; left: calc(var(--dx) * var(--u)); top: calc(var(--dy) * var(--u)); width: calc(var(--w) * var(--u)); }
 .details__drawing img { display: block; width: 100%; height: auto; max-width: none; }
 .details__drawing .details__marks { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); }
@@ -395,15 +398,17 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 @media (max-width: 767px) {
   .details { padding: var(--space-48) var(--page-padding-mobile); }
-  .details__bar { height: auto; margin-bottom: var(--space-24); }
-  .details__tab { font-size: calc(17 * var(--u)); }
+  .details__title { display: block; margin-bottom: var(--space-24); }
+  .details__bar { display: flex; justify-content: space-between; align-items: flex-start; height: auto; margin-bottom: var(--space-24); }
+  .details__long { display: none; }
+  .details__short { display: inline; }
+  .details__tab { font-family: var(--font-serif); font-size: var(--fs-label); line-height: var(--lh-body); text-transform: none; }   /* the tabs of the plans */
+  .details__tab::after { content: attr(data-short); }
   .details__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
   .details__panel, .details__panel[hidden] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
   /* Both details use the same boxes, so the labels and the height of the page stay put when the tab changes */
   .details__item { position: static; width: auto; }
   .details__item--section { grid-column: 1 / -1; width: auto; }
-  .details__expand { display: grid; margin: -11px -3px; }   /* a 44 target around a small icon, on the line of the label */
-  .details__expand svg { width: 18px; height: 18px; }
   .details__drawing { position: relative; left: auto; top: auto; width: 100%; margin-top: var(--space-16); }
   .details__item:not(.details__item--section) .details__drawing { aspect-ratio: 1; }
   .details__panel--shelf .details__item:not(.details__item--section) .details__drawing { padding: 7%; }
@@ -426,6 +431,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .lightbox__stage.can-pan { cursor: grab; }
 .lightbox__stage.is-panning { cursor: grabbing; }
 .lightbox__view { position: absolute; }
+.lightbox--plans { --color-veil: rgb(244 241 235 / 0.8); }          /* the plans keep their section color, so the white walls show */
+.lightbox--plans .lightbox__panel { background: var(--color-surface); }
 .lightbox__view img { position: absolute; max-width: none; height: auto; pointer-events: none; }
 .lightbox__menu { position: absolute; margin: 0; padding: calc(8 * var(--u)); background: var(--color-veil); }
 .lightbox__menu--title { left: var(--space-16); top: var(--space-16); display: flex; align-items: baseline; gap: var(--space-16); font-weight: inherit; pointer-events: none; }

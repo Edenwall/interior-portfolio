@@ -22,7 +22,7 @@ with sync_playwright() as p:
         T('touchEnd'); g.wait_for_timeout(500)
     D='#panel-bar .details__item--%s '
     g.locator(D%'section').evaluate("e=>e.scrollIntoView()"); g.wait_for_timeout(300); g.screenshot(path='/tmp/ctx/icons.png'); g.tap(D%'section .details__drawing'); g.wait_for_timeout(500); st('one tap on the drawing')
-    g.tap(D%'section .details__expand'); g.wait_for_timeout(800); st('icon')
+    g.tap('.details [data-expand]'); g.wait_for_timeout(800); st('icon')
     swipe(300,120,'swiping'); st('next'); swipe(300,280,ms=60); st('small swipe stays'); swipe(100,300); st('previous'); swipe(100,300,'at the end'); st('stays')
     T('touchStart',(150,380),(240,380)); 
     for k in range(1,9): T('touchMove',(150-10*k,380-5*k),(240+10*k,380+5*k)); g.wait_for_timeout(16)
@@ -40,7 +40,8 @@ with sync_playwright() as p:
     g.tap('#tab-shelf'); g.wait_for_timeout(600); g.locator('#panel-shelf .details__item--c').evaluate("e=>e.scrollIntoView({block:'center'})"); g.wait_for_timeout(200)
     r=g.locator('#panel-shelf .details__item--c .details__drawing').bounding_box()
     for _ in range(2): g.touchscreen.tap(r['x']+80,r['y']+80)
-    g.wait_for_timeout(700); st('double tap on a shelf plan'); print(er,n)
-    I=[Image.open(f'/tmp/ctx/{k}.png').convert('RGB').resize((390,760)) for k in ['icons']+[f'lbs{i}' for i in (2,3,8,14)]]
+    g.wait_for_timeout(700); st('double tap on a shelf plan'); g.tap('[data-lb=close]'); g.wait_for_timeout(300)
+    g.evaluate("document.querySelector('.plans').scrollIntoView()"); g.wait_for_timeout(300); g.tap('.plans [data-expand]'); g.wait_for_timeout(900); st('plans icon'); swipe(300,120); st('swipe to the ceiling'); g.tap('[data-lb=in]'); g.wait_for_timeout(400); st('+'); g.tap('[data-lb=close]'); g.wait_for_timeout(600); print('tab on the page',g.evaluate("document.querySelector('.plans [aria-selected=true]').id")); print(er,n)
+    I=[Image.open(f'/tmp/ctx/{k}.png').convert('RGB').resize((390,760)) for k in ['icons']+[f'lbs{i}' for i in (2,17,18,19)]]
     o=Image.new('RGB',(5*400,760),'red'); [o.paste(i,(k*400,0)) for k,i in enumerate(I)]; o.save('/tmp/ctx/lbm.png'); b.close()
 

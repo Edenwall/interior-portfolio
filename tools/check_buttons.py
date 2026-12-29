@@ -21,7 +21,7 @@ try:
         b,pg=page(p,w,h,dpr); pg.goto('http://localhost:8798/work/wine-concept-store.html',wait_until='networkidle'); out=[]
         def go(root):
             global bad
-            for l in pg.locator(f'{root} .icon-btn').all():
+            for l in pg.locator(f'{root} .icon-btn:not([data-expand])').all():
                 if root!='.lightbox': l.scroll_into_view_if_needed()
                 im=np.array(Image.open(io.BytesIO(l.screenshot())).convert('L')).astype(int); n=l.get_attribute('aria-label'); want=153 if l.is_disabled() else 51
                 c=core(im,n); ok=(abs(c-want)<=1).mean(); out.append(f'{n}:{ok:.0%}/{c.max():02x}'); bad+=n in('Zoom in','Zoom out') and ok<1

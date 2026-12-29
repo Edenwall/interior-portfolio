@@ -1,4 +1,5 @@
 /* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter) opens it; on a phone the enlarge icon or a double tap, and it takes the whole screen.
+   The plans have it on a phone only ([data-lightbox="phone"]).
    Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail,
    and so does a swipe on touch. */
 site.module((page, signal) => {
@@ -54,7 +55,8 @@ site.module((page, signal) => {
 
   /* Copies a drawing with its layers into a view, and returns its proportions. */
   function fill(view, drawing) {
-    const layers = [...drawing.querySelectorAll(':scope > img, :scope > picture > img')].map((img) => ({ img, r: img.getBoundingClientRect() }));
+    const over = drawing.dataset.lightboxOver ? [...drawing.parentElement.querySelectorAll(drawing.dataset.lightboxOver)] : [];   // drawn once over all the tabs
+    const layers = [...drawing.querySelectorAll(':scope > img, :scope > picture > img'), ...over].map((img) => ({ img, r: img.getBoundingClientRect() }));
     const left = Math.min(...layers.map((l) => l.r.left));
     const top = Math.min(...layers.map((l) => l.r.top));
     const w = Math.max(...layers.map((l) => l.r.right)) - left;
@@ -75,12 +77,15 @@ site.module((page, signal) => {
     return w / h;
   }
 
+  let root = null;             // the block of tabs the drawings are from
+  const tabOf = (drawing) => document.getElementById(drawing.closest('[role="tabpanel"]').getAttribute('aria-labelledby'));
   function name(i) {
     index = i;
     const drawing = set[i];
-    const panel = drawing.closest('[role="tabpanel"]');
-    el.detail.textContent = document.getElementById(panel.getAttribute('aria-labelledby')).dataset.label;
-    el.name.textContent = drawing.closest('figure').querySelector('.t-label').textContent.trim();
+    const tab = tabOf(drawing);
+    const figure = drawing.closest('figure');
+    el.detail.textContent = figure ? tab.dataset.label : root.querySelector('.t-heading').textContent;
+    el.name.textContent = figure ? figure.querySelector('.t-label').textContent.trim() : tab.dataset.label;
     el.prev.disabled = i === 0;
     el.next.disabled = i === set.length - 1;
   }
@@ -143,7 +148,9 @@ site.module((page, signal) => {
 
   function open(drawing) {
     if (box.open) return;
-    set = [...drawing.closest('[role="tabpanel"]').querySelectorAll('[data-lightbox]')];
+    root = drawing.closest('[data-tabs]');
+    set = [...(drawing.closest('figure') ? drawing.closest('[role="tabpanel"]') : root).querySelectorAll('[data-lightbox]')];
+    box.classList.toggle('lightbox--plans', !drawing.closest('figure'));
     box.showModal();
     show(set.indexOf(drawing));
   }
@@ -171,13 +178,15 @@ site.module((page, signal) => {
     return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
   };
 
+  page.querySelectorAll('[data-expand]').forEach((button) => button.addEventListener('click', () => {   // the first drawing of the tab on show
+    const panel = button.closest('[data-tabs]').querySelector('[role="tabpanel"]:not([hidden])');
+    open(panel.matches('[data-lightbox]') ? panel : panel.querySelector('[data-lightbox]'));
+  }));
   let tap = { t: 0, on: null };
   page.querySelectorAll('[data-lightbox]').forEach((drawing) => {
-    const button = drawing.closest('figure').querySelector('[data-expand]');
-    if (button) button.addEventListener('click', () => open(drawing));
-    drawing.addEventListener('dblclick', () => open(drawing));
+    drawing.addEventListener('dblclick', () => { if (phone.matches || drawing.dataset.lightbox !== 'phone') open(drawing); });
     drawing.addEventListener('click', (e) => {   // a double tap: not every phone sends dblclick
-      if (e.pointerType === 'mouse') return;
+      if (e.pointerType === 'mouse' || (drawing.dataset.lightbox === 'phone' && !phone.matches)) return;
       const now = performance.now();
       if (tap.on === drawing && now - tap.t < 350) open(drawing);
       tap = { t: now, on: drawing };
@@ -275,6 +284,11 @@ site.module((page, signal) => {
   };
   el.stage.addEventListener('pointerup', up);
   el.stage.addEventListener('pointercancel', up);
-  box.addEventListener('close', () => { if (landing) landing(); pointers.clear(); swipe = null; });
+  box.addEventListener('close', () => {
+    if (landing) landing();
+    const tab = tabOf(set[index]);
+    if (tab.getAttribute('aria-selected') !== 'true') tab.click();   // the plan that was swiped to is the one on the page pointers.clear();
+    swipe = null;
+  });
   addEventListener('resize', () => { if (box.open) { fit(); draw(); } }, { signal });
 });

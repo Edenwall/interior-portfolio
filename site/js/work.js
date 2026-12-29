@@ -46,16 +46,17 @@ site.module((page, signal) => {
     });
   }
 
-  const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - ((-2 * t + 2) ** 4) / 2);
+  const out = (t) => 1 - (1 - t) ** 3;     // at full speed from the first moment, then settles
 
   function run(ms, tick) {
     cancelAnimationFrame(frame);
     busy = true;
     return new Promise((done) => {
-      const t0 = performance.now();
+      let t0 = 0;
       const go = (now) => {
+        t0 = t0 || now - 16;               // moves in the very first frame
         const t = still.matches ? 1 : Math.min(1, Math.max(0, now - t0) / ms);
-        tick(ease(t));
+        tick(out(t));
         if (t < 1) frame = requestAnimationFrame(go);
         else { busy = false; done(); }
       };
@@ -63,7 +64,7 @@ site.module((page, signal) => {
     });
   }
 
-  function moveTo(to, ms = 900) {
+  function moveTo(to, ms = 520) {
     const from = pos;
     return run(ms, (e) => { pos = from + (to - from) * e; draw(); }).then(() => { pos = mod(Math.round(to), N); draw(); });
   }
@@ -72,14 +73,16 @@ site.module((page, signal) => {
   /* Wheel. A trackpad keeps sending smaller and smaller steps after the fingers left; those must not turn another project. */
   let lastTime = 0;
   let lastSize = 0;
+  let turned = 0;
   addEventListener('wheel', (e) => {
     if (e.ctrlKey) return;
     e.preventDefault();
     const size = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1);
-    const fresh = e.timeStamp - lastTime > 160 || size > lastSize * 1.5 || (size >= 80 && size >= lastSize);
+    const fresh = e.timeStamp - lastTime > 160 || size > lastSize * 1.5 || (size >= 80 && size >= lastSize && e.timeStamp - turned > 700);   // the last one is a mouse that keeps turning
     lastTime = e.timeStamp;
     lastSize = size;
     if (busy || opening || !fresh || size < 4) return;
+    turned = e.timeStamp;
     next(Math.sign(e.deltaY));
   }, { passive: false, signal });
 
@@ -93,17 +96,21 @@ site.module((page, signal) => {
     if (e.touches.length > 1) return;
     e.preventDefault();
     if (!touch) return;
-    touch.d = touch.y - e.touches[0].clientY;
+    const d = touch.y - e.touches[0].clientY;
+    touch.v = Math.abs(d - touch.d) / Math.max(1, e.timeStamp - (touch.last || touch.t));   // px in a ms, now
+    touch.last = e.timeStamp;
+    touch.d = d;
     pos = touch.from + Math.max(-1, Math.min(1, touch.d / step));
     draw();
   }, { passive: false });
   const release = (e) => {
     if (!touch) return;
-    const { d, from, t } = touch;
+    const { d, from, t, v = 0 } = touch;
     touch = null;
     if (!d) return;
-    const fast = Math.abs(d) / Math.max(1, e.timeStamp - t) > 0.35 && Math.abs(d) > 24;
-    moveTo(from + (fast || Math.abs(d) > step / 4 ? Math.sign(d) : 0), 500);
+    const speed = Math.abs(d) / Math.max(1, e.timeStamp - t);         // px in a ms
+    const to = from + ((speed > 0.35 && Math.abs(d) > 24) || Math.abs(d) > step / 4 ? Math.sign(d) : 0);
+    moveTo(to, Math.min(420, Math.max(200, (3 * Math.abs(to - pos) * step) / Math.max(0.1, v))));   // goes on at the speed of the finger
   };
   root.addEventListener('touchend', release);
   root.addEventListener('touchcancel', release);

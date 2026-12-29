@@ -199,6 +199,7 @@ const site = (() => {
     if (isOurs(path)) go(path, false); else location.reload();
   });
 
+  document.addEventListener('gesturestart', (e) => e.preventDefault());   // iPhone ignores the no-zoom of the viewport tag
   addEventListener('resize', () => html.style.setProperty('--dp', `${1 / (devicePixelRatio || 1)}px`));
 
   document.addEventListener('DOMContentLoaded', () => {
