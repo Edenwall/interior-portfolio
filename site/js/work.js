@@ -64,7 +64,7 @@ site.module((page, signal) => {
     });
   }
 
-  function moveTo(to, ms = 520) {
+  function moveTo(to, ms = phone.matches ? 520 : 1200) {
     const from = pos;
     return run(ms, (e) => { pos = from + (to - from) * e; draw(); }).then(() => { pos = mod(Math.round(to), N); draw(); });
   }

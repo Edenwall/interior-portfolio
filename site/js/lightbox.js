@@ -182,15 +182,26 @@ site.module((page, signal) => {
     const panel = button.closest('[data-tabs]').querySelector('[role="tabpanel"]:not([hidden])');
     open(panel.matches('[data-lightbox]') ? panel : panel.querySelector('[data-lightbox]'));
   }));
-  let tap = { t: 0, on: null };
+  /* A double tap, read from the touches themselves: phones do not send dblclick or the second click reliably. It counts anywhere on the drawing, its label included. */
+  let tap = null;
   page.querySelectorAll('[data-lightbox]').forEach((drawing) => {
-    drawing.addEventListener('dblclick', () => { if (phone.matches || drawing.dataset.lightbox !== 'phone') open(drawing); });
-    drawing.addEventListener('click', (e) => {   // a double tap: not every phone sends dblclick
-      if (e.pointerType === 'mouse' || (drawing.dataset.lightbox === 'phone' && !phone.matches)) return;
-      const now = performance.now();
-      if (tap.on === drawing && now - tap.t < 350) open(drawing);
-      tap = { t: now, on: drawing };
+    const allowed = () => phone.matches || drawing.dataset.lightbox !== 'phone';
+    const area = drawing.closest('figure') || drawing;
+    let from = null;
+    area.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      from = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: e.timeStamp } : null;
+    }, { passive: true });
+    area.addEventListener('touchend', (e) => {
+      const p = e.changedTouches[0];
+      if (!from || !allowed() || Math.hypot(p.clientX - from.x, p.clientY - from.y) > 12 || e.timeStamp - from.t > 400) { tap = null; return; }
+      if (tap && tap.area === area && e.timeStamp - tap.t < 500) {
+        if (e.cancelable) e.preventDefault();      // no click after it, on what has just opened
+        tap = null;
+        open(drawing);
+      } else tap = { t: e.timeStamp, area };
     });
+    drawing.addEventListener('dblclick', () => { if (allowed()) open(drawing); });
     drawing.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
@@ -280,7 +291,7 @@ site.module((page, signal) => {
     if (e.type !== 'pointerup' || !me || e.pointerType === 'mouse' || pointers.size) return;
     if (Math.hypot(me.p[0] - me.start[0], me.p[1] - me.start[1]) > 10) { single = 0; return; }
     const now = performance.now();
-    if (now - single < 350) { lastTap = now; single = 0; toggle(e); } else single = now;
+    if (now - single < 450) { lastTap = now; single = 0; toggle(e); } else single = now;
   };
   el.stage.addEventListener('pointerup', up);
   el.stage.addEventListener('pointercancel', up);

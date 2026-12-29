@@ -294,8 +294,9 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
   .plans__tabs { gap: var(--space-16); }
   .plans__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
-  .expand { display: flex; margin: calc((20px - var(--control-size)) / 2) -15px calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names, ends at the page padding */
-  .expand svg { width: 20px; height: 20px; }
+  .expand { display: flex; margin: calc((20px - var(--control-size)) / 2) calc((103px / 4 - var(--control-size)) / 2) calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names, ends at the page padding */
+  .expand .icon-btn { color: var(--color-text); }
+  .expand svg { width: calc(103px / 4); height: 20px; }   /* the size of the key plan of the details */
   .plans__site { margin-top: var(--space-48); }
 }
 
@@ -342,7 +343,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .renders { grid-template-columns: 1fr; row-gap: var(--space-24); padding: var(--space-48) var(--page-padding-mobile); }
   .renders figure { height: auto; }
   .renders__vitrine { aspect-ratio: 1376 / 768; }
-  .renders__vitrine img { left: -24.2%; width: 161.6%; }   /* close up on the shop window, from frame to frame: the white walls and the floor are cut */
+  .renders__vitrine img { left: -30.53%; top: -35.4%; width: 169.47%; }   /* close up on the shop window: the same thin line of its frame on both sides, and down to the floor */
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
 
