@@ -260,9 +260,9 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 .plans__stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 766 / 623; }
 .plans__panel { --x: 43; position: absolute; left: calc(var(--x) / 766 * 100%); top: calc(36 / 623 * 100%); width: calc(667.6 / 766 * 100%); }
-.plans__panel[hidden] { display: none; }
+.plans__panel[hidden] { display: block; visibility: hidden; }   /* keeps its place, so nothing moves when the tab changes */
 /* Changing tabs is a short dissolve (js/tabs.js). The two drawings are added up while they cross, so whatever they share (walls, labels) does not blink */
-[role="tabpanel"].is-crossing { mix-blend-mode: plus-lighter; pointer-events: none; }
+.is-crossing { mix-blend-mode: plus-lighter; pointer-events: none; visibility: visible; }
 [role="tab"] { transition: color var(--fade-tabs) ease, border-color var(--fade-tabs) ease; }
 .plans__plan { width: 100%; height: auto; }   /* only the walls and columns are painted white, the rest is see-through, as in the section reference. Both plans share one box, so they overlap exactly */
 .plans__markers { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
@@ -292,7 +292,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .plans { display: block; padding: var(--space-48) var(--page-padding-mobile); }
   .plans__bar { justify-content: space-between; height: auto; align-items: flex-start; }
   .plans__tabs { gap: var(--space-16); }
-  .plans__arrows { position: static; }
+  .plans__arrows { position: static; margin: calc((20px - var(--control-size)) / 2) -19px calc((20px - var(--control-size)) / 2) 0; }   /* on the line of the tab names; the last arrow ends at the page padding */
   .plans__site { margin-top: var(--space-48); }
 }
 
@@ -356,11 +356,14 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .details__stage { display: grid; align-items: start; isolation: isolate; }
 .details__stage > * { grid-area: 1 / 1; min-width: 0; }
 .details__panel { position: relative; height: calc(623 * var(--u)); }
-.details__panel[hidden] { display: none; }
+.details__panel[hidden] { display: block; visibility: hidden; }
 .details__item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); margin: 0; }
-.details__head { display: flex; justify-content: space-between; height: calc(20 * var(--u)); }
+.details__head { display: flex; height: calc(20 * var(--u)); }
 .details__item--section { --x: 0; --y: 0; width: calc(559 * var(--u)); }
-.details__key { width: calc(103 / 4 * var(--u)); height: auto; }
+.details__key { position: relative; margin-left: auto; width: calc(103 / 4 * var(--u)); }   /* the outline of the store is one still image; only the dots change with the tab */
+.details__key img { display: block; width: 100%; height: auto; }
+.details__dot { position: absolute; left: 0; top: 0; }
+.details__expand { display: none; }   /* phones only: opens the drawing full screen */
 .details__drawing { position: absolute; left: calc(var(--dx) * var(--u)); top: calc(var(--dy) * var(--u)); width: calc(var(--w) * var(--u)); }
 .details__drawing img { display: block; width: 100%; height: auto; max-width: none; }
 .details__drawing .details__marks { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); }
@@ -395,15 +398,18 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .details__bar { height: auto; margin-bottom: var(--space-24); }
   .details__tab { font-size: calc(17 * var(--u)); }
   .details__arrows { display: none; }   /* both tabs are in view, so the arrows are not needed */
-  .details__panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
-  .details__panel.is-leaving { height: 0; }   /* the page takes the height of the new detail at once */
+  .details__panel, .details__panel[hidden] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); height: auto; }
+  /* Both details use the same boxes, so the labels and the height of the page stay put when the tab changes */
   .details__item { position: static; width: auto; }
   .details__item--section { grid-column: 1 / -1; width: auto; }
+  .details__expand { display: grid; margin: -11px -3px; }   /* a 44 target around a small icon, on the line of the label */
+  .details__expand svg { width: 18px; height: 18px; }
   .details__drawing { position: relative; left: auto; top: auto; width: 100%; margin-top: var(--space-16); }
+  .details__item:not(.details__item--section) .details__drawing { aspect-ratio: 1; }
+  .details__panel--shelf .details__item:not(.details__item--section) .details__drawing { padding: 7%; }
+  .details__item--section .details__drawing { height: calc((100vw - 40px) * .93); }
   .details__panel--bar .details__item--section .details__drawing { width: 97%; }
-  .details__panel--shelf .details__item--section .details__drawing { width: calc(97% * 401 / 604); margin-inline: auto; }   /* the same scale as the wine bar, so the A to D marks are the same size */
-  [data-magnify] { cursor: auto; }
-  .magnifier { width: 200px; height: 200px; }
+  .details__panel--shelf .details__item--section .details__drawing { width: calc(97% * 401 / 604); margin-inline: auto; left: 2.33%; }   /* the same scale as the wine bar, so the A to D marks are the same size; centred by its marks */
 }
 
 /* Lightbox: a detail drawing in a pop-up, opened by a double click. A clean white sheet, 24 from every side of the window. The drawing has the whole
@@ -437,7 +443,13 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 @media (max-width: 767px) {
   [data-lightbox][data-magnify] { cursor: auto; }
-  .lightbox__menu { padding: 0; }
+  .lightbox { height: 100dvh; padding: 0; touch-action: none; }   /* the whole screen */
+  .lightbox__view.is-easing { transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
+  .lightbox__menu { --edge: 8px; padding: 0; touch-action: manipulation; }
+  .lightbox__menu--title { left: 12px; top: 8px; }
+  .lightbox__menu--close { right: 8px; top: 8px; }
+  .lightbox__menu--nav { left: 8px; bottom: 8px; }
+  .lightbox__menu--zoom { right: 8px; bottom: 8px; }
   .lightbox__menu--title { padding: 11px 8px; }
   .lightbox__menu--title .t-heading { font-size: 17px; }
 }

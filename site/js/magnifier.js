@@ -1,4 +1,4 @@
-/* Round magnifier for every [data-magnify] drawing. With a mouse it follows the pointer; on touch a tap opens it and a tap outside closes it.
+/* Round magnifier for every [data-magnify] drawing. It follows the mouse. On touch there is no lens: a drawing opens full screen (js/lightbox.js).
    It shows the image that is already on the page at once, then swaps in the full-size file (data-zoom-src) when that has loaded. */
 site.module((page, signal) => {
   const drawings = [...page.querySelectorAll('[data-magnify]')];
@@ -12,13 +12,13 @@ site.module((page, signal) => {
   let active = null;
   let last = null;
 
-  const zoom = () => (matchMedia('(max-width: 767px)').matches ? 3 : 2);
+  const zoom = 2;
 
   function open(drawing) {
     active = drawing;
     drawing.append(lens);
     const box = drawing.getBoundingClientRect();
-    const z = zoom();
+    const z = zoom;
     view.replaceChildren(...[...drawing.querySelectorAll(':scope > img, :scope > picture > img')].map((img) => {
       const r = img.getBoundingClientRect();
       const copy = new Image();
@@ -42,7 +42,7 @@ site.module((page, signal) => {
     const px = x - box.left;
     const py = y - box.top;
     const half = lens.offsetWidth / 2;
-    const z = zoom();
+    const z = zoom;
     lens.style.translate = `${px - half}px ${py - half}px`;
     view.style.transform = `translate(${lens.clientWidth / 2 - px * z}px, ${lens.clientHeight / 2 - py * z}px)`;
   }
@@ -66,13 +66,6 @@ site.module((page, signal) => {
     });
   });
 
-  document.addEventListener('click', (e) => {
-    if (e.pointerType === 'mouse') return;
-    const drawing = e.target.closest('[data-magnify]');
-    if (!drawing) { if (active) close(); return; }
-    if (active !== drawing) open(drawing);
-    move(e.clientX, e.clientY);
-  }, { signal });
   // The page can scroll under a still mouse: keep the lens on the pointer, and close it when the drawing has moved away.
   addEventListener('scroll', () => {
     if (!active || !last || !matchMedia('(hover: hover)').matches) return;

@@ -6,33 +6,49 @@ site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
   const next = root.querySelector('[data-step="1"]');
   let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 
-  /* A short dissolve from the old panel to the new one. Clicking again in the middle turns it around from where it is. */
+  /* A short dissolve from the old panel to the new one. Clicking again in the middle turns it around from where it is.
+     Only what is different dissolves: in the details that is the drawings and the dots of the key plan. A label that is in the same place in both
+     panels is not animated at all, so it cannot move. */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fade-tabs')) || 0;
   let turn = 0;
   let running = [];
+  let crossing = [];
   const settle = () => {
     running.forEach((a) => a.cancel());
     running = [];
-    panels.forEach((p, i) => { p.hidden = i !== current; p.inert = false; p.classList.remove('is-crossing', 'is-leaving'); });
+    crossing.forEach((e) => e.classList.remove('is-crossing'));
+    crossing = [];
+    panels.forEach((p, i) => { p.hidden = i !== current; p.inert = i !== current; });
   };
+  function parts(panel, other) {
+    const drawings = [...panel.querySelectorAll('.plans__panel > picture, .details__drawing, .details__dot')];
+    const heads = [...panel.querySelectorAll('.details__head')];
+    const twins = [...other.querySelectorAll('.details__head')];
+    return drawings.concat(heads.filter((h, i) => {
+      const a = h.getBoundingClientRect();
+      const b = twins[i].getBoundingClientRect();
+      return Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5;
+    }));
+  }
   async function show(from) {
     const mine = ++turn;
     const next = panels[current];
     const old = panels[from];
     if (still.matches || !ms) return settle();
-    if (next.hidden) {                     // wait for the drawings to be ready to paint, but never long
+    let start = 0;
+    if (running.length) start = Number(getComputedStyle(parts(next, old)[0]).opacity);
+    else {                                 // wait for the drawings to be ready to paint, but never long
       await Promise.race([Promise.all([...next.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 200))]);
       if (mine !== turn) return undefined;
     }
-    const start = next.hidden ? 0 : Number(getComputedStyle(next).opacity);
     settle();
-    old.hidden = false;
-    old.inert = true;
-    old.classList.add('is-leaving');
-    [old, next].forEach((p) => p.classList.add('is-crossing'));
+    const come = parts(next, old);
+    const go = parts(old, next);
+    crossing = come.concat(go);
+    crossing.forEach((e) => e.classList.add('is-crossing'));
     const how = { duration: ms * (1 - start), easing: 'ease-in-out', fill: 'both' };
-    running = [next.animate({ opacity: [start, 1] }, how), old.animate({ opacity: [1 - start, 0] }, how)];
+    running = [...come.map((e) => e.animate({ opacity: [start, 1] }, how)), ...go.map((e) => e.animate({ opacity: [1 - start, 0] }, how))];
     await Promise.all(running.map((a) => a.finished)).then(() => { if (mine === turn) settle(); }, () => {});
     return undefined;
   }

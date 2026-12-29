@@ -1,5 +1,6 @@
-/* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter, or a double tap) opens it.
-   Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail. */
+/* Pop-up for the detail drawings ([data-lightbox]): a double click (or Enter) opens it; on a phone the enlarge icon or a double tap, and it takes the whole screen.
+   Zoom: the - / + buttons, a pinch, a double click, or the - and + keys. Drag to move. Arrows go through the section and the plans of the same detail,
+   and so does a swipe on touch. */
 site.module((page, signal) => {
   const box = page.querySelector('.lightbox');
   if (!box || !box.showModal) return;
@@ -32,8 +33,11 @@ site.module((page, signal) => {
     el.stage.classList.toggle('can-pan', w > W || h > H);
   }
 
+  const phone = matchMedia('(max-width: 767px)');
+  const inset = () => (phone.matches ? 16 : 48);   // air at the sides at 100%
+
   function fit() {
-    const W = el.stage.clientWidth - 48;
+    const W = el.stage.clientWidth - inset();
     const H = el.stage.clientHeight - 48;
     const w = Math.min(W, H * ratio);
     size = { w, h: w / ratio };
@@ -48,19 +52,14 @@ site.module((page, signal) => {
     draw();
   }
 
-  function show(i) {
-    index = i;
-    const drawing = set[i];
-    const panel = drawing.closest('[role="tabpanel"]');
-    el.detail.textContent = document.getElementById(panel.getAttribute('aria-labelledby')).dataset.label;
-    el.name.textContent = drawing.closest('figure').querySelector('figcaption').textContent.trim();
+  /* Copies a drawing with its layers into a view, and returns its proportions. */
+  function fill(view, drawing) {
     const layers = [...drawing.querySelectorAll(':scope > img, :scope > picture > img')].map((img) => ({ img, r: img.getBoundingClientRect() }));
     const left = Math.min(...layers.map((l) => l.r.left));
     const top = Math.min(...layers.map((l) => l.r.top));
     const w = Math.max(...layers.map((l) => l.r.right)) - left;
     const h = Math.max(...layers.map((l) => l.r.bottom)) - top;
-    ratio = w / h;
-    el.view.replaceChildren(...layers.map(({ img, r }) => {
+    view.replaceChildren(...layers.map(({ img, r }) => {
       const copy = new Image();
       copy.alt = img.alt;
       copy.draggable = false;
@@ -73,12 +72,73 @@ site.module((page, signal) => {
       }
       return copy;
     }));
-    zoom = 1;
-    x = y = 0;
+    return w / h;
+  }
+
+  function name(i) {
+    index = i;
+    const drawing = set[i];
+    const panel = drawing.closest('[role="tabpanel"]');
+    el.detail.textContent = document.getElementById(panel.getAttribute('aria-labelledby')).dataset.label;
+    el.name.textContent = drawing.closest('figure').querySelector('.t-label').textContent.trim();
     el.prev.disabled = i === 0;
     el.next.disabled = i === set.length - 1;
+  }
+
+  function show(i) {
+    name(i);
+    ratio = fill(el.view, set[i]);
+    zoom = 1;
+    x = y = 0;
     fit();
     draw();
+  }
+
+  /* Touch: the drawing follows the finger and the next one comes in beside it. */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let slide = null;            // { d, view, ratio } the neighbour that is coming in
+  function side(d) {
+    if (slide && slide.d === d) return;
+    if (slide) slide.view.remove();
+    slide = null;
+    if (!set[index + d]) return;
+    const view = el.view.cloneNode(false);
+    view.removeAttribute('data-lb');
+    el.stage.append(view);
+    const r = fill(view, set[index + d]);
+    const W = el.stage.clientWidth;
+    const H = el.stage.clientHeight;
+    const w = Math.min(W - inset(), (H - 48) * r);
+    view.style.cssText = `width:${w}px;height:${w / r}px;left:${(W - w) / 2 + d * W}px;top:${(H - w / r) / 2}px`;
+    slide = { d, view, ratio: r };
+  }
+  const shift = (dx) => { el.view.style.transform = dx ? `translateX(${dx}px)` : ''; if (slide) slide.view.style.transform = `translateX(${dx}px)`; };
+  let landing = null;
+  function land(from, go) {    // to the neighbour, or back
+    const done = slide && go ? slide : null;
+    const to = done ? -done.d * el.stage.clientWidth : 0;
+    if (done) name(index + done.d);
+    const how = { duration: still.matches ? 0 : 260, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' };
+    const both = [el.view, slide && slide.view].filter(Boolean);
+    const runs = both.map((v) => v.animate({ transform: [`translateX(${from}px)`, `translateX(${to}px)`] }, how));
+    const end = () => {
+      if (landing !== end) return;
+      landing = null;
+      if (done) {              // the neighbour becomes the drawing on show
+        el.view.replaceChildren(...done.view.childNodes);
+        ratio = done.ratio;
+        zoom = 1;
+        x = y = 0;
+        fit();
+        draw();
+      }
+      shift(0);
+      runs.forEach((a) => a.cancel());
+      if (slide) slide.view.remove();
+      slide = null;
+    };
+    landing = end;
+    runs[0].finished.then(end, () => {});
   }
 
   function open(drawing) {
@@ -88,7 +148,24 @@ site.module((page, signal) => {
     show(set.indexOf(drawing));
   }
 
-  const step = (d) => { if (set[index + d]) show(index + d); };
+  const step = (d) => {
+    if (landing) landing();
+    if (!set[index + d]) return;
+    if (!phone.matches) { show(index + d); return; }
+    zoom = 1;
+    x = y = 0;
+    draw();
+    side(d);
+    land(0, true);
+  };
+  const ease = (fn) => {       // on a phone a change of zoom that is not a pinch glides
+    if (landing) landing();
+    if (phone.matches && !still.matches) {
+      el.view.classList.add('is-easing');
+      setTimeout(() => el.view.classList.remove('is-easing'), 260);
+    }
+    fn();
+  };
   const fromCentre = (e) => {
     const r = el.stage.getBoundingClientRect();
     return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
@@ -96,6 +173,8 @@ site.module((page, signal) => {
 
   let tap = { t: 0, on: null };
   page.querySelectorAll('[data-lightbox]').forEach((drawing) => {
+    const button = drawing.closest('figure').querySelector('[data-expand]');
+    if (button) button.addEventListener('click', () => open(drawing));
     drawing.addEventListener('dblclick', () => open(drawing));
     drawing.addEventListener('click', (e) => {   // a double tap: not every phone sends dblclick
       if (e.pointerType === 'mouse') return;
@@ -113,8 +192,8 @@ site.module((page, signal) => {
   el.close.addEventListener('click', () => box.close());
   el.prev.addEventListener('click', () => step(-1));
   el.next.addEventListener('click', () => step(1));
-  el.in.addEventListener('click', () => zoomTo(zoom * STEP));
-  el.out.addEventListener('click', () => zoomTo(zoom / STEP));
+  el.in.addEventListener('click', () => ease(() => zoomTo(zoom * STEP)));
+  el.out.addEventListener('click', () => ease(() => zoomTo(zoom / STEP)));
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
 
   // On the document: a focused arrow that becomes disabled drops the focus out of the pop-up.
@@ -135,11 +214,15 @@ site.module((page, signal) => {
 
   const pointers = new Map();
   let lastTap = 0;
-  const toggle = (e) => (zoom > 1.01 ? zoomTo(1) : zoomTo(2.5, ...fromCentre(e)));
+  const toggle = (e) => ease(() => (zoom > 1.01 ? zoomTo(1) : zoomTo(2.5, ...fromCentre(e))));
+  let swipe = null;            // { x, t } a finger that moves sideways while the whole drawing is in view
   el.stage.addEventListener('dblclick', (e) => { if (performance.now() - lastTap > 700) toggle(e); });
   el.stage.addEventListener('pointerdown', (e) => {
     if (e.button) return;
     el.stage.setPointerCapture(e.pointerId);
+    if (landing) landing();
+    el.view.classList.remove('is-easing');
+    if (swipe) { swipe = null; shift(0); if (slide) { slide.view.remove(); slide = null; } }   // a second finger: this is a pinch
     pointers.set(e.pointerId, { p: fromCentre(e), start: fromCentre(e) });
     el.stage.classList.add('is-panning');
   });
@@ -149,10 +232,22 @@ site.module((page, signal) => {
     const now = fromCentre(e);
     const other = [...pointers.entries()].find(([id]) => id !== e.pointerId)?.[1];
     if (other) {
+      me.pinched = other.pinched = true;
       const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
       zoomTo(zoom * (d(now, other.p) / d(me.p, other.p)), (now[0] + other.p[0]) / 2, (now[1] + other.p[1]) / 2);
       x += (now[0] - me.p[0]) / 2;
       y += (now[1] - me.p[1]) / 2;
+    } else if (e.pointerType !== 'mouse' && zoom <= 1.01 && !me.pinched) {
+      const dx = now[0] - me.start[0];
+      if (!swipe && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(now[1] - me.start[1])) swipe = { t: e.timeStamp, x0: dx };
+      if (swipe) {
+        const go = dx - swipe.x0;
+        side(go < 0 ? 1 : -1);
+        swipe.x = slide ? go : go / 3;     // nothing more on this side: it gives a little and comes back
+        shift(swipe.x);
+      }
+      me.p = now;
+      return;
     } else {
       x += now[0] - me.p[0];
       y += now[1] - me.p[1];
@@ -165,6 +260,14 @@ site.module((page, signal) => {
     const me = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
     if (!pointers.size) el.stage.classList.remove('is-panning');
+    if (swipe && !pointers.size) {
+      const { x: dx = 0, t } = swipe;
+      swipe = null;
+      const fast = Math.abs(dx) / Math.max(1, e.timeStamp - t) > 0.3 && Math.abs(dx) > 20;
+      land(dx, e.type === 'pointerup' && (fast || Math.abs(dx) > el.stage.clientWidth / 4));
+      single = 0;
+      return;
+    }
     if (e.type !== 'pointerup' || !me || e.pointerType === 'mouse' || pointers.size) return;
     if (Math.hypot(me.p[0] - me.start[0], me.p[1] - me.start[1]) > 10) { single = 0; return; }
     const now = performance.now();
@@ -172,6 +275,6 @@ site.module((page, signal) => {
   };
   el.stage.addEventListener('pointerup', up);
   el.stage.addEventListener('pointercancel', up);
-  box.addEventListener('close', () => pointers.clear());
+  box.addEventListener('close', () => { if (landing) landing(); pointers.clear(); swipe = null; });
   addEventListener('resize', () => { if (box.open) { fit(); draw(); } }, { signal });
 });
