@@ -51,6 +51,14 @@ site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
     return undefined;
   }
 
+  /* A section whose tabs have different heights flows from one to the other ([data-tab] in the CSS gives the height). */
+  let flowing = 0;
+  function flow() {
+    root.classList.toggle('is-flowing', !still.matches);
+    clearTimeout(flowing);
+    flowing = setTimeout(() => root.classList.remove('is-flowing'), 700);
+  }
+
   function select(index, focus = false) {
     const from = current;
     current = Math.min(tabs.length - 1, Math.max(0, index));
@@ -59,7 +67,11 @@ site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
       tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
     });
-    if (current !== from) show(from);
+    root.dataset.tab = current;
+    if (current !== from) {
+      flow();
+      show(from);
+    }
     if (focus) tabs[current].focus();
   }
 

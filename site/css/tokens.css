@@ -9,6 +9,7 @@
 :root {
   --u: calc(100vw / 1440);
 
+  --flow: 500ms;                             /* a section that changes its height with its tab */
   --fade-tabs: 260ms;                        /* dissolve between tabs */
 
   /* Color */

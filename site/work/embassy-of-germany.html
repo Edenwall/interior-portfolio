@@ -89,7 +89,7 @@
       </div>
     </section>
     <!-- Section: sections. The same scale as the plans above (1:50): section B is as wide as the plan, section A as long as its depth. -->
-    <section class="plans floor-plans floor-sections" data-tabs aria-labelledby="sections-title">
+    <section class="plans floor-plans floor-sections" data-tabs data-tab="0" aria-labelledby="sections-title">
       <h2 class="t-heading plans__title" id="sections-title">sections</h2>
       <div class="plans__bar">
         <div class="plans__tabs" role="tablist" aria-label="Section type">
@@ -121,6 +121,50 @@
               </picture>
             </div>
           </div>
+      </div>
+    </section>
+    <!-- Section: the bar, render -->
+    <section class="wide-render" aria-label="The bar">
+      <picture>
+        <source type="image/avif" srcset="/images/embassy-of-germany/bar-render-960.avif 960w, /images/embassy-of-germany/bar-render-1600.avif 1600w, /images/embassy-of-germany/bar-render-2688.avif 2688w" sizes="(max-width: 767px) calc(100vw - 40px), 93.4vw">
+        <source type="image/webp" srcset="/images/embassy-of-germany/bar-render-960.webp 960w, /images/embassy-of-germany/bar-render-1600.webp 1600w, /images/embassy-of-germany/bar-render-2688.webp 2688w" sizes="(max-width: 767px) calc(100vw - 40px), 93.4vw">
+        <img src="/images/embassy-of-germany/bar-render-1600.jpg" width="5376" height="2461" loading="lazy" decoding="async" alt="The bar: a blue and white wood front under a dark counter, an arched blue frame, shelves of bottles on a red wall, a row of hanging lights, two guests and a bartender">
+      </picture>
+    </section>
+    <!-- Section: bar plans. Three plans of the same room, centred on its columns; the cut marks lie over all of them. -->
+    <section class="plans floor-plans bar-plans" data-tabs data-tab="0" aria-labelledby="bar-plans-title">
+      <h2 class="t-heading plans__title" id="bar-plans-title">bar plans</h2>
+      <div class="plans__bar">
+        <div class="plans__tabs" role="tablist" aria-label="Plan type">
+          <button class="plans__tab" type="button" role="tab" id="tab-bar-lighting" aria-controls="panel-bar-lighting" aria-selected="true" data-label="Lighting Plan:">Lighting Plan:</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bar-70" aria-controls="panel-bar-70" aria-selected="false" tabindex="-1" data-label="70 cm Plan:">70 cm Plan:</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bar-120" aria-controls="panel-bar-120" aria-selected="false" tabindex="-1" data-label="120 cm Plan:">120 cm Plan:</button>
+        </div>
+        <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the plan" aria-haspopup="dialog"></button></div>
+      </div>
+      <div class="bar-plans__stage">
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bar-lighting" data-lightbox data-group="bar plans" data-name="Lighting Plan:" data-lightbox-over=".bar-plans__marks" aria-labelledby="tab-bar-lighting">
+            <picture>
+              <img class="bar-plans__plan" src="/images/embassy-of-germany/bar-lighting-1360.webp" data-zoom-src="/images/embassy-of-germany/bar-lighting-4080.webp" srcset="/images/embassy-of-germany/bar-lighting-680.webp 680w, /images/embassy-of-germany/bar-lighting-1360.webp 1360w, /images/embassy-of-germany/bar-lighting-2040.webp 2040w" sizes="(max-width: 767px) calc(100vw - 40px), 47.3vw" width="680" height="798" loading="lazy" decoding="async" alt="Lighting plan of the bar: eight hanging lights along the counter, six LED lines on the ceiling and LED on the shelves in the middle, each with its circuit and switch">
+            </picture>
+            <picture>
+              <img class="bar-plans__key" src="/images/embassy-of-germany/bar-key-824.webp" data-zoom-src="/images/embassy-of-germany/bar-key-1648.webp" srcset="/images/embassy-of-germany/bar-key-412.webp 412w, /images/embassy-of-germany/bar-key-824.webp 824w" sizes="(max-width: 767px) calc(100vw - 40px), 14.4vw" width="412" height="321" loading="lazy" decoding="async" alt="Key of the lighting plan: electric cabinet, circuit numbers, ceiling lights, spots, switches, waterproof sockets, LED strips, emergency light and gas point, with their heights">
+            </picture>
+          </div>
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bar-70" data-lightbox data-group="bar plans" data-name="70 cm Plan:" data-lightbox-over=".bar-plans__marks" aria-labelledby="tab-bar-70" hidden>
+            <picture>
+              <img class="bar-plans__plan" src="/images/embassy-of-germany/bar-70-1360.webp" data-zoom-src="/images/embassy-of-germany/bar-70-4080.webp" srcset="/images/embassy-of-germany/bar-70-680.webp 680w, /images/embassy-of-germany/bar-70-1360.webp 1360w, /images/embassy-of-germany/bar-70-2040.webp 2040w" sizes="(max-width: 767px) calc(100vw - 40px), 47.3vw" width="680" height="798" loading="lazy" decoding="async" alt="Plan of the bar at 70 cm: the lower cabinets, fridges and sinks on both sides and the cabinets in the middle, with all their measures">
+            </picture>
+          </div>
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bar-120" data-lightbox data-group="bar plans" data-name="120 cm Plan:" data-lightbox-over=".bar-plans__marks" aria-labelledby="tab-bar-120" hidden>
+            <picture>
+              <img class="bar-plans__plan" src="/images/embassy-of-germany/bar-120-1360.webp" data-zoom-src="/images/embassy-of-germany/bar-120-4080.webp" srcset="/images/embassy-of-germany/bar-120-680.webp 680w, /images/embassy-of-germany/bar-120-1360.webp 1360w, /images/embassy-of-germany/bar-120-2040.webp 2040w" sizes="(max-width: 767px) calc(100vw - 40px), 47.3vw" width="680" height="798" loading="lazy" decoding="async" alt="Plan of the bar at 120 cm: the counters with two steel sinks, the coffee machine, the open shelves in the middle and the doors of the cabinets">
+            </picture>
+          </div>
+        <picture>
+          <source media="(max-width: 767px)" srcset="/images/embassy-of-germany/bar-markers-mobile.svg">
+          <img class="bar-plans__marks" src="/images/embassy-of-germany/bar-markers.svg" width="680" height="798" alt="">
+        </picture>
       </div>
     </section>
     <dialog class="lightbox" aria-labelledby="lightbox-title">
