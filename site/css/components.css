@@ -457,7 +457,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .lightbox { height: 100dvh; padding: 0; touch-action: none; }   /* the whole screen */
   .lightbox__view.is-easing { transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
   .lightbox__menu { --edge: 8px; padding: 0; touch-action: manipulation; }
-  .lightbox__menu--title { left: 12px; top: 10px; }
+  .lightbox__menu--title { left: 12px; top: 10px; max-width: calc(100% - 64px); flex-wrap: wrap; row-gap: 0; }   /* a long name goes down a line before it reaches the X */
   .lightbox__menu--close { right: 8px; top: 10px; }   /* exactly where the X of the menu is */
   .lightbox__menu--nav { left: 8px; bottom: 8px; }
   .lightbox__menu--zoom { right: 8px; bottom: 8px; }
