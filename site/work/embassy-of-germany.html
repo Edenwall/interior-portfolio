@@ -61,6 +61,51 @@
         </div>
       </div>
     </section>
+    <!-- Section: 3rd floor plans. Both plans and the cut marks share one box, so they overlap exactly. -->
+    <section class="plans floor-plans" data-tabs aria-labelledby="plans-title">
+      <h2 class="t-heading plans__title" id="plans-title">3rd floor plans</h2>
+      <div class="plans__bar">
+        <div class="plans__tabs" role="tablist" aria-label="Plan type">
+          <button class="plans__tab" type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" data-label="General Plan:">General Plan:</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-flooring" aria-controls="panel-flooring" aria-selected="false" tabindex="-1" data-label="Flooring Plan:">Flooring Plan:</button>
+        </div>
+        <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the plan" aria-haspopup="dialog"></button></div>
+      </div>
+      <div class="floor-plans__stage">
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-general" data-lightbox data-group="3rd floor plans" data-name="General Plan:" data-tone="plans" aria-labelledby="tab-general">
+            <picture>
+              <img src="/images/embassy-of-germany/general-plan-1920.webp" data-zoom-src="/images/embassy-of-germany/general-plan-4800.webp" srcset="/images/embassy-of-germany/general-plan-960.webp 960w, /images/embassy-of-germany/general-plan-1440.webp 1440w, /images/embassy-of-germany/general-plan-1920.webp 1920w, /images/embassy-of-germany/general-plan-2880.webp 2880w" sizes="(max-width: 767px) 92vw, 66.7vw" width="960" height="840" loading="lazy" decoding="async" alt="General plan of the third floor with all its measures: the dining area and the kitchen at the top, an opening to the floor below in the middle, and the sitting area, the bar and the toilets at the bottom">
+            </picture>
+            <picture>
+              <source media="(max-width: 767px)" srcset="/images/embassy-of-germany/section-markers-mobile.svg">
+              <img class="floor-plans__markers" src="/images/embassy-of-germany/section-markers.svg" width="960" height="840" alt="">
+            </picture>
+          </div>
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-flooring" data-lightbox data-group="3rd floor plans" data-name="Flooring Plan:" data-tone="plans" aria-labelledby="tab-flooring" hidden>
+            <picture>
+              <img src="/images/embassy-of-germany/flooring-plan-1920.webp" data-zoom-src="/images/embassy-of-germany/flooring-plan-4800.webp" srcset="/images/embassy-of-germany/flooring-plan-960.webp 960w, /images/embassy-of-germany/flooring-plan-1440.webp 1440w, /images/embassy-of-germany/flooring-plan-1920.webp 1920w, /images/embassy-of-germany/flooring-plan-2880.webp 2880w" sizes="(max-width: 767px) 92vw, 66.7vw" width="960" height="840" loading="lazy" decoding="async" alt="Flooring plan of the right half of the floor: poured terrazzo in red, black and off-white, poured concrete under the beams and anti-slip tiles of 20 by 20 in the kitchen, with the points where the first tile is laid">
+            </picture>
+          </div>
+      </div>
+    </section>
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox__panel" tabindex="-1" autofocus>
+        <div class="lightbox__stage" data-lb="stage"><div class="lightbox__view" data-lb="view"></div></div>
+        <h2 class="lightbox__menu lightbox__menu--title" id="lightbox-title"><span class="t-heading" data-lb="detail"></span> <span class="t-label" data-lb="name" aria-live="polite"></span></h2>
+        <div class="lightbox__menu lightbox__menu--close controls">
+          <button class="icon-btn" type="button" data-lb="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+        <div class="lightbox__menu lightbox__menu--nav controls">
+          <button class="icon-btn" type="button" data-lb="prev" aria-label="Previous drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 5 9.6 12l4.8 7"/></svg></button>
+          <button class="icon-btn" type="button" data-lb="next" aria-label="Next drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 5l4.8 7-4.8 7"/></svg></button>
+        </div>
+        <div class="lightbox__menu lightbox__menu--zoom controls">
+          <button class="icon-btn icon-btn--minus" type="button" data-lb="out" aria-label="Zoom out"></button>
+          <output class="t-ui lightbox__level" data-lb="level">100%</output>
+          <button class="icon-btn icon-btn--plus" type="button" data-lb="in" aria-label="Zoom in"></button>
+        </div>
+      </div>
+    </dialog>
     <!-- Next sections are added one at a time, after approval. -->
   </main>
 </body>

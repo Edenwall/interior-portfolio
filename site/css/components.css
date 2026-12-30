@@ -350,6 +350,18 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .renders__bar { aspect-ratio: 1376 / 768; }
 }
 
+/* Floor plans (embassy): the plans section across the whole page. One box of 960 x 840 at 240 / 148 of the section, as in Eden's reference; tools/prepare_embassy_plans.py draws both plans into it. */
+.floor-plans { display: block; padding-bottom: calc(42 * var(--u)); }
+.floor-plans .plans__bar { margin-bottom: 0; }
+.floor-plans__stage { position: relative; isolation: isolate; width: calc(960 * var(--u)); aspect-ratio: 960 / 840; margin: calc((148 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)) 0 0 calc(192 * var(--u)); }
+.floor-plans__panel { inset: 0; width: auto; }
+.floor-plans__panel img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+
+@media (max-width: 767px) {
+  .floor-plans { padding-bottom: var(--space-32); }
+  .floor-plans__stage { width: 100%; margin: var(--space-16) 0 0; }
+}
+
 /* Details: a project within the project, on clean white. Two details in tabs (the wine bar first), with big sans tabs and the arrows of the plans.
    Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
    with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */
