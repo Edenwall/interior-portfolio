@@ -155,7 +155,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
    Every project sets its own numbers here: --hero-h height of the frame, --hero-x / --hero-y / --hero-w place of the photo in it. */
 .hero { --hero-h: 666; --hero-x: 0; --hero-y: 0; --hero-w: 1392; position: relative; height: calc(var(--hero-h) * var(--u)); margin-right: var(--page-padding); overflow: hidden; }
 .hero--wine { --hero-x: -170.8; --hero-y: -110.7; --hero-w: 1563; }          /* crop measured from Eden's reference */
-.hero--embassy { --hero-h: 636; }                                            /* the whole photo, not cropped */
+.hero--embassy { --hero-h: 596.5; }                                          /* the whole photo, not cropped */
 .hero img { position: absolute; left: calc(var(--hero-x) * var(--u)); top: calc(var(--hero-y) * var(--u)); width: calc(var(--hero-w) * var(--u)); max-width: none; height: auto; display: block; }
 .hero__title { position: absolute; z-index: 1; left: var(--title-inset); top: var(--title-inset); margin: 0; color: #fff; line-height: var(--title-line); will-change: transform; }   /* its own layer on both pages, so it is drawn the same way */
 
@@ -183,7 +183,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   /* Mobile (not in Figma) */
   .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: calc(2 * var(--title-line) + 2 * var(--page-padding-mobile)); }   /* a project shows its whole photo, with the title in black above it */
   .hero--wine { --photo: 2576 / 1438; --focus: .38; }
-  .hero--embassy { --photo: 2940 / 1344; --focus: .42; }
+  .hero--embassy { --photo: 2576 / 1104; --focus: .9; }
   .hero img { position: static; width: 100%; }
   .work .hero { padding-top: 0; }
   .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */
