@@ -102,9 +102,13 @@
     padding: calc(var(--header-height-mobile) + var(--space-48)) var(--page-padding-mobile) var(--space-48);
     overflow-y: auto;
   }
-  .js .site-header__nav.is-open { display: flex; transform: translateZ(0); }
+  .js .site-header__nav.is-open { display: flex; }
+  /* The page is locked on html, never on body: on the works page body is only as high as the header, and iPhone cut the menu to it. The header is the same plain one as on a project page. */
+  .menu-open { overflow: hidden; }
+  html.menu-open.menu-open .site-header { position: static; z-index: auto; }
   .menu-open main, .menu-open main * { visibility: hidden !important; }   /* iPhone painted the moving projects over the open menu, so nothing is left under it */
 
+  .js .site-header__nav a[aria-current="page"] { color: var(--color-text); }   /* no mark in the menu, on any page */
   .js .site-header__trail { width: auto; flex-direction: column; align-items: flex-start; gap: 0; }
   .js .site-header__sep,
   .js .site-header__trail [aria-current="page"] { display: none; }
@@ -461,11 +465,11 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .lightbox__menu--title .t-heading { font-size: 17px; }
 }
 
-/* About: the photo on the right, in the place of the heroes (40 under the header, 48 from the right, up to 666 high). The text on the left, on the two columns of the
+/* About: the photo on the right, in the place of the heroes (40 under the header, 48 from the right). The text on the left, on the two columns of the
    project intro; the way to talk comes right after it. */
 .about { display: grid; grid-template-columns: calc(766 * var(--u)) auto; grid-template-rows: auto auto 1fr; justify-content: space-between; padding: var(--hero-gap) var(--page-padding) var(--space-48); }
 .about__title { grid-area: 1 / 1; }
-.about__photo { grid-area: 1 / 2 / 4 / 3; width: calc(666 * 6037 / 8000 * var(--u)); height: clamp(calc(460 * var(--u)), calc(100dvh - 168 * var(--u)), calc(666 * var(--u))); }   /* the page fits the window: what does not fit is cut from the top of the photo */
+.about__photo { grid-area: 1 / 2 / 4 / 3; width: calc(666 * 6037 / 8000 * var(--u)); height: calc(540 * var(--u)); }   /* one crop on every screen, cut from the top; it scales with the page like every photo */
 .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
 .about__text { grid-area: 2 / 1; margin-top: var(--space-48); }
 .about__body { display: grid; grid-template-columns: calc(372 * var(--u)) calc(372 * var(--u)); gap: calc(var(--fs-label) * var(--lh-body)) calc(22 * var(--u)); margin-top: var(--space-48); }
@@ -474,7 +478,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   /* The order of a project page: title, photo from the left edge, text */
   .about { display: flex; flex-direction: column; padding: var(--page-padding-mobile) var(--page-padding-mobile) var(--space-48); }
-  .about__photo { width: auto; height: auto; margin: var(--page-padding-mobile) 0 0 calc(-1 * var(--page-padding-mobile)); }   /* the crop of a common computer window */
+  .about__photo { width: auto; height: auto; margin: var(--page-padding-mobile) 0 0 calc(-1 * var(--page-padding-mobile)); }
   .about__photo img { height: auto; aspect-ratio: 502 / 540; }
   .about__text { margin-top: var(--space-32); }
   .about__body { grid-template-columns: 1fr; margin-top: var(--space-24); }
