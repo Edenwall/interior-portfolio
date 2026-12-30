@@ -362,6 +362,29 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .floor-plans__stage { width: 100%; margin: var(--space-16) 0 0; }
 }
 
+/* Sections (embassy): under the plans and at their scale, so section B stands exactly under the plan. The numbers are places on a page 1440 wide, measured from the top of the section;
+   section A of the 3rd floor lies on the 3rd floor of the building, so changing the tab leaves only that floor. tools/prepare_embassy_sections.py draws them. */
+.floor-sections { background: var(--color-surface-alt); padding-bottom: calc(36 * var(--u)); }
+.floor-sections__stage { position: relative; isolation: isolate; height: calc((818 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); pointer-events: none; }
+.floor-sections .floor-plans__panel { position: absolute; inset: auto 0 0 calc(-1 * var(--page-padding)); width: calc(1440 * var(--u)); height: calc(818 * var(--u)); }
+.floor-sections__drawing { position: absolute; left: calc(360 * var(--u)); top: calc(var(--top) * var(--u)); width: calc(720 * var(--u)); pointer-events: auto; }
+.floor-sections__drawing img { position: static; width: 100%; height: auto; }
+.floor-sections__drawing--building { --top: 118; }
+.floor-sections__drawing--a { --top: 300; }
+.floor-sections__drawing--b { --top: 547; }
+.floor-sections__label { position: absolute; left: var(--page-padding); top: calc(151 * var(--u)); margin: 0; }
+.floor-sections__label--b { top: calc(513 * var(--u)); }
+
+@media (max-width: 767px) {
+  /* The same box of 960 as the plans, so all the drawings keep one scale here too */
+  .floor-sections__stage { --s: calc((100vw - 2 * var(--page-padding-mobile)) / 960); height: calc(700 * var(--s) + 36px); margin-top: var(--space-24); }
+  .floor-sections .floor-plans__panel { inset: 0; width: auto; height: auto; }
+  .floor-sections__drawing { left: calc(120 * var(--s)); top: calc((var(--top) - 118) * var(--s) + 36px); width: calc(720 * var(--s)); }
+  .floor-sections__drawing--b { --top: 626; }
+  .floor-sections__label { left: 0; top: 0; }
+  .floor-sections__label--b { top: calc((622 - 118) * var(--s)); }
+}
+
 /* Details: a project within the project, on clean white. Two details in tabs (the wine bar first), with big sans tabs and the arrows of the plans.
    Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
    with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */

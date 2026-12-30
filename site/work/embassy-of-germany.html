@@ -88,6 +88,41 @@
           </div>
       </div>
     </section>
+    <!-- Section: sections. The same scale as the plans above (1:50): section B is as wide as the plan, section A as long as its depth. -->
+    <section class="plans floor-plans floor-sections" data-tabs aria-labelledby="sections-title">
+      <h2 class="t-heading plans__title" id="sections-title">sections</h2>
+      <div class="plans__bar">
+        <div class="plans__tabs" role="tablist" aria-label="Section type">
+          <button class="plans__tab" type="button" role="tab" id="tab-building" aria-controls="panel-building" aria-selected="true" data-label="Building:">Building:</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-third" aria-controls="panel-third" aria-selected="false" tabindex="-1" data-label="3rd Floor:">3rd Floor:</button>
+        </div>
+        <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the sections" aria-haspopup="dialog"></button></div>
+      </div>
+      <div class="floor-sections__stage">
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-building" aria-labelledby="tab-building">
+            <h3 class="t-label floor-sections__label">Section: A</h3>
+            <div class="floor-sections__drawing floor-sections__drawing--building" data-cross data-lightbox data-group="sections" data-name="Building / Section: A" data-tone="sections">
+              <picture>
+                <img src="/images/embassy-of-germany/section-building-1440.webp" data-zoom-src="/images/embassy-of-germany/section-building-4320.webp" srcset="/images/embassy-of-germany/section-building-720.webp 720w, /images/embassy-of-germany/section-building-1440.webp 1440w, /images/embassy-of-germany/section-building-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="700" loading="lazy" decoding="async" alt="Section A through the whole building with its measures: a basement, a ground floor and three floors, with balconies on the left; the third floor shows the bar and the arches of the dining area">
+              </picture>
+            </div>
+          </div>
+          <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-third" aria-labelledby="tab-third" hidden>
+            <h3 class="t-label floor-sections__label">Section: A</h3>
+            <div class="floor-sections__drawing floor-sections__drawing--a" data-cross data-lightbox data-group="sections" data-name="3rd Floor / Section: A" data-tone="sections">
+              <picture>
+                <img src="/images/embassy-of-germany/section-floor-a-1440.webp" data-zoom-src="/images/embassy-of-germany/section-floor-a-4320.webp" srcset="/images/embassy-of-germany/section-floor-a-720.webp 720w, /images/embassy-of-germany/section-floor-a-1440.webp 1440w, /images/embassy-of-germany/section-floor-a-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="188" loading="lazy" decoding="async" alt="Section A through the third floor: wood panels in curves and arches along the wall, and the bar with three stools on the right">
+              </picture>
+            </div>
+            <h3 class="t-label floor-sections__label floor-sections__label--b" data-cross>Section: B</h3>
+            <div class="floor-sections__drawing floor-sections__drawing--b" data-cross data-lightbox data-group="sections" data-name="3rd Floor / Section: B" data-tone="sections">
+              <picture>
+                <img src="/images/embassy-of-germany/section-floor-b-1440.webp" data-zoom-src="/images/embassy-of-germany/section-floor-b-4320.webp" srcset="/images/embassy-of-germany/section-floor-b-720.webp 720w, /images/embassy-of-germany/section-floor-b-1440.webp 1440w, /images/embassy-of-germany/section-floor-b-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="188" loading="lazy" decoding="async" alt="Section B through the third floor: the dining area with tables under a line of round lights in front of a grid of windows, and the kitchen on the right">
+              </picture>
+            </div>
+          </div>
+      </div>
+    </section>
     <dialog class="lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox__panel" tabindex="-1" autofocus>
         <div class="lightbox__stage" data-lb="stage"><div class="lightbox__view" data-lb="view"></div></div>

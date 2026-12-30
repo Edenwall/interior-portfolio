@@ -28,7 +28,7 @@ def edit(src,dst,drop,widths):
                 for i,(x0,y0,x1,y1) in enumerate(drop):
                     if r[0]>=x0-.6 and r[1]>=y0-.6 and r[2]<=x1+.6 and r[3]<=y1+.6: hit=i
             if hit is not None: n[hit]+=1; path=[]; continue
-            soft=op!='n' and layer in('Beams','dashed')
+            soft=op!='n' and layer in('Beams','dashed') and w==0
             if soft: g=[pikepdf.Object.parse(b'0.56')]*3; out+=[([],pikepdf.Operator('q')),(g,pikepdf.Operator('rg')),(g,pikepdf.Operator('RG'))]      # the dashed lines, a little darker
             if op!='n': out.append(([pikepdf.Object.parse(str(widths(w,layer)).encode())],pikepdf.Operator('w')))     # the weight is set per line: in the file it can come before its layer
             out+=[(a,pikepdf.Operator(b)) for a,b in path]; path=[]; out.append((o,ins.operator))

@@ -20,7 +20,7 @@ site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
     panels.forEach((p, i) => { p.hidden = i !== current; p.inert = i !== current; });
   };
   function parts(panel, other) {
-    const drawings = [...panel.querySelectorAll('.plans__panel > picture, .details__drawing, .details__dot')];
+    const drawings = [...panel.querySelectorAll('.plans__panel > picture, .details__drawing, .details__dot, [data-cross]')];
     const heads = [...panel.querySelectorAll('.details__head')];
     const twins = [...other.querySelectorAll('.details__head')];
     return drawings.concat(heads.filter((h, i) => {

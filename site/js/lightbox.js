@@ -36,11 +36,11 @@ site.module((page, signal) => {
   const phone = matchMedia('(max-width: 767px)');
   const inset = () => (phone.matches ? 16 : 48);   // air at the sides at 100%
 
-  /* The size at 100%. The two sections share one scale, so both get the height of the one that fills the width. */
+  /* The size at 100%. Drawings with the same data-scale (sections A and B) share one scale, so both get the height of the one that fills the width. */
   function fitted(drawing, r, W, H) {
     let h = Math.min(H, W / r);
-    if (drawing.dataset.group === 'sections') {
-      set.filter((d) => d.dataset.group === 'sections').forEach((d) => {
+    if (drawing.dataset.scale) {
+      set.filter((d) => d.dataset.scale === drawing.dataset.scale).forEach((d) => {
         const img = d.querySelector('img');
         h = Math.min(h, (W * Number(img.getAttribute('height'))) / Number(img.getAttribute('width')));
       });
