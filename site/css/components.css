@@ -139,7 +139,7 @@ html { scrollbar-gutter: stable; }                            /* the same width 
 .js .work__item { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + var(--hero-gap)); margin: 0; will-change: transform; }
 .js .work__end { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + var(--hero-gap) + 3 * var(--card) + 2 * var(--card-gap)); will-change: transform; }   /* 3 = the number of projects */
 .work__link--soon { position: relative; cursor: default; }
-.hero__soon { position: absolute; z-index: 1; right: var(--title-inset); top: var(--title-inset); }
+.hero__soon { position: absolute; z-index: 1; left: var(--title-inset); top: calc(var(--title-inset) + 2 * var(--title-line) + var(--space-4)); }   /* under the title */
 
 /* Footer of the works page: a thin line, the end of the About page on the left and the rights on the right. */
 .site-footer { display: flex; justify-content: space-between; align-items: flex-end; margin: var(--space-48) var(--page-padding) 0; padding: var(--space-24) 0 var(--space-48); border-top: 1px solid var(--color-divider); }
@@ -203,7 +203,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .hero--wine { --photo: 2576 / 1438; --focus: .38; }
   .hero--embassy { --photo: 2576 / 1104; --focus: .9; }
   .hero--yafo { --photo: 2576 / 1178; --focus: .4; }
-  .hero__soon { left: var(--page-padding-mobile); right: auto; top: calc(var(--page-padding-mobile) + 2 * var(--title-line) + 4px); }
+  .work .hero.hero--yafo img { top: auto; bottom: 0; }   /* the zoom shows the lower part of the photo */
+  .hero__soon { left: var(--page-padding-mobile); top: calc(var(--page-padding-mobile) + 2 * var(--title-line) + 4px); }
   .hero img { position: static; width: 100%; }
   .work .hero { padding-top: 0; }
   .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */
