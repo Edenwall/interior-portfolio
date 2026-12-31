@@ -64,7 +64,7 @@ if __name__=='__main__':
     # General plan: the box of prepare_embassy_plans.py (960 x 840). C only on the right: on the left it would stand on the measures. On phones the marks are 1.25 bigger, so they are as big as in the wine store.
     for f,s,t in(('section-markers.svg',1,5.4),('section-markers-mobile.svg',1.25,7)):
         marks(f,960,840,s,[(654.5,t,146.8,'r','A'),(654.5,838-t,691.2,'r','A'),(7,251,138.8,'u','B'),(953,251,820.6,'u','B'),(953,637.36,793.6,'u','C')])
-    key('bar-lighting-key.svg',110,131,22,5,8,6.4,7.4,1,1); key('bar-lighting-key-mobile.svg',350,130,36,10,10,11,13,2,1.5)
+    key('bar-lighting-key.svg',110,131,22,5,8,6.4,7.4,1,1); key('bar-lighting-key-mobile.svg',84,152,26,5.2,8,5.64,6.5,1,.9)     # on phones both keys have squares of 26 and words of one size
     q=103/1071; X=lambda x:(x-599)*q; Y=lambda y:(y-465)*q     # the general plan, measured on its drawing
     P=[(X(x),Y(y)) for x,y in((599,465),(1670,465),(1670,703),(1548,703),(1548,921),(1670,921),(1670,1066),(1629,1066),(1629,1322),(1251,1322),(1251,1176),(1019,1176),(1019,1322),(641,1322),(641,1066),(599,1066),(599,921),(722,921),(722,703),(599,703))]
     box=lambda x0,y0,x1,y1:f'M{x0:.1f} {y0:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}z'

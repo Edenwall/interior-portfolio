@@ -56,8 +56,11 @@ if __name__=='__main__':
         c2=im.crop([round(v*K*P) for v in box]); c.paste(c2,(round(((box[0]+dx)*K+TX+lx-BX)*P),round(((box[1]+dy)*K+TY-BY)*P)))
     new=lambda:Image.new('L',(BW*P,BH*P),255)
     g=new(); put(g,page('/tmp/gen-e.pdf'),(325,155,1995,1550))
-    im=page('/tmp/floor-e.pdf'); f=new(); put(f,im,(1150,185,1692,1436),205.4,4.15); put(f,im,(1692,1030,1852,1380),205.4,4.15,LEGEND)
+    im=page('/tmp/floor-e.pdf'); f=new(); put(f,im,(1150,185,1692,1436),205.4,4.15); k=new(); put(k,im,(1692,1030,1852,1380),205.4,4.15,LEGEND)      # the key is a picture of its own: on phones it is drawn bigger
     d='site/images/embassy-of-germany/'
+    b=ImageOps.invert(k).point(lambda v:255*(v>40)).getbbox(); b=(b[0]//P*P,b[1]//P*P,-(-b[2]//P)*P,-(-b[3]//P)*P); print('key: left, top, width, height',b[0]/P,b[1]/P,(b[2]-b[0])/P,(b[3]-b[1])/P)
+    for q in(2,5,10):
+        c=k.crop(b); a=ImageOps.invert(c.resize((c.width*q//P,c.height*q//P),Image.LANCZOS)); Image.merge('RGBA',[Image.new('L',a.size,0)]*3+[a]).save(f'{d}flooring-key-{a.width}.webp',lossless=True,method=6); print('key',a.size)
     for n,c in(('general-plan',g),('flooring-plan',f)):
         for w in(960,1440,1920,2880,4800):
             a=ImageOps.invert(c.resize((w,round(w*BH/BW)),Image.LANCZOS)); o=Image.merge('RGBA',[Image.new('L',a.size,0)]*3+[a])   # ink = black with the darkness as opacity
