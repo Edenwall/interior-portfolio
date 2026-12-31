@@ -1,8 +1,20 @@
-/* Tabs, for every [data-tabs] block: plans (Floor / Ceiling) and details (Wine Bar / Shelving Unit). */
+/* Tabs, for every [data-tabs] block: plans (Floor / Ceiling) and details (Wine Bar / Shelving Unit).
+   A second list, [data-tabs-kind], is a tab in a tab: each panel says which tab ([data-of]) and which kind ([data-kind]) it is. The kind stays when the first tab changes;
+   a tab that has only one kind shows it. */
 site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
-  const tabs = [...root.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  const [main, sub] = root.querySelectorAll('[role="tablist"]');
+  const tabs = [...main.querySelectorAll('[role="tab"]')];
+  const kinds = sub ? [...sub.querySelectorAll('[role="tab"]')] : [];
+  const panels = sub ? [...root.querySelectorAll('[role="tabpanel"]')] : tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const chosen = (list) => Math.max(0, list.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  let at = chosen(tabs);
+  let kind = chosen(kinds);
+  const panelOf = (i, k) => {
+    if (!sub) return i;
+    const mine = panels.filter((p) => p.dataset.of === tabs[i].dataset.value);
+    return panels.indexOf(mine.find((p) => p.dataset.kind === kinds[k].dataset.value) || mine[0]);
+  };
+  let current = panelOf(at, kind);           // the panel that shows
 
   /* A short dissolve from the old panel to the new one. Clicking again in the middle turns it around from where it is.
      Only what is different dissolves: in the details that is the drawings and the dots of the key plan. A label that is in the same place in both
@@ -59,30 +71,40 @@ site.module((page) => page.querySelectorAll('[data-tabs]').forEach((root) => {
     flowing = setTimeout(() => root.classList.remove('is-flowing'), 700);
   }
 
-  function select(index, focus = false) {
+  const mark = (list, now) => list.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === now));
+    tab.tabIndex = i === now ? 0 : -1;
+  });
+  function select(index, k = kind) {
     const from = current;
-    current = Math.min(tabs.length - 1, Math.max(0, index));
-    tabs.forEach((tab, i) => {
-      const on = i === current;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
-    });
-    root.dataset.tab = current;
+    at = index;
+    kind = k;
+    current = panelOf(at, kind);
+    mark(tabs, at);
+    mark(kinds, kind);
+    if (sub) {
+      tabs.forEach((t, i) => t.setAttribute('aria-controls', panels[panelOf(i, kind)].id));
+      kinds.forEach((t, i) => t.setAttribute('aria-controls', panels[panelOf(at, i)].id));
+    }
+    root.dataset.tab = at;
     if (current !== from) {
       flow();
       show(from);
     }
-    if (focus) tabs[current].focus();
   }
 
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
-
-  root.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
-    const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: tabs.length - 1 };
-    if (!(e.key in keys)) return;
-    e.preventDefault();
-    select(keys[e.key], true);
-  });
+  function listen(list, bar, now, go) {
+    list.forEach((tab, i) => tab.addEventListener('click', () => go(i)));
+    bar.addEventListener('keydown', (e) => {
+      const keys = { ArrowLeft: now() - 1, ArrowRight: now() + 1, Home: 0, End: list.length - 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      go(Math.min(list.length - 1, Math.max(0, keys[e.key])));
+      list[now()].focus();
+    });
+  }
+  listen(tabs, main, () => at, (i) => select(i));
+  if (sub) listen(kinds, sub, () => kind, (k) => select(at, k));
 
   // The panel that is not showing is fetched once the browser is idle, so switching is instant.
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));

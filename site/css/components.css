@@ -363,45 +363,49 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 }
 
 /* Sections (embassy): under the plans and at their scale, so section B stands exactly under the plan. The numbers are places on a page 1440 wide, measured from the top of the section;
-   on the 3rd floor tab section A slides from its floor in the building up to its title, while the section gets shorter. tools/prepare_embassy_sections.py draws them. */
+   the 3rd floor tab needs less room, so the section gets shorter while the drawings dissolve. tools/prepare_embassy_sections.py draws them. */
 .floor-sections { background: var(--color-surface-alt); padding-bottom: calc(36 * var(--u)); }
 .floor-sections__stage { position: relative; isolation: isolate; height: calc((818 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); pointer-events: none; }
 .floor-sections .floor-plans__panel { position: absolute; inset: calc(-1 * (48 + 24 + 28) * var(--u) - var(--fs-heading) * var(--lh-tight)) auto auto calc(-1 * var(--page-padding)); width: calc(1440 * var(--u)); height: calc(818 * var(--u)); }
 .floor-sections__drawing { position: absolute; left: calc(360 * var(--u)); top: calc(var(--top) * var(--u)); width: calc(720 * var(--u)); pointer-events: auto; }
 .floor-sections__drawing img { position: static; width: 100%; height: auto; }
 .floor-sections__drawing--building { --top: 118; }
-.floor-sections__drawing--a { --top: 185.3; --from: calc(114.7 * var(--u)); }
+.floor-sections__drawing--a { --top: 185.3; }
 .floor-sections__drawing--b { --top: 422.3; }
-[hidden] > .floor-sections__drawing--a { transform: translateY(var(--from)); }   /* its floor in the building */
 .floor-sections[data-tab="1"] .floor-sections__stage { height: calc((613 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); }
 .floor-sections__label { position: absolute; left: var(--page-padding); top: calc(151 * var(--u)); margin: 0; }
 .floor-sections__label--b { top: calc(389 * var(--u)); }
+/* The key plan stands at the end of the line of its label, as in the wine store */
+.floor-plans__panel .floor-sections__key { inset: auto; left: calc(1440 * var(--u) - var(--page-padding) - 103 / 4 * var(--u)); top: calc(151 * var(--u)); width: calc(103 / 4 * var(--u)); height: auto; }
+.floor-plans__panel .floor-sections__key--b { top: calc(389 * var(--u)); }
 
 @media (max-width: 767px) {
   /* The same box of 960 as the plans, so all the drawings keep one scale here too */
   .floor-sections__stage { --s: calc((100vw - 2 * var(--page-padding-mobile)) / 960); height: calc(700 * var(--s) + 36px); margin-top: var(--space-24); }
   .floor-sections .floor-plans__panel { inset: 0; width: auto; height: auto; }
   .floor-sections__drawing { left: calc(120 * var(--s)); top: calc((var(--top) - 118) * var(--s) + 36px); width: calc(720 * var(--s)); }
-  .floor-sections__drawing--a { --top: 108; --from: calc(192 * var(--s)); }
+  .floor-sections__drawing--a { --top: 108; }
   .floor-sections__drawing--b { top: calc(180 * var(--s) + 36px + 48px); }
   .floor-sections__label { left: 0; top: 0; }
   .floor-sections__label--b { top: calc(180 * var(--s) + 36px + 20px); }
+  .floor-plans__panel .floor-sections__key { left: auto; right: 0; top: 0; }
+  .floor-plans__panel .floor-sections__key--b { top: calc(180 * var(--s) + 36px + 20px); }
   .floor-sections[data-tab="1"] .floor-sections__stage { height: calc(368 * var(--s) + 36px + 48px); }
 }
 
 /* A tab that needs less (or more) room: the section flows to its new height, js/tabs.js turns this on for the time of the change */
-.is-flowing [class*="__stage"], .is-flowing .floor-sections__drawing--a { transition: height var(--flow) cubic-bezier(.4, 0, .2, 1), transform var(--flow) cubic-bezier(.4, 0, .2, 1); }
+.is-flowing [class*="__stage"] { transition: height var(--flow) cubic-bezier(.4, 0, .2, 1); }
 
 /* One render across the page */
 .wide-render { padding: var(--page-padding); background: var(--color-bg); }
 .wide-render img { display: block; width: 100%; height: auto; }
 
-/* Bar plans (embassy): places on a page 1440 wide, from the top of the section, as in Eden's reference. tools/prepare_embassy_bar.py draws them. */
+/* Bar plans (embassy): places on a page 1440 wide, from the top of the section, as in Eden's reference; the cut marks are part of the height and start 24 under the line of the tabs. tools/prepare_embassy_bar.py draws them. */
 .bar-plans { background: var(--color-bg); padding-bottom: calc(40 * var(--u)); }
-.bar-plans__stage { position: relative; isolation: isolate; width: calc(680 * var(--u)); height: calc((890 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); margin-left: calc((392 - 48) * var(--u)); pointer-events: none; }
+.bar-plans__stage { position: relative; isolation: isolate; width: calc(680 * var(--u)); height: calc((943.5 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); margin-left: calc((392 - 48) * var(--u)); pointer-events: none; }
 .bar-plans .floor-plans__panel, .bar-plans__marks { position: absolute; inset: auto auto 0 0; width: 100%; height: calc(798 * var(--u)); max-width: none; }
 .bar-plans .floor-plans__panel { pointer-events: auto; }
-.bar-plans .floor-plans__panel .bar-plans__key { inset: auto; left: calc((146.9 - 392) * var(--u)); top: calc((673 - 92) * var(--u)); width: calc(206.8 * var(--u)); height: auto; }
+.bar-plans .floor-plans__panel .bar-plans__key { inset: auto; left: calc((353 - 110 - 392) * var(--u)); top: calc((829 - 347 - 92) * var(--u)); width: calc(110 * var(--u)); height: auto; }
 
 @media (max-width: 767px) {
   .wide-render { padding: var(--space-48) var(--page-padding-mobile); }
@@ -410,9 +414,31 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .bar-plans .plans__tab { font-size: min(var(--fs-label), 4.05vw); }   /* three tabs and the icon on one line, on the narrowest phones too */
   /* The key goes under the plan, in the full width, so it can be read */
   .bar-plans__stage { --w: calc(100vw - 2 * var(--page-padding-mobile)); --h: calc(var(--w) * 798 / 680); width: 100%; height: var(--h); margin: var(--space-24) 0 0; }
-  .bar-plans[data-tab="0"] .bar-plans__stage { height: calc(var(--h) + var(--space-24) + var(--w) * 321 / 412); }
+  .bar-plans[data-tab="0"] .bar-plans__stage { height: calc(var(--h) + var(--space-24) + var(--w) * 316 / 350); }
   .bar-plans .floor-plans__panel, .bar-plans__marks { inset: 0 auto auto 0; height: var(--h); }
   .bar-plans .floor-plans__panel .bar-plans__key { left: 0; top: calc(100% + var(--space-24)); width: 100%; }
+}
+
+/* Bar sections (embassy): a tab in a tab. All the drawings stand on one canvas of 992 x 660, at the scale of the bar plans. tools/prepare_embassy_bar_sections.py draws them. */
+.bar-sections { padding-bottom: calc(48 * var(--u)); }
+.bar-sections__kinds { position: relative; margin-top: var(--space-24); }
+.bar-sections__kinds .plans__tabs, .bar-sections__only, .bar-sections__keys img { transition: opacity var(--fade-tabs) ease-in-out, visibility var(--fade-tabs); }
+.bar-sections__only { position: absolute; left: 0; top: 0; margin: 0; opacity: 0; visibility: hidden; }
+.bar-sections[data-tab="1"] .bar-sections__only { opacity: 1; visibility: visible; }
+.bar-sections[data-tab="1"] .bar-sections__kinds .plans__tabs { opacity: 0; visibility: hidden; }
+.bar-sections__keys { position: absolute; right: 0; top: 0; width: calc(63 / 4 * var(--u)); height: calc(83 / 4 * var(--u)); }
+.bar-sections__keys img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
+.bar-sections[data-tab="0"] .bar-sections__keys img:nth-child(1), .bar-sections[data-tab="1"] .bar-sections__keys img:nth-child(2), .bar-sections[data-tab="2"] .bar-sections__keys img:nth-child(3), .bar-sections[data-tab="3"] .bar-sections__keys img:nth-child(4) { opacity: 1; visibility: visible; }
+.bar-sections__stage { position: relative; isolation: isolate; width: calc(992 * var(--u)); height: calc(660 * var(--u)); margin: calc(19.2 * var(--u)) 0 0 calc((228 - 48) * var(--u)); }   /* with the air in the canvas the columns start 24 under the line of the tabs */
+
+@media (max-width: 767px) {
+  .bar-sections > .plans__bar:first-of-type { position: static; }
+  .bar-sections { position: relative; }
+  .bar-sections .expand { right: calc(var(--page-padding-mobile) + (var(--icon-w) - var(--control-size)) / 2); top: calc(var(--space-48) + (var(--fs-heading) * var(--lh-tight) - var(--control-size)) / 2); }   /* four tabs fill the line, so the icon goes up to the title */
+  .bar-sections .plans__tabs { gap: min(var(--space-16), 3vw); }
+  .bar-sections .plans__tab { font-size: min(var(--fs-label), 4.3vw); }
+  .bar-sections__kinds { margin-top: var(--space-16); }
+  .bar-sections__stage { width: 100%; height: auto; aspect-ratio: 992 / 660; margin: var(--space-24) 0 0; }
 }
 
 /* Details: a project within the project, on clean white. Two details in tabs (the wine bar first), with big sans tabs and the arrows of the plans.

@@ -1,5 +1,5 @@
 """The three plans of the bar (lighting, 70 cm, 120 cm), from the vector drawings. The lighting plan is 1:50 and the carpentry plans 1:20, so they are drawn at K and K / 2.5
-and centred on the four columns: every wall stays in its place when the tab changes. The key of the lighting comes from the final presentation (page 11). Red stays red."""
+and centred on the four columns: every wall stays in its place when the tab changes. The key of the lighting is drawn in make_embassy_marks.py. Red stays red."""
 import os,subprocess,sys
 import numpy as np
 from PIL import Image
@@ -27,7 +27,6 @@ if __name__=='__main__':
     C={0:4,1:4,4:5.5,8:8,11:9,15:12}; marks=[(410.5,342,460,440.5),(618.9,346,668.6,440.5),(882.4,341.5,932.1,437),(410.5,1268.4,460,1363.8),(618.9,1268.4,668.6,1363.8),(882.4,1268.4,932.1,1363.8)]; marks+=[(a+1094.15,b,c+1094.15,d) for a,b,c,d in marks]
     for n,cx in(('70',667.7),('120',1761.86)):
         draw('bar-'+n,'carpentry-plans.pdf',K/2.5,cx,843.46,(cx-360,400,cx+360,1300),drop=marks,w=lambda w,l:5 if l in('dashed',) else C[w])
-    k=1.138; clip=(851.3,783.5,1033,925); w,h=(clip[2]-clip[0])*k,(clip[3]-clip[1])*k; print('key box',w,h,'right',353); save('bar-key',cut('final-presentation.pdf',k*2,clip,n=11),w,h,(412,824,1648))
     i=Image.open(S+'bar-render.png').convert('RGB').crop((192,192,5568,2653)); print('render',i.size)
     for w in(960,1600,2688):
         q=i.resize((w,round(w*2461/5376)),Image.LANCZOS); q.save(f'{D}bar-render-{w}.avif',quality=62); q.save(f'{D}bar-render-{w}.webp',quality=82,method=6); print(w,os.path.getsize(f'{D}bar-render-{w}.avif')//1024)

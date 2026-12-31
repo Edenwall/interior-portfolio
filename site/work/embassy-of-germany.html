@@ -101,6 +101,7 @@
       <div class="floor-sections__stage">
           <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-building" aria-labelledby="tab-building">
             <h3 class="t-label floor-sections__label">Section: A</h3>
+            <img class="floor-sections__key" src="/images/embassy-of-germany/key-plan-a.svg" width="103" height="83" alt="Key plan: section A looks at the right side of the plan" decoding="async">
             <div class="floor-sections__drawing floor-sections__drawing--building" data-cross data-lightbox data-group="sections" data-name="Building / Section: A" data-tone="sections">
               <picture>
                 <img src="/images/embassy-of-germany/section-building-1440.webp" data-zoom-src="/images/embassy-of-germany/section-building-4320.webp" srcset="/images/embassy-of-germany/section-building-720.webp 720w, /images/embassy-of-germany/section-building-1440.webp 1440w, /images/embassy-of-germany/section-building-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="700" loading="lazy" decoding="async" alt="Section A through the whole building with its measures: a basement, a ground floor and three floors, with balconies on the left; the third floor shows the bar and the arches of the dining area">
@@ -109,12 +110,14 @@
           </div>
           <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-third" aria-labelledby="tab-third" hidden>
             <h3 class="t-label floor-sections__label">Section: A</h3>
+            <img class="floor-sections__key" src="/images/embassy-of-germany/key-plan-a.svg" width="103" height="83" alt="Key plan: section A looks at the right side of the plan" decoding="async">
             <div class="floor-sections__drawing floor-sections__drawing--a" data-cross data-lightbox data-group="sections" data-name="3rd Floor / Section: A" data-tone="sections">
               <picture>
                 <img src="/images/embassy-of-germany/section-floor-a-1440.webp" data-zoom-src="/images/embassy-of-germany/section-floor-a-4320.webp" srcset="/images/embassy-of-germany/section-floor-a-720.webp 720w, /images/embassy-of-germany/section-floor-a-1440.webp 1440w, /images/embassy-of-germany/section-floor-a-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="188" loading="lazy" decoding="async" alt="Section A through the third floor: wood panels in curves and arches along the wall, and the bar with three stools on the right">
               </picture>
             </div>
             <h3 class="t-label floor-sections__label floor-sections__label--b" data-cross>Section: B</h3>
+            <img class="floor-sections__key floor-sections__key--b" data-cross src="/images/embassy-of-germany/key-plan-b.svg" width="103" height="83" alt="Key plan: section B looks at the upper side of the plan" decoding="async">
             <div class="floor-sections__drawing floor-sections__drawing--b" data-cross data-lightbox data-group="sections" data-name="3rd Floor / Section: B" data-tone="sections">
               <picture>
                 <img src="/images/embassy-of-germany/section-floor-b-1440.webp" data-zoom-src="/images/embassy-of-germany/section-floor-b-4320.webp" srcset="/images/embassy-of-germany/section-floor-b-720.webp 720w, /images/embassy-of-germany/section-floor-b-1440.webp 1440w, /images/embassy-of-germany/section-floor-b-2160.webp 2160w" sizes="(max-width: 767px) 70vw, 50vw" width="720" height="188" loading="lazy" decoding="async" alt="Section B through the third floor: the dining area with tables under a line of round lights in front of a grid of windows, and the kitchen on the right">
@@ -148,7 +151,8 @@
               <img class="bar-plans__plan" src="/images/embassy-of-germany/bar-lighting-1360.webp" data-zoom-src="/images/embassy-of-germany/bar-lighting-4080.webp" srcset="/images/embassy-of-germany/bar-lighting-680.webp 680w, /images/embassy-of-germany/bar-lighting-1360.webp 1360w, /images/embassy-of-germany/bar-lighting-2040.webp 2040w" sizes="(max-width: 767px) calc(100vw - 40px), 47.3vw" width="680" height="798" loading="lazy" decoding="async" alt="Lighting plan of the bar: eight hanging lights along the counter, six LED lines on the ceiling and LED on the shelves in the middle, each with its circuit and switch">
             </picture>
             <picture>
-              <img class="bar-plans__key" src="/images/embassy-of-germany/bar-key-824.webp" data-zoom-src="/images/embassy-of-germany/bar-key-1648.webp" srcset="/images/embassy-of-germany/bar-key-412.webp 412w, /images/embassy-of-germany/bar-key-824.webp 824w" sizes="(max-width: 767px) calc(100vw - 40px), 14.4vw" width="412" height="321" loading="lazy" decoding="async" alt="Key of the lighting plan: electric cabinet, circuit numbers, ceiling lights, spots, switches, waterproof sockets, LED strips, emergency light and gas point, with their heights">
+              <source media="(max-width: 767px)" srcset="/images/embassy-of-germany/bar-lighting-key-mobile.svg" width="350" height="316">
+              <img class="bar-plans__key" src="/images/embassy-of-germany/bar-lighting-key.svg" width="110" height="347" loading="lazy" decoding="async" alt="Key of the lighting plan: electric cabinet, circuit numbers, power for the carpentry, ceiling lights, spots, switches, waterproof sockets, LED, emergency light and gas point, with their heights">
             </picture>
           </div>
           <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bar-70" data-lightbox data-group="bar plans" data-name="70 cm Plan:" data-lightbox-over=".bar-plans__marks" aria-labelledby="tab-bar-70" hidden>
@@ -165,6 +169,69 @@
           <source media="(max-width: 767px)" srcset="/images/embassy-of-germany/bar-markers-mobile.svg">
           <img class="bar-plans__marks" src="/images/embassy-of-germany/bar-markers.svg" width="680" height="798" alt="">
         </picture>
+      </div>
+    </section>
+    <!-- Section: bar sections. A tab in a tab: the letter of the cut, and in it cabinetry or programmatic. D has only one drawing, so it has a name and no tabs. -->
+    <section class="plans floor-plans bar-sections" data-tabs data-tab="0" aria-labelledby="bar-sections-title">
+      <h2 class="t-heading plans__title" id="bar-sections-title">bar sections</h2>
+      <div class="plans__bar">
+        <div class="plans__tabs" role="tablist" aria-label="Section">
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-c" aria-controls="panel-bs-c-cabinetry" aria-selected="true" data-value="c" data-label="Section: C">Section: C</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-d" aria-controls="panel-bs-d" aria-selected="false" tabindex="-1" data-value="d" data-label="Section: D">Section: D</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-e" aria-controls="panel-bs-e-cabinetry" aria-selected="false" tabindex="-1" data-value="e" data-label="Section: E">Section: E</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-f" aria-controls="panel-bs-f-cabinetry" aria-selected="false" tabindex="-1" data-value="f" data-label="Section: F">Section: F</button>
+        </div>
+        <div class="controls expand"><button class="icon-btn" type="button" data-expand aria-label="Enlarge the section" aria-haspopup="dialog"></button></div>
+      </div>
+      <div class="plans__bar bar-sections__kinds">
+        <div class="plans__tabs" role="tablist" aria-label="Drawing type" data-tabs-kind>
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-cabinetry" aria-controls="panel-bs-c-cabinetry" aria-selected="true" data-value="cabinetry" data-label="Cabinetry:">Cabinetry:</button>
+          <button class="plans__tab" type="button" role="tab" id="tab-bs-programmatic" aria-controls="panel-bs-c-programmatic" aria-selected="false" tabindex="-1" data-value="programmatic" data-label="Programmatic:">Programmatic:</button>
+        </div>
+        <p class="t-label bar-sections__only" id="bs-only">Cabinetry Section:</p>
+        <div class="bar-sections__keys">
+          <img src="/images/embassy-of-germany/key-bar-c.svg" width="63" height="83" alt="Key plan of the bar: section C looks at the left side" decoding="async">
+          <img src="/images/embassy-of-germany/key-bar-d.svg" width="63" height="83" alt="Key plan of the bar: section D looks at the upper side" decoding="async">
+          <img src="/images/embassy-of-germany/key-bar-e.svg" width="63" height="83" alt="Key plan of the bar: section E looks at the left side, from the middle" decoding="async">
+          <img src="/images/embassy-of-germany/key-bar-f.svg" width="63" height="83" alt="Key plan of the bar: section F looks at the right side" decoding="async">
+        </div>
+      </div>
+      <div class="bar-sections__stage">
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-c-cabinetry" data-of="c" data-kind="cabinetry" data-lightbox data-group="bar sections" data-name="Section: C / Cabinetry" data-tone="plans" aria-labelledby="tab-bs-c tab-bs-cabinetry">
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-c-cabinetry-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-c-cabinetry-5952.webp" srcset="/images/embassy-of-germany/bar-section-c-cabinetry-992.webp 992w, /images/embassy-of-germany/bar-section-c-cabinetry-1984.webp 1984w, /images/embassy-of-germany/bar-section-c-cabinetry-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section C, cabinetry: the counter under the arch with its cabinets open, two fridges, a sink and beer taps, and eight hanging lights above, with all the measures">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-c-programmatic" data-of="c" data-kind="programmatic" data-lightbox data-group="bar sections" data-name="Section: C / Programmatic" data-tone="plans" aria-labelledby="tab-bs-c tab-bs-programmatic" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-c-programmatic-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-c-programmatic-5952.webp" srcset="/images/embassy-of-germany/bar-section-c-programmatic-992.webp 992w, /images/embassy-of-germany/bar-section-c-programmatic-1984.webp 1984w, /images/embassy-of-germany/bar-section-c-programmatic-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section C, programmatic: the doors of the counter under the arch and what each one holds, from juice and cocktail tools to ice, soft drinks and beer kegs">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-d" data-of="d" data-kind="cabinetry" data-lightbox data-group="bar sections" data-name="Section: D / Cabinetry" data-tone="plans" aria-labelledby="tab-bs-d bs-only" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-d-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-d-5952.webp" srcset="/images/embassy-of-germany/bar-section-d-992.webp 992w, /images/embassy-of-germany/bar-section-d-1984.webp 1984w, /images/embassy-of-germany/bar-section-d-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section D, across the whole room: the window counter and the stools on the left, the bar, the open shelves for the bottles in the middle and the back counter on the right">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-e-cabinetry" data-of="e" data-kind="cabinetry" data-lightbox data-group="bar sections" data-name="Section: E / Cabinetry" data-tone="plans" aria-labelledby="tab-bs-e tab-bs-cabinetry" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-e-cabinetry-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-e-cabinetry-5952.webp" srcset="/images/embassy-of-germany/bar-section-e-cabinetry-992.webp 992w, /images/embassy-of-germany/bar-section-e-cabinetry-1984.webp 1984w, /images/embassy-of-germany/bar-section-e-cabinetry-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section E, cabinetry: the tall display of steel shelves for the bottles, on open wooden cabinets, in front of the arch">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-e-programmatic" data-of="e" data-kind="programmatic" data-lightbox data-group="bar sections" data-name="Section: E / Programmatic" data-tone="plans" aria-labelledby="tab-bs-e tab-bs-programmatic" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-e-programmatic-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-e-programmatic-5952.webp" srcset="/images/embassy-of-germany/bar-section-e-programmatic-992.webp 992w, /images/embassy-of-germany/bar-section-e-programmatic-1984.webp 1984w, /images/embassy-of-germany/bar-section-e-programmatic-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section E, programmatic: the display of bottles and the doors under it, with what each one holds: stock, aprons, towels and personal items">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-f-cabinetry" data-of="f" data-kind="cabinetry" data-lightbox data-group="bar sections" data-name="Section: F / Cabinetry" data-tone="plans" aria-labelledby="tab-bs-f tab-bs-cabinetry" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-f-cabinetry-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-f-cabinetry-5952.webp" srcset="/images/embassy-of-germany/bar-section-f-cabinetry-992.webp 992w, /images/embassy-of-germany/bar-section-f-cabinetry-1984.webp 1984w, /images/embassy-of-germany/bar-section-f-cabinetry-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section F, cabinetry: the back counter with its cabinets open, the coffee machine, two fridges and a sink">
+          </picture>
+        </div>
+        <div class="floor-plans__panel plans__panel" role="tabpanel" id="panel-bs-f-programmatic" data-of="f" data-kind="programmatic" data-lightbox data-group="bar sections" data-name="Section: F / Programmatic" data-tone="plans" aria-labelledby="tab-bs-f tab-bs-programmatic" hidden>
+          <picture>
+            <img src="/images/embassy-of-germany/bar-section-f-programmatic-1984.webp" data-zoom-src="/images/embassy-of-germany/bar-section-f-programmatic-5952.webp" srcset="/images/embassy-of-germany/bar-section-f-programmatic-992.webp 992w, /images/embassy-of-germany/bar-section-f-programmatic-1984.webp 1984w, /images/embassy-of-germany/bar-section-f-programmatic-2976.webp 2976w" sizes="(max-width: 767px) calc(100vw - 40px), 68.9vw" width="992" height="660" loading="lazy" decoding="async" alt="Section F, programmatic: the doors of the back counter and what each one holds, from cutlery and coffee cups to liqueurs and spirits">
+          </picture>
+        </div>
       </div>
     </section>
     <dialog class="lightbox" aria-labelledby="lightbox-title">
