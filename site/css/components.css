@@ -153,12 +153,8 @@ html { scrollbar-gutter: stable; }                            /* the same width 
   .site-footer__talk { width: auto; }
   .site-footer__talk a { padding-block: 4px; margin-block: -2px; }
 }
-@media (min-width: 768px) {   /* desktop: everything on one row */
-  .site-footer { align-items: center; padding-top: var(--space-32); }
-  .site-footer__talk { display: contents; }
-  .site-footer__talk .t-label { margin-bottom: 0; }
-  .site-footer__talk a { gap: var(--space-16); }
-  .site-footer__rights { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: calc(12 * var(--u)); text-transform: lowercase; }
+@media (min-width: 768px) {   /* desktop: the rights are a small line, level with the email */
+  .site-footer__rights { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: calc(12 * var(--u)); line-height: var(--control-icon); text-transform: lowercase; }
   .site-footer__dot { display: none; }
 }
 @media (max-width: 767px) { .site-footer__mark { display: none; } }
