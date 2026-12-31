@@ -35,7 +35,8 @@ const site = (() => {
 
   /* While nothing happens: fetch the pages one click away, and the hero photos in them. */
   function prepare() {
-    const paths = here === '/' ? [...new Set([...document.querySelectorAll('a.work__link')].map((a) => clean(a.pathname)))] : ['/'];
+    const links = [...document.querySelectorAll(here === '/' ? 'a.work__link' : '.next-project a')].map((a) => clean(a.pathname));
+    const paths = [...new Set(here === '/' ? links : ['/', ...links])];
     paths.forEach((path) => load(path).then((doc) => {
       doc.querySelectorAll('.hero picture').forEach((pic) => {
         const copy = document.importNode(pic, true);
@@ -166,12 +167,34 @@ const site = (() => {
     return main;
   }
 
+  /* Project -> the next project: one fades out, the other fades in from its top. */
+  async function swapProject(path) {
+    const old = document.querySelector('main');
+    const doc = await load(path);
+    const main = document.importNode(doc.querySelector('main'), true);
+    await run(300, (k) => { old.style.opacity = 1 - k; crumbOpacity(1 - k); });
+    extras().forEach((n) => n.remove());
+    addCrumb(doc);
+    main.style.opacity = 0;
+    old.replaceWith(main);
+    scrollTo(0, 0);
+    head(doc);
+    life.abort();
+    start(main);
+    await ready(main);
+    await run(350, (k) => { main.style.opacity = k; crumbOpacity(k); });
+    main.removeAttribute('style');
+    extras().forEach((n) => { n.style.opacity = ''; });
+    return main;
+  }
+
   async function go(path, push) {
     if (moving) { queued = path; return; }
     if (path === here) return;
     moving = true;
     try {
-      const main = await (path === '/' ? closeProject(path) : openProject(path));
+      const move = path === '/' ? closeProject : here === '/' ? openProject : swapProject;
+      const main = await move(path);
       here = path;
       if (push) history.pushState(null, '', path);
       main.tabIndex = -1;

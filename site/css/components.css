@@ -156,6 +156,18 @@ html { scrollbar-gutter: stable; }                            /* the same width 
 .site-footer__rights { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: calc(12 * var(--u)); line-height: var(--control-icon); text-transform: lowercase; }
 .site-footer__dot { display: none; }
 @media (max-width: 767px) { .site-footer__rights { text-align: center; } }
+/* The end of a project page: the way to the next project. As wide as the "Work:" block, on the right. The arrow sits on the line of the name. */
+.next-project { padding: var(--space-48) var(--page-padding); }
+.next-project__box { margin-left: auto; width: calc(436 * var(--u)); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+.next-project a { display: grid; gap: var(--space-4); color: var(--color-text); text-decoration: none; }
+.next-project__row { display: flex; justify-content: space-between; align-items: center; line-height: 1.25; }
+.next-project svg { flex: none; width: var(--control-icon); height: var(--control-icon); margin-block: calc((1.25em - var(--control-icon)) / 2); fill: none; stroke: var(--color-control); stroke-width: var(--line); }
+.next-project svg path { vector-effect: non-scaling-stroke; }
+@media (max-width: 767px) {
+  .next-project { padding: var(--space-48) var(--page-padding-mobile); }
+  .next-project__box { width: auto; }
+}
+
 /* Between the pages (js/site.js) */
 main:focus { outline: none; }
 main.is-returning .work { z-index: 5; }
