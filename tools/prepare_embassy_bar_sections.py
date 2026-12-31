@@ -1,4 +1,4 @@
-"""The sections of the bar, from the vector drawings (1:20), at the scale of the bar plans above them. C and E look at the window on the left, F at the one on the right, D is the long one:
+"""The sections of the bar, from the vector drawings (1:20), at the scale of the bar plans above them. C is the long one; D and E have the window on the left, F on the right:
 all of them stand on one canvas, with the columns at one height, so nothing jumps when a tab changes."""
 import os,subprocess,sys
 import numpy as np
@@ -19,7 +19,7 @@ def draw(name,src,x0,x1,y0,y1,side,at):       # a rough clip (pt); side = the ou
     for px in(992,1984,2976,5952):
         q=ImageOps.invert(c.resize((px,round(px*BH/BW)),Image.LANCZOS)); o=Image.merge('RGBA',[Image.new('L',q.size,0)]*3+[q]); f=f'{D}bar-section-{name}-{px}.webp'; o.save(f,lossless=True,method=6); print('  ',px,os.path.getsize(f)//1024,'KB')
 if __name__=='__main__':
-    draw('c-programmatic','side-a',118,1077,430,1256,'l',372); draw('c-cabinetry','side-a',1292,2252.5,430,1256,'l',372)
+    draw('d-programmatic','side-a',118,1077,430,1256,'l',372); draw('d-cabinetry','side-a',1292,2252.5,430,1256,'l',372)
     draw('e-programmatic','b-fix',752,1713,512,1334,'l',372); draw('e-cabinetry','display',1292,2252.5,450,1276,'l',372)
     draw('f-programmatic','side-b',176.5,1140,436,1262,'r',1068); draw('f-cabinetry','side-b',1351.5,2310,436,1262,'r',1068)
-    draw('d','d',540,1770,535,1360,'l',272)
+    draw('c','d',540,1770,535,1360,'l',272)

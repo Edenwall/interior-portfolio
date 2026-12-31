@@ -402,10 +402,10 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 
 /* Bar plans (embassy): places on a page 1440 wide, from the top of the section, as in Eden's reference; the cut marks are part of the height and start 24 under the line of the tabs. tools/prepare_embassy_bar.py draws them. */
 .bar-plans { background: var(--color-bg); padding-bottom: calc(40 * var(--u)); }
-.bar-plans__stage { position: relative; isolation: isolate; width: calc(680 * var(--u)); height: calc((943.5 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); margin-left: calc((392 - 48) * var(--u)); pointer-events: none; }
+.bar-plans__stage { position: relative; isolation: isolate; width: calc(680 * var(--u)); height: calc((926.3 - 48 - 24 - 28) * var(--u) - var(--fs-heading) * var(--lh-tight)); margin-left: calc((392 - 48) * var(--u)); pointer-events: none; }
 .bar-plans .floor-plans__panel, .bar-plans__marks { position: absolute; inset: auto auto 0 0; width: 100%; height: calc(798 * var(--u)); max-width: none; }
 .bar-plans .floor-plans__panel { pointer-events: auto; }
-.bar-plans .floor-plans__panel .bar-plans__key { inset: auto; left: calc((353 - 110 - 392) * var(--u)); top: calc((829 - 347 - 92) * var(--u)); width: calc(110 * var(--u)); height: auto; }
+.bar-plans .floor-plans__panel .bar-plans__key { inset: auto; left: calc((353 - 110 - 392) * var(--u)); top: calc((829 - 131 - 92) * var(--u)); width: calc(110 * var(--u)); height: auto; }
 
 @media (max-width: 767px) {
   .wide-render { padding: var(--space-48) var(--page-padding-mobile); }
@@ -413,8 +413,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .bar-plans .plans__tabs { gap: min(12px, 2.6vw); }
   .bar-plans .plans__tab { font-size: min(var(--fs-label), 4.05vw); }   /* three tabs and the icon on one line, on the narrowest phones too */
   /* The key goes under the plan, in the full width, so it can be read */
-  .bar-plans__stage { --w: calc(100vw - 2 * var(--page-padding-mobile)); --h: calc(var(--w) * 798 / 680); width: 100%; height: var(--h); margin: var(--space-24) 0 0; }
-  .bar-plans[data-tab="0"] .bar-plans__stage { height: calc(var(--h) + var(--space-24) + var(--w) * 316 / 350); }
+  .bar-plans__stage { --w: calc(100vw - 2 * var(--page-padding-mobile)); --h: calc(var(--w) * 798 / 680); width: 100%; height: var(--h); margin: calc(var(--space-24) - var(--w) * 19 / 680) 0 0; }
+  .bar-plans[data-tab="0"] .bar-plans__stage { height: calc(var(--h) + var(--space-24) + var(--w) * 130 / 350); }
   .bar-plans .floor-plans__panel, .bar-plans__marks { inset: 0 auto auto 0; height: var(--h); }
   .bar-plans .floor-plans__panel .bar-plans__key { left: 0; top: calc(100% + var(--space-24)); width: 100%; }
 }
@@ -424,9 +424,9 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .bar-sections__kinds { position: relative; margin-top: var(--space-24); }
 .bar-sections__kinds .plans__tabs, .bar-sections__only, .bar-sections__keys img { transition: opacity var(--fade-tabs) ease-in-out, visibility var(--fade-tabs); }
 .bar-sections__only { position: absolute; left: 0; top: 0; margin: 0; opacity: 0; visibility: hidden; }
-.bar-sections[data-tab="1"] .bar-sections__only { opacity: 1; visibility: visible; }
-.bar-sections[data-tab="1"] .bar-sections__kinds .plans__tabs { opacity: 0; visibility: hidden; }
-.bar-sections__keys { position: absolute; right: 0; top: 0; width: calc(63 / 4 * var(--u)); height: calc(83 / 4 * var(--u)); }
+.bar-sections[data-tab="0"] .bar-sections__only { opacity: 1; visibility: visible; }
+.bar-sections[data-tab="0"] .bar-sections__kinds .plans__tabs { opacity: 0; visibility: hidden; }
+.bar-sections__keys { position: absolute; right: 0; top: 0; width: calc(103 / 4 * var(--u)); height: calc(83 / 4 * var(--u)); }
 .bar-sections__keys img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
 .bar-sections[data-tab="0"] .bar-sections__keys img:nth-child(1), .bar-sections[data-tab="1"] .bar-sections__keys img:nth-child(2), .bar-sections[data-tab="2"] .bar-sections__keys img:nth-child(3), .bar-sections[data-tab="3"] .bar-sections__keys img:nth-child(4) { opacity: 1; visibility: visible; }
 .bar-sections__stage { position: relative; isolation: isolate; width: calc(992 * var(--u)); height: calc(660 * var(--u)); margin: calc(19.2 * var(--u)) 0 0 calc((228 - 48) * var(--u)); }   /* with the air in the canvas the columns start 24 under the line of the tabs */

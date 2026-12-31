@@ -1,5 +1,5 @@
-"""Everything of the embassy that is drawn and not taken from the PDFs: the cut marks of the bar (C, E, F from top to bottom, D across), the key of the lighting plan and the small key plans.
-Every cut has its own letter in the whole project: A and B are of the floor, C to F of the bar. Letters are shapes, so they need no font."""
+"""Everything of the embassy that is drawn and not taken from the PDFs: the cut marks, the key of the lighting plan and the small key plans.
+Every cut has its own letter in the whole project: A and B are of the floor, C to F of the bar (C across it, D to F along it). Letters are shapes, so they need no font."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
@@ -11,41 +11,28 @@ LORA=Font('site/fonts/lora-latin-400-normal.woff2'); SANS=Font('/usr/share/fonts
 def letter(ch,cx,cy,s=1):
     n=LORA.m[ord(ch)]; x0,y0,x1,y1=LORA.d(n,BoundsPen).bounds; k=16*s/LORA.u
     return f'<path transform="translate({cx-(x0+x1)/2*k:.3f} {cy+(y0+y1)/2*k:.3f}) scale({k:.6f} {-k:.6f})" d="{LORA.d(n).getCommands()}"/>'
-def mark(x,y,line,arrow,ch,s):
-    if arrow in 'lr':
-        d=1 if arrow=='r' else -1; v=1 if line=='down' else -1; ax=x+16*s*d
-        return [f'<path d="M{x} {y+4.5*s*v:.2f}V{y}h{3*s*d:.2f}"/>'],[f'<path d="M{ax:.2f} {y}l{-7*s*d:.2f} {-2.9*s:.2f}v{5.8*s:.2f}z"/>',letter(ch,x+25.1*s*d,y,s)]
-    v=1 if line=='right' else -1              # the cut line goes to the right or to the left of the corner
-    return [f'<path d="M{x+4.5*s*v:.2f} {y}H{x}v{-3*s:.2f}"/>'],[f'<path d="M{x} {y-16*s:.2f}l{-2.9*s:.2f} {7*s:.2f}h{5.8*s:.2f}z"/>',letter(ch,x+.2,y-29.6*s,s)]
-def bar(s,f):
-    OX,OY,W,H=392,92,680,798; st=[];fl=[]; q=1.3 if s>1 else 1; dash=f'{8*q:g} {8.5*q:g}'
-    for x,a,ch in((460,'l','C'),(668.6,'l','E'),(882.4,'r','F')):
-        X=round(730.8+(x-667.7)*.82-OX,2)
-        for y,ln,e in((100-OY,'down',146-OY),(882-OY,'up',835-OY)):
-            v=1 if ln=='down' else -1; y+=6*(s-1)*v; m=mark(X,y,ln,a,ch,s); st+=m[0]; fl+=m[1]; st.append(f'<path d="M{X} {y+12.5*s*v:.2f}V{e}" stroke-dasharray="{dash}"/>')
-    Y=round(489.9+(1276.4-1212.88)*2.05-OY,2); i=0 if s==1 else 5
-    for X,ln,v,e in((400+i-OX,'right',1,444-OX),(1040-i-OX,'left',-1,994-OX)):
-        m=mark(X,Y,ln,'u','D',s); st+=m[0]; fl+=m[1]; st.append(f'<path d="M{X+12.5*s*v:.2f} {Y}H{e}" stroke-dasharray="{dash}"/>')
-    open(D+f,'w').write(f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none" xmlns="http://www.w3.org/2000/svg">\n<g stroke="{RED}" stroke-width="{1 if s==1 else 1.6}">\n'+'\n'.join(st)+f'\n</g>\n<g fill="{RED}">\n'+'\n'.join(fl)+'\n</g></svg>')
+def cut(x,y,to,arrow,ch,s=1):
+    """One mark, measured on the marks of the wine store: a corner, a dashed line of 48 that starts and ends with half a dash and touches the wall, the arrow 16 and the letter 25 / 30 away.
+    A longer line (the measures of the general plan are in its way) has the same dashes, only more of them. x, y = the corner; to = where the wall is."""
+    vert=arrow in 'lr'; L=abs(to-(y if vert else x)); per=L/round(L/(16*s)); dash=f'stroke-dasharray="{per/2:.3f}" stroke-dashoffset="{per/4:.3f}"'
+    if vert:
+        d=1 if arrow=='r' else -1; ax=x+16*s*d
+        return [f'<path d="M{x} {y}h{2.875*s*d:.3f}M{x} {y-.5*s*(1 if to>y else -1):.2f}V{y}"/>',f'<path d="M{x} {y}V{to}" {dash}/>'],[f'<path d="M{ax:.2f} {y}l{-5*s*d:.2f} {-2.887*s:.2f}v{5.774*s:.2f}z"/>',letter(ch,x+25.1*s*d,y,s)]
+    return [f'<path d="M{x} {y}v{-2.875*s:.3f}M{x-.5*s*(1 if to>x else -1):.2f} {y}H{x}"/>',f'<path d="M{x} {y}H{to}" {dash}/>'],[f'<path d="M{x} {y-16*s:.2f}l{-2.887*s:.2f} {5*s:.2f}h{5.774*s:.2f}z"/>',letter(ch,x+.2,y-29.6*s,s)]
+def marks(f,W,H,s,cuts):
+    m=[cut(*c,s) for c in cuts]
+    open(D+f,'w').write(f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none" xmlns="http://www.w3.org/2000/svg">\n<g stroke="{RED}" stroke-width="{s}">\n'+'\n'.join(p for a,b in m for p in a)+f'\n</g>\n<g fill="{RED}">\n'+'\n'.join(p for a,b in m for p in b)+'\n</g></svg>')
 
 # The key of the lighting plan, as the key of the flooring plan: a square for each symbol, the words on its left. Symbols in a box of 22 with 0 / 0 in the middle.
 c=lambda x,y,r:f'<circle cx="{x}" cy="{y}" r="{r}"/>'; p=lambda d:f'<path d="{d}"/>'
 def switch(x,n): return c(x,4.6,1.5)+p(f'M{x} 3.1V-6'+''.join(f'M{x} {-6+1.9*i:g}h1.9' for i in range(n)))
 def word(t,x,y,k): 
     n=SANS.m[ord(t)]; return f'<path fill="#f00" stroke="none" transform="translate({x} {y}) scale({k/SANS.u:.6f} {-k/SANS.u:.6f})" d="{SANS.d(n).getCommands()}"/>'
-SYM=[(p('M-8 0H8V6.4H-8zL8 6.4M8 0-8 6.4M7 -6.6 3 -5.6 4.6 -4.4 .2 -2.4M1.4 -4 .2 -2.4 2.2 -2.2')+word('K',-7,-1.8,7),['ארון חשמל קומתי']),
- (p('M-6 0-3.6-5.1H3.6L6 0 3.6 5.1H-3.6z')+word('B',-3.8,1.9,5.2)+word('1',-.1,1.9,5.2),['מספור מעגל','הזנה חשמל ללוח']),
- (p('M7-2.6H-2.6L4.6 2.4H-4.6M-4.6-.6V5.4M-6 .9V3.9M-7.3 1.8V3'),['הזנת חשמל לנגרות']),
+SYM=[(p('M-6 0-3.6-5.1H3.6L6 0 3.6 5.1H-3.6z')+word('B',-3.8,1.9,5.2)+word('1',-.1,1.9,5.2),['מספור מעגל','הזנה חשמל ללוח']),      # only what the plan uses
  (c(0,0,5.4)+p('M-3.8-3.8 3.8 3.8M3.8-3.8-3.8 3.8'),['נקודת מאור תקרה']),
- (c(0,0,4)+p('M-6.6 0H6.6M0-6.6V6.6'),['גוף ספוט','שקוע תקרה']),
- (switch(-5.6,1)+switch(-.6,2)+switch(4.4,3),['מפסק זרם חד קוטבי,','דו קוטבי, תלת קוטבי','H=120']),
- (c(0,4.8,1.7)+p('M0 3.1-2.8-5-4.8-4.2M0 3.1 2.8-5 4.8-4.2'),['מפסק זרם','למאור כפול']),
- (c(0,0,1.9)+p('M-1.9 0H-7.6V-2.2M1.9 0H7.6V2.2'),['מפסק זרם','למאור מחליף','H=120']),
- (p('M-6-4H6V4H-6zM0-4V4M-6 4A6 6 0 0 1 6 4'),['בית תקע מוגן מים','H=95']),
+ (switch(-.5,1),['מפסק זרם חד קוטבי','H=120']),
  (p('M-8 0H8'),['LED']),
- (p('M-8-2H8V2H-8zM-7.1 0H7.1M-7.1-1.4V1.4M7.1-1.4V1.4'),['תאורת חירום קיר','H=235']),
- (p('M-8-1.1H8V1.1H-8zM-7.4 0H7.4'),['פרופיל אלומיניום','מוגן מים LED']),
- (p('M0-6 6.2 4.6H-6.2z')+c(0,1.4,2),['נקודת חיבור גז','H=70'])]
+ (p('M-8-1.1H8V1.1H-8zM-7.4 0H7.4'),['LED פרופיל','אלומיניום מוגן מים'])]
 def text(t,right,base,k):                     # one line, right aligned; Hebrew runs right to left, Latin and numbers left to right
     runs=[]; 
     for ch in t:
@@ -70,10 +57,16 @@ def plan(f,pts,w,h,shade):
     o='M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in pts)+'Z'
     open(D+f,'w').write(f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg"><clipPath id="p"><path d="{o}"/></clipPath><g clip-path="url(#p)"><path d="{shade}" fill="{RED}" fill-opacity=".3"/><path d="{o}" stroke="{RED}" stroke-width="8"/></g></svg>')
 if __name__=='__main__':
-    bar(1,'bar-markers.svg'); bar(1.7,'bar-markers-mobile.svg')
-    key('bar-lighting-key.svg',110,347,22,5,8,6.4,7.4,1,1); key('bar-lighting-key-mobile.svg',350,316,36,10,10,11,13,2,1.5)
+    # Bar plans: the box of prepare_embassy_bar.py (680 x 798); the outer walls are at 72.6 / 740.8 and 81.2 / 596.6 of it.
+    X=lambda x:round(730.8+(x-667.7)*.82-392,2); Y=round(489.9+(1276.4-1212.88)*2.05-92,2); bar=[(81.2-48,Y,81.2,'u','C'),(596.6+48,Y,596.6,'u','C')]
+    for x,a,ch in((460,'l','D'),(668.6,'l','E'),(882.4,'r','F')): bar+=[(X(x),72.6-48,72.6,a,ch),(X(x),740.8+48,740.8,a,ch)]
+    marks('bar-markers.svg',680,798,1,bar)
+    # General plan: the box of prepare_embassy_plans.py (960 x 840). C only on the right: on the left it would stand on the measures. On phones the marks are 1.25 bigger, so they are as big as in the wine store.
+    for f,s,t in(('section-markers.svg',1,5.4),('section-markers-mobile.svg',1.25,7)):
+        marks(f,960,840,s,[(654.5,t,146.8,'r','A'),(654.5,838-t,691.2,'r','A'),(7,251,138.8,'u','B'),(953,251,820.6,'u','B'),(953,637.36,793.6,'u','C')])
+    key('bar-lighting-key.svg',110,131,22,5,8,6.4,7.4,1,1); key('bar-lighting-key-mobile.svg',350,130,36,10,10,11,13,2,1.5)
     q=103/1071; X=lambda x:(x-599)*q; Y=lambda y:(y-465)*q     # the general plan, measured on its drawing
     P=[(X(x),Y(y)) for x,y in((599,465),(1670,465),(1670,703),(1548,703),(1548,921),(1670,921),(1670,1066),(1629,1066),(1629,1322),(1251,1322),(1251,1176),(1019,1176),(1019,1322),(641,1322),(641,1066),(599,1066),(599,921),(722,921),(722,703),(599,703))]
-    plan('key-plan-a.svg',P,103,83,f'M{X(1410):.1f} 0H103V83H{X(1410):.1f}z'); plan('key-plan-b.svg',P,103,83,f'M0 0H103V{Y(629):.1f}H0z')
-    R=[(0,0),(63,0),(63,83),(0,83)]           # the room of the bar, in the proportions of its plan
-    for n,d in(('c','M0 0H13V83H0z'),('d','M0 0H63V57H0z'),('e','M0 0H31.5V83H0z'),('f','M50 0H63V83H50z')): plan(f'key-bar-{n}.svg',R,63,83,d)
+    box=lambda x0,y0,x1,y1:f'M{x0:.1f} {y0:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}z'
+    top,bot,l,r=Y(1058),83,X(1251),103        # the wing of the bar: its seats and the bar itself. The bar sections show only this part of the plan
+    for n,d in(('a',box(X(1410),0,103,83)),('b',box(0,0,103,Y(629))),('c',box(l,top,r,Y(1237.5))),('d',box(l,top,X(1457),bot)),('e',box(l,top,X(1526),bot)),('f',box(X(1510),top,r,bot))): plan(f'key-plan-{n}.svg',P,103,83,d)
