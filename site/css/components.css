@@ -178,7 +178,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .hero { --hero-h: 666; --hero-x: 0; --hero-y: 0; --hero-w: 1392; position: relative; height: calc(var(--hero-h) * var(--u)); margin-right: var(--page-padding); overflow: hidden; }
 .hero--wine { --hero-x: -170.8; --hero-y: -110.7; --hero-w: 1563; }          /* crop measured from Eden's reference */
 .hero--embassy { --hero-h: 596.5; }                                          /* the whole photo, not cropped */
-.hero--yafo { --hero-h: 437; --hero-y: -110; }
+.hero--yafo { --hero-h: 437; --hero-y: -138; }
 .hero img { position: absolute; left: calc(var(--hero-x) * var(--u)); top: calc(var(--hero-y) * var(--u)); width: calc(var(--hero-w) * var(--u)); max-width: none; height: auto; display: block; }
 .hero__title { position: absolute; z-index: 1; left: var(--title-inset); top: var(--title-inset); margin: 0; color: #fff; line-height: var(--title-line); will-change: transform; }   /* its own layer on both pages, so it is drawn the same way */
 
@@ -207,12 +207,12 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: calc(2 * var(--title-line) + 2 * var(--page-padding-mobile)); }   /* a project shows its whole photo, with the title in black above it */
   .hero--wine { --photo: 2576 / 1438; --focus: .38; }
   .hero--embassy { --photo: 2576 / 1104; --focus: .9; }
-  .hero--yafo { --photo: 2576 / 1178; --focus: .4; }
-  .work .hero.hero--yafo img { top: auto; bottom: 0; }   /* the zoom shows the lower part of the photo */
+  .hero--yafo { --photo: 2576 / 1178; --focus: .43; }
   .hero__soon { left: var(--page-padding-mobile); top: calc(var(--page-padding-mobile) + 2 * var(--title-line) + 4px); }
   .hero img { position: static; width: 100%; }
   .work .hero { padding-top: 0; }
   .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */
+  .work .hero.hero--yafo img { --w: calc(440px * var(--photo)); top: -95px; }   /* the same height of the photo as on desktop */
   .hero__title { left: var(--page-padding-mobile); top: var(--page-padding-mobile); right: 0; font-size: var(--fs-title); line-height: var(--title-line); color: var(--color-text); }   /* so every title keeps its two lines */
   .project-intro .hero { margin-top: 0; }
   .project-intro__info { grid-template-columns: 1fr; row-gap: var(--space-32); padding: var(--space-32) var(--page-padding-mobile) var(--space-48); }
