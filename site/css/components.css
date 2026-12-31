@@ -581,5 +581,6 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .about__text { margin-top: var(--space-32); }
   .about__body { grid-template-columns: 1fr; margin-top: var(--space-24); }
   .about__talk { align-self: stretch; width: auto; margin-top: var(--space-32); }
-  .about__talk a { padding-block: 2px; margin-block: -2px; }   /* the same rhythm as on desktop, with no dead space between the two links */
+  .about__talk .t-label { margin-bottom: calc(var(--space-16) - var(--space-4) - 3px); }
+  .about__talk a { padding-block: 5px; margin-block: -2px; }   /* 6px more between the two links than on desktop, with no dead space between them */
 }
