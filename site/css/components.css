@@ -137,6 +137,22 @@ html { scrollbar-gutter: stable; }                            /* the same width 
 .page-work .site-header { position: relative; z-index: 10; background: var(--color-bg); }
 .js .work { position: fixed; inset: 0; overflow: hidden; }
 .js .work__item { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + var(--hero-gap)); margin: 0; will-change: transform; }
+.js .work__end { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + var(--hero-gap) + 3 * var(--card) + 2 * var(--card-gap)); will-change: transform; }   /* 3 = the number of projects */
+.work__link--soon { position: relative; cursor: default; }
+.hero__soon { position: absolute; z-index: 1; right: var(--title-inset); top: var(--title-inset); }
+
+/* Footer of the works page: a thin line, the end of the About page on the left and the rights on the right. */
+.site-footer { display: flex; justify-content: space-between; align-items: flex-end; margin: var(--space-48) var(--page-padding) 0; padding: var(--space-24) 0 var(--space-48); border-top: 1px solid var(--color-divider); }
+.site-footer__talk { display: grid; gap: var(--space-4); width: calc(372 * var(--u)); }
+.site-footer__talk .t-label { margin-bottom: calc(var(--space-16) - var(--space-4)); }
+.site-footer__talk a { display: flex; justify-content: space-between; align-items: center; }
+.site-footer__talk svg { flex: none; width: var(--control-icon); height: var(--control-icon); fill: none; stroke: var(--color-accent); stroke-width: var(--line); }
+.site-footer__talk svg path { vector-effect: non-scaling-stroke; }
+@media (max-width: 767px) {
+  .site-footer { flex-direction: column; align-items: stretch; gap: var(--space-32); margin: var(--space-32) var(--page-padding-mobile) 0; padding: var(--space-24) 0; }
+  .site-footer__talk { width: auto; }
+  .site-footer__talk a { padding-block: 4px; margin-block: -2px; }
+}
 /* Between the pages (js/site.js) */
 main:focus { outline: none; }
 main.is-returning .work { z-index: 5; }
@@ -148,6 +164,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 @media (max-width: 767px) {
   .work { --card: 302px; --card-gap: 20px; }
   .js .work__item { top: var(--header-height-mobile); }
+  .js .work__end { top: calc(var(--header-height-mobile) + 3 * var(--card) + 2 * var(--card-gap)); }
 }
 
 /* Hero photo. The same frame is used twice: whole on the project page, and as the top 437 of it on the works page, so opening a project only
@@ -156,6 +173,7 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
 .hero { --hero-h: 666; --hero-x: 0; --hero-y: 0; --hero-w: 1392; position: relative; height: calc(var(--hero-h) * var(--u)); margin-right: var(--page-padding); overflow: hidden; }
 .hero--wine { --hero-x: -170.8; --hero-y: -110.7; --hero-w: 1563; }          /* crop measured from Eden's reference */
 .hero--embassy { --hero-h: 596.5; }                                          /* the whole photo, not cropped */
+.hero--yafo { --hero-h: 437; --hero-y: -110; }
 .hero img { position: absolute; left: calc(var(--hero-x) * var(--u)); top: calc(var(--hero-y) * var(--u)); width: calc(var(--hero-w) * var(--u)); max-width: none; height: auto; display: block; }
 .hero__title { position: absolute; z-index: 1; left: var(--title-inset); top: var(--title-inset); margin: 0; color: #fff; line-height: var(--title-line); will-change: transform; }   /* its own layer on both pages, so it is drawn the same way */
 
@@ -184,6 +202,8 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .hero { height: auto; margin-right: var(--page-padding-mobile); padding-top: calc(2 * var(--title-line) + 2 * var(--page-padding-mobile)); }   /* a project shows its whole photo, with the title in black above it */
   .hero--wine { --photo: 2576 / 1438; --focus: .38; }
   .hero--embassy { --photo: 2576 / 1104; --focus: .9; }
+  .hero--yafo { --photo: 2576 / 1178; --focus: .4; }
+  .hero__soon { left: var(--page-padding-mobile); right: auto; top: calc(var(--page-padding-mobile) + 2 * var(--title-line) + 4px); }
   .hero img { position: static; width: 100%; }
   .work .hero { padding-top: 0; }
   .work .hero img { --w: calc(460px * var(--photo)); position: absolute; top: 0; width: var(--w); left: calc((100% - var(--w)) * var(--focus)); }   /* closer on the works page; js/work.js pulls it back */

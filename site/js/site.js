@@ -35,7 +35,7 @@ const site = (() => {
 
   /* While nothing happens: fetch the pages one click away, and the hero photos in them. */
   function prepare() {
-    const paths = here === '/' ? [...new Set([...document.querySelectorAll('.work__link')].map((a) => clean(a.pathname)))] : ['/'];
+    const paths = here === '/' ? [...new Set([...document.querySelectorAll('a.work__link')].map((a) => clean(a.pathname)))] : ['/'];
     paths.forEach((path) => load(path).then((doc) => {
       doc.querySelectorAll('.hero picture').forEach((pic) => {
         const copy = document.importNode(pic, true);
