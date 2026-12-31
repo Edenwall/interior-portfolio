@@ -414,11 +414,11 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .wide-render + .plans { padding-top: 0; }
   .bar-plans .plans__tabs { gap: min(12px, 2.6vw); }
   .bar-plans .plans__tab { font-size: min(var(--fs-label), 4.05vw); }   /* three tabs and the icon on one line, on the narrowest phones too */
-  /* The key goes under the plan, one column from the outer wall, in the scale of the key of the flooring */
+  /* The key goes under the plan, one column that ends on the line of the outer right wall (597 of 680), in the scale of the key of the flooring */
   .bar-plans__stage { --w: calc(100vw - 2 * var(--page-padding-mobile)); --h: calc(var(--w) * 798 / 680); width: 100%; height: var(--h); margin: calc(var(--space-24) - var(--w) * 19 / 680) 0 0; }
   .bar-plans[data-tab="0"] .bar-plans__stage { height: calc(var(--h) + var(--space-24) + 152px); }
   .bar-plans .floor-plans__panel, .bar-plans__marks { inset: 0 auto auto 0; height: var(--h); }
-  .bar-plans .floor-plans__panel .bar-plans__key { left: calc(58 / 680 * 100%); top: calc(100% + var(--space-24)); width: 84px; }
+  .bar-plans .floor-plans__panel .bar-plans__key { left: auto; right: calc((680 - 596.7) / 680 * 100% - .3px); top: calc(100% + var(--space-24)); width: 84px; }
 }
 
 /* Bar sections (embassy): a tab in a tab. All the drawings stand on one canvas of 992 x 660, at the scale of the bar plans. tools/prepare_embassy_bar_sections.py draws them. */
@@ -581,6 +581,6 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .about__text { margin-top: var(--space-32); }
   .about__body { grid-template-columns: 1fr; margin-top: var(--space-24); }
   .about__talk { align-self: stretch; width: auto; margin-top: var(--space-32); }
-  .about__talk .t-label { margin-bottom: calc(var(--space-16) - var(--space-4) - 3px); }
-  .about__talk a { padding-block: 5px; margin-block: -2px; }   /* 6px more between the two links than on desktop, with no dead space between them */
+  .about__talk .t-label { margin-bottom: calc(var(--space-16) - var(--space-4) - 2px); }
+  .about__talk a { padding-block: 4px; margin-block: -2px; }   /* 8 between the two icons (4 on desktop), with no dead space between the links */
 }
