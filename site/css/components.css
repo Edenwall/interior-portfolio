@@ -443,6 +443,20 @@ main.is-arriving > *:not(.project-intro), main.is-arriving .project-intro__info 
   .bar-sections__stage { width: 100%; height: auto; aspect-ratio: 992 / 660; margin: var(--space-24) 0 0; }
 }
 
+/* Bar details (embassy): the bar on the left, the three details of the display one under the other on the right. All the drawings keep one scale (--s is one unit of it).
+   --x and --w place a drawing in its column; --over is what stands above its frame (the first labels), so every frame starts 24 under its name. tools/prepare_embassy_details.py draws them and prints the numbers. */
+.bar-details { --s: var(--u); display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; padding: var(--space-48); background: var(--color-surface-alt); }
+.bar-details__col { display: grid; gap: var(--space-32); }
+.bar-details__col:nth-child(3) { width: calc(613 * var(--s)); }
+.bar-details__item h3 { margin: 0; }
+.bar-details__drawing { width: calc(var(--w) * var(--s)); margin: calc(var(--space-24) - var(--over) * var(--s)) 0 0 calc(var(--x) * var(--s)); }
+.bar-details__drawing img { display: block; width: 100%; height: auto; max-width: none; }
+
+@media (max-width: 767px) {
+  .bar-details { --s: calc(100% / 613); display: block; padding: var(--space-48) var(--page-padding-mobile); }   /* the widest drawing fills the page, the others keep its scale */
+  .bar-details__col:nth-child(3) { width: auto; margin-top: var(--space-32); }
+}
+
 /* Details: a project within the project, on clean white. Two details in tabs (the wine bar first), with big sans tabs and the arrows of the plans.
    Measured from Eden's reference (1440 wide): padding 48, tabs 33 high, gap 24, then a stage 623 high. Every item is placed on the stage
    with --x / --y (from the top-left of the stage) and the drawing below its label with --dx / --dy / --w (from the top-left of the item). */
