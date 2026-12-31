@@ -1,6 +1,6 @@
 # interior-portfolio
 
-Interior design portfolio for interior.edenwaldman.com. Static HTML/CSS/JS, no build step.
+Interior design portfolio for edenwaldman.com. Static HTML/CSS/JS, no build step.
 
 - `site/` is the published folder (GitHub Pages deploys it with `.github/workflows/pages.yml`).
 - `site/css/tokens.css` holds every design token. `site/design-system/` is the reference page.
